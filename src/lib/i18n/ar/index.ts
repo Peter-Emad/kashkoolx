@@ -5,13 +5,13 @@
 
 import type { Messages } from '../en/index';
 
-import { common, welcome, format, nav, shell, progress, purpose, findings } from './core';
+import { common, welcome, glossary, format, nav, shell, progress, purpose, findings } from './core';
 import { facts } from './facts';
 import { columns } from './columns';
 import { accountMenu } from './account';
 import { wrapped } from './wrapped';
 import { charts } from './charts';
-import { range, dropZone, moved, offline, notices, report, errors } from './misc';
+import { range, dropZone, moved, offline, notices, loadErrors, report, errors } from './misc';
 import { boards, claims, leaderboard } from './boards';
 import { detail, exportMenu, shares, share, notes, sharedPage } from './detail';
 import { tokens, library } from './library';
@@ -31,6 +31,7 @@ import { logbookPage, labelPage, tripsPage } from './logbook';
 export const ar: Messages = {
 	common,
 	welcome,
+	glossary,
 	format,
 	nav,
 	shell,
@@ -47,6 +48,7 @@ export const ar: Messages = {
 	moved,
 	offline,
 	notices,
+	loadErrors,
 	boards,
 	claims,
 	detail,

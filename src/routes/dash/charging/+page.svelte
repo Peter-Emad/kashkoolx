@@ -93,9 +93,17 @@
 		)
 	);
 
-	const glance = $derived([
+	const glance: Array<{
+		kicker: string;
+		value: string;
+		unit: string;
+		accent: string;
+		detail: string;
+		explain?: string;
+	}> = $derived([
 		{
 			kicker: m.charging.energyCharged,
+			explain: m.glossary.kwh,
 			value: num(charging.totalKwh),
 			unit: 'kWh',
 			accent: '--viz-4',
@@ -103,6 +111,7 @@
 		},
 		{
 			kicker: m.charging.cost,
+			explain: m.glossary.acdc,
 			value: settings.formatCurrency(settings.chargingCost(charging.sessions)),
 			unit: '',
 			accent: '--viz-5',
@@ -113,6 +122,7 @@
 		},
 		{
 			kicker: m.charging.fast,
+			explain: m.glossary.dc,
 			value: num(charging.dcSessions),
 			unit: m.charging.sessionUnit(charging.dcSessions),
 			accent: '--viz-3',
@@ -249,6 +259,7 @@
 						size="sm"
 						accent={stat.accent}
 						detail={stat.detail}
+						explain={stat.explain}
 					/>
 				</div>
 			{/each}

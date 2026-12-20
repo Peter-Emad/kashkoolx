@@ -11,6 +11,7 @@
 	import TripDetail from '#lib/components/app/TripDetail.svelte';
 	import TripNotes from '#lib/components/app/TripNotes.svelte';
 	import ShareButton from '#lib/components/app/ShareButton.svelte';
+	import Explain from '#lib/components/app/Explain.svelte';
 	import { ACCOUNTS_ENABLED } from '#lib/features.js';
 	import BoardBanner from '#lib/components/app/BoardBanner.svelte';
 	import { data } from '#lib/state/dataset.svelte.js';
@@ -735,7 +736,15 @@
 										</button>
 									</Table.Head>
 								{/each}
-								<Table.Head class="text-end">{m.tripsPage.per100(units().distance)}</Table.Head>
+								<Table.Head class="text-end">
+									<span class="inline-flex items-center gap-1">
+										{m.tripsPage.per100(units().distance)}
+										<Explain
+											term={m.tripsPage.per100(units().distance)}
+											text={m.glossary.costPer100}
+										/>
+									</span>
+								</Table.Head>
 								<Table.Head>{m.tripsPage.route}</Table.Head>
 								<Table.Head>{m.tripsPage.purpose}</Table.Head>
 								<Table.Head class="text-end">{m.tripsPage.charge}</Table.Head>

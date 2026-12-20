@@ -39,6 +39,7 @@ import { account } from './account.svelte';
 import { history } from './history.svelte';
 import { settings } from './settings.svelte';
 import { localHref, m } from '../i18n/index.svelte';
+import { friendlyError, missingStreams } from '../data/friendly-errors';
 import { rangeLabel } from '../i18n/dates';
 import type { ErrorDetail } from '../report/issue';
 import { bugDetail, reportAction } from '../report/reporter';
@@ -272,11 +273,13 @@ class DatasetStore {
 	}
 
 	private fail(error: unknown) {
-		this.error = {
-			message: error instanceof Error ? error.message : m.notices.somethingWrong,
-			hint: error instanceof Error && 'hint' in error ? (error.hint as string) : undefined,
-			report: bugDetail(error)
-		};
+		const report = bugDetail(error);
+		const raw = error instanceof Error ? error.message : m.notices.somethingWrong;
+		const rawHint = error instanceof Error && 'hint' in error ? (error.hint as string) : undefined;
+		// A bug keeps its technical words for the report; anything else is a
+		// file the reader can fix, so it is told back in plain language.
+		const friendly = report ? { message: raw, hint: rawHint } : friendlyError(raw, rawHint);
+		this.error = { ...friendly, report };
 		this.status = 'error';
 		this.progress = null;
 	}
@@ -371,6 +374,15 @@ class DatasetStore {
 			await this.applyDefaultRange();
 			await goto(withBase('/wrapped'));
 			await this.afterKeep(result.kept);
+			// An export requested with some categories unticked still opens,
+			// but parts of the dashboard stay empty: say why, once.
+			if (missingStreams(result.dataset.columns).length > 0) {
+				toast.warning(m.loadErrors.partial, {
+					description: m.loadErrors.partialHint,
+					duration: 15000,
+					closeButton: true
+				});
+			}
 		} catch (error) {
 			this.fail(error);
 		}

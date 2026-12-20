@@ -7,6 +7,16 @@
 	import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
 
 	const CONTACT = `${REPO_URL}/issues`;
+	const WORDS = [
+		'kwh',
+		'acdc',
+		'consumption',
+		'costPer100',
+		'regen',
+		'soc',
+		'range',
+		'rex'
+	] as const;
 
 	/** Lets search engines show the answers as rich results. */
 	const structuredData = $derived(
@@ -57,6 +67,11 @@
 					<a href="#faq-{g}" class="text-muted-foreground hover:text-foreground">{group.title}</a>
 				</li>
 			{/each}
+			<li>
+				<a href="#faq-words" class="text-muted-foreground hover:text-foreground"
+					>{m.glossary.title}</a
+				>
+			</li>
 		</ul>
 	</nav>
 
@@ -86,5 +101,17 @@
 				</div>
 			</section>
 		{/each}
+
+		<section id="faq-words" class="scroll-mt-6" aria-labelledby="faq-words-title">
+			<h2 id="faq-words-title" class="text-xl font-semibold tracking-tight">{m.glossary.title}</h2>
+			<dl class="mt-4 divide-y rounded-2xl border bg-card/50">
+				{#each WORDS as key (key)}
+					<div class="px-5 py-4">
+						<dt class="font-medium">{m.glossary.labels[key]}</dt>
+						<dd class="mt-1 text-sm leading-relaxed text-muted-foreground">{m.glossary[key]}</dd>
+					</div>
+				{/each}
+			</dl>
+		</section>
 	</div>
 </div>

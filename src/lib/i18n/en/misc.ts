@@ -91,6 +91,25 @@ export const notices = {
 	logbookUnreadable: 'The logbook could not be read from this browser.'
 };
 
+export const loadErrors = {
+	notExport: "This doesn't look like your XPeng data file",
+	notExportNamed: (name: string) => `“${name}” isn't part of an XPeng data export`,
+	notExportHint:
+		'Drop the ZIP exactly as it downloaded from xpeng.com/data-act. Don’t unzip it, rename it, or send it through WhatsApp first: that can change the files.',
+	empty: 'The file is empty, or the download did not finish',
+	emptyHint:
+		'Download the ZIP again from xpeng.com/data-act. The download link works for seven days.',
+	twoCars: 'These files are from two different cars',
+	twoCarsHint: 'Open each car’s files on their own.',
+	backup: 'This is a backup from another app, not an XPeng export',
+	generic: 'The file could not be read',
+	genericHint:
+		'Download the ZIP again from xpeng.com/data-act and drop it in as it is. If it still fails, tell us on GitHub.',
+	partial: 'Some of your data is missing',
+	partialHint:
+		'The export was requested without every data category, so some pages will stay empty. Next time, tick “Select all” on xpeng.com/data-act.'
+};
+
 /** Asking for a bug report; see `#lib/report`. */
 export const report = {
 	title: 'Something went wrong',

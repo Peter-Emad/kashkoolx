@@ -77,6 +77,24 @@ export const notices = {
 	logbookUnreadable: 'الكشكول ماتقريش من المتصفح ده.'
 };
 
+export const loadErrors = {
+	notExport: 'ده شكله مش ملف الداتا بتاع XPeng',
+	notExportNamed: (name: string) => `الملف “${name}” مش من ملف داتا XPeng`,
+	notExportHint:
+		'حط ملف الـ ZIP زي ما نزل من xpeng.com/data-act. ماتفكهوش، وماتغيرش اسمه، وماتبعتهوش على واتساب الأول: ده ممكن يبوّظ الملفات.',
+	empty: 'الملف فاضي، أو التحميل ماكملش',
+	emptyHint: 'نزّل الـ ZIP تاني من xpeng.com/data-act. لينك التحميل بيفضل شغال 7 أيام.',
+	twoCars: 'الملفات دي لعربيتين مختلفتين',
+	twoCarsHint: 'افتح ملفات كل عربية لوحدها.',
+	backup: 'ده ملف احتياطي من تطبيق تاني، مش ملف XPeng',
+	generic: 'ماقدرناش نقرا الملف',
+	genericHint:
+		'نزّل الـ ZIP تاني من xpeng.com/data-act وحطه زي ما هو. لو لسه مش شغال، قولّنا على GitHub.',
+	partial: 'فيه جزء من داتتك ناقص',
+	partialHint:
+		'الملف اتطلب من غير كل أنواع الداتا، فشوية صفحات هتفضل فاضية. المرة الجاية دوس “Select all” على xpeng.com/data-act.'
+};
+
 /** Asking for a bug report; see `#lib/report`. */
 export const report = {
 	title: 'حصلت مشكلة',

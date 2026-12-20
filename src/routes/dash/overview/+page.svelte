@@ -102,7 +102,14 @@
 		[...stats.charging.sessions].sort((a, b) => b.startTime - a.startTime).slice(0, 4)
 	);
 
-	const glance = $derived([
+	const glance: Array<{
+		kicker: string;
+		value: string;
+		unit: string;
+		accent: string;
+		detail: string;
+		explain?: string;
+	}> = $derived([
 		{
 			kicker: m.overview.distance,
 			value: num(toDistance(totalKm)),
@@ -119,6 +126,7 @@
 		},
 		{
 			kicker: m.overview.energyCharged,
+			explain: m.glossary.kwh,
 			value: num(stats.charging.totalKwh),
 			unit: 'kWh',
 			accent: '--viz-4',
@@ -126,6 +134,7 @@
 		},
 		{
 			kicker: m.overview.chargingCost,
+			explain: m.glossary.acdc,
 			value: settings.formatCurrency(cost),
 			unit: '',
 			accent: '--viz-5',
@@ -150,6 +159,7 @@
 			: []),
 		{
 			kicker: m.overview.consumption,
+			explain: m.glossary.consumption,
 			value: Number.isFinite(kwhPer100km) ? num(toConsumption(kwhPer100km), 1) : '—',
 			unit: units().consumption,
 			accent: '--viz-7',
@@ -281,6 +291,7 @@
 					size="sm"
 					accent={stat.accent}
 					detail={stat.detail}
+					explain={stat.explain}
 				/>
 			</div>
 		{/each}

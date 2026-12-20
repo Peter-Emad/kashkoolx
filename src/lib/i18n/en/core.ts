@@ -53,6 +53,32 @@ export const welcome = {
 	start: 'Let’s go'
 };
 
+export const glossary = {
+	what: (term: string) => `What is “${term}”?`,
+	title: 'Words explained',
+	labels: {
+		kwh: 'kWh',
+		acdc: 'AC and DC charging',
+		consumption: 'Consumption (kWh/100 km)',
+		costPer100: 'Cost per 100 km',
+		regen: 'Regen',
+		soc: 'State of charge',
+		range: 'Range',
+		rex: 'Range extender (EREV)'
+	},
+	kwh: 'A kilowatt-hour (kWh) is a unit of energy, like a litre is for petrol. You pay per kWh when you charge.',
+	acdc: 'AC is slow charging, at home or on a wall charger, usually overnight. DC is fast charging at public stations: much quicker, but each kWh costs more.',
+	dc: 'Fast charging at public DC stations: much quicker than AC, but each kWh costs more.',
+	consumption:
+		'The energy the car used for every 100 km. Lower is better, like litres per 100 km for a petrol car.',
+	costPer100: 'What 100 km cost you in electricity, at your prices.',
+	regen:
+		'When you lift off or brake, the motor works as a generator and puts energy back into the battery.',
+	soc: 'State of charge: how full the battery is, in percent.',
+	range: 'How far the car thinks it can go on what is left in the battery.',
+	rex: 'Range extender (EREV): a petrol engine that charges the battery while you drive, so you can go further than the battery alone.'
+};
+
 export const format = {
 	weekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
 	daysHours: (days: number, hours: number) => `${days} d ${hours} h`,

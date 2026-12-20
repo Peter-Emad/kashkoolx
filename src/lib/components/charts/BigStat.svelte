@@ -7,6 +7,7 @@
 -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import Explain from '#lib/components/app/Explain.svelte';
 
 	interface Props {
 		kicker: string;
@@ -14,6 +15,8 @@
 		unit?: string;
 		detail?: string;
 		accent?: string;
+		/** A plain explanation of the kicker's term, behind an ⓘ. */
+		explain?: string;
 		size?: 'sm' | 'md' | 'lg';
 		children?: Snippet;
 		class?: string;
@@ -25,6 +28,7 @@
 		unit,
 		detail,
 		accent = '--viz-1',
+		explain,
 		size = 'md',
 		children,
 		class: className = ''
@@ -38,8 +42,9 @@
 </script>
 
 <div class="flex flex-col gap-2 {className}">
-	<span class="eyebrow">
+	<span class="inline-flex items-center gap-1.5 eyebrow">
 		{kicker}
+		{#if explain}<Explain term={kicker} text={explain} />{/if}
 	</span>
 	<span class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
 		<span
