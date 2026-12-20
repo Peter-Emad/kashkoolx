@@ -1,7 +1,6 @@
 /**
- * What each month cost: charging split into AC and DC at the reader's prices,
- * set against a petrol car on the same distance. Pure, so it is testable apart
- * from the settings it is usually given.
+ * What each month cost: charging split into AC and DC at the reader's prices.
+ * Pure, so it is testable apart from the settings it is usually given.
  */
 
 export interface Prices {
@@ -9,10 +8,6 @@ export interface Prices {
 	ac: number;
 	/** Per kWh on a DC charger. */
 	dc: number;
-	/** Per litre of the chosen petrol. */
-	fuel: number;
-	/** What the comparable petrol car uses, L/100 km. */
-	litresPer100km: number;
 }
 
 export interface MonthCost {
@@ -24,9 +19,6 @@ export interface MonthCost {
 	ac: number;
 	dc: number;
 	total: number;
-	petrol: number;
-	/** Petrol minus charging: negative when charging cost more. */
-	saved: number;
 }
 
 interface TripLike {
@@ -74,13 +66,6 @@ export function monthlyCosts(
 		.map(([key, month]) => {
 			const ac = month.acKwh * finite(prices.ac);
 			const dc = month.dcKwh * finite(prices.dc);
-			const petrol = petrolCost(month.km, prices);
-			return { key, ...month, ac, dc, total: ac + dc, petrol, saved: petrol - ac - dc };
+			return { key, ...month, ac, dc, total: ac + dc };
 		});
-}
-
-/** What a petrol car would have spent on fuel for this distance. */
-export function petrolCost(km: number, prices: Pick<Prices, 'fuel' | 'litresPer100km'>): number {
-	if (!Number.isFinite(km) || km <= 0) return 0;
-	return (km / 100) * finite(prices.litresPer100km) * finite(prices.fuel);
 }

@@ -27,16 +27,11 @@
 	/** Headlines first, then habits, then the export's own oddities. */
 	const cards = $derived.by<Fact[]>(() => {
 		if (!stats) return [];
-		// The petrol comparison is for cars with a range extender.
-		const headline = stats.facts.headline.filter(
-			(fact) => fact.id !== 'petrol-savings' || settings.vehicleType === 'reev'
-		);
-		return [...headline, ...stats.facts.habit, ...stats.facts.quirk.slice(0, 3)];
+		return [...stats.facts.headline, ...stats.facts.habit, ...stats.facts.quirk.slice(0, 3)];
 	});
 
-	/** Savings read green; everything else takes the next colour in turn. */
+	/** Spending reads in the charging colour; everything else takes the next colour in turn. */
 	function accentFor(fact: Fact, index: number): string {
-		if (fact.id === 'petrol-savings') return '--viz-3';
 		if (fact.id === 'charging-spend') return '--viz-5';
 		return accents[index % accents.length];
 	}

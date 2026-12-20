@@ -9,21 +9,14 @@ import { EGYPT_PRICES, settings } from './settings.svelte';
 function reset() {
 	settings.priceAc = EGYPT_PRICES.ac;
 	settings.priceDc = EGYPT_PRICES.dc;
-	settings.fuelPrice95 = EGYPT_PRICES.petrol['95'];
-	settings.fuelPrice92 = EGYPT_PRICES.petrol['92'];
-	settings.litresPer100km = EGYPT_PRICES.litresPer100km;
-	settings.fuelGrade = '95';
 }
 
 describe('default prices', () => {
 	beforeEach(reset);
 
-	it('start from current Egyptian charging and petrol prices', () => {
+	it('start from current Egyptian charging prices', () => {
 		expect(EGYPT_PRICES.ac).toBe(3.97);
 		expect(EGYPT_PRICES.dc).toBe(7.67);
-		expect(EGYPT_PRICES.petrol['95']).toBe(26.5);
-		expect(EGYPT_PRICES.petrol['92']).toBe(24.5);
-		expect(settings.fuelGrade).toBe('95');
 	});
 
 	it('count in Egyptian pounds, whatever region the browser reports', () => {
@@ -72,13 +65,6 @@ describe('costing', () => {
 		expect(settings.sessionPrice(true)).toBe(0);
 		settings.priceDc = -1;
 		expect(settings.sessionPrice(true)).toBe(0);
-	});
-
-	it('compares with the petrol grade chosen', () => {
-		expect(settings.petrolCost(100)).toBeCloseTo(8 * 26.5, 6);
-		settings.fuelGrade = '92';
-		expect(settings.fuelPrice).toBe(24.5);
-		expect(settings.petrolCost(100)).toBeCloseTo(8 * 24.5, 6);
 	});
 
 	it('writes amounts in pounds', () => {

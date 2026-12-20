@@ -14,6 +14,14 @@ export const spend = {
 	saved: (grade: string) => `Saved against octane ${grade}`,
 	costlier: (grade: string) => `More than octane ${grade}`,
 	petrolDetail: (petrol: string) => `The same distance on petrol: ${petrol}.`,
+	assumption: (litres: string, grade: string, price: string) =>
+		`* Against a petrol car using ${litres} L/100 km of octane ${grade} at ${price} a litre. Change these under Data & settings.`,
+	fuelSpent: 'Petrol you bought',
+	fuelSpentHint:
+		'The export has no fuel data, so enter what you spent on petrol in this period to see your full cost.',
+	fuelSpentLabel: 'Petrol spent, in this period',
+	total: 'Charging and petrol together',
+	totalDetail: (charging: string, fuel: string) => `Charging ${charging} + petrol ${fuel}.`,
 	previous: 'Previous card',
 	next: 'Next card',
 	seeIt: 'See this charge',

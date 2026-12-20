@@ -1,6 +1,6 @@
 <!--
-  The first visit: pick the language and the petrol to compare with, and look
-  at the prices if you like. Shown once; the choices are remembered as
+  The first visit: pick the language and the car type, and look at the
+  charging prices if you like. Shown once; the choices are remembered as
   settings, never anything about the car, and all of them can be changed later
   under Data & settings.
 -->
@@ -16,7 +16,7 @@
 	import { i18n, m, setLocale, storeLocale, type Locale } from '#lib/i18n/index.svelte.js';
 	import { isLocalizedRoute, localizedPath } from '#lib/i18n/paths.js';
 	import { unbase, withBase } from '#lib/paths.js';
-	import { settings, type FuelGrade, type VehicleType } from '#lib/state/settings.svelte.js';
+	import { settings, type VehicleType } from '#lib/state/settings.svelte.js';
 	import { SITE_NAME } from '#lib/seo.js';
 	import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
 
@@ -26,7 +26,6 @@
 		{ code: 'ar', label: 'العربية' },
 		{ code: 'en', label: 'English' }
 	];
-	const GRADES: FuelGrade[] = ['95', '92'];
 	const VEHICLES: VehicleType[] = ['ev', 'reev'];
 	const reev = $derived(settings.vehicleType === 'reev');
 
@@ -125,42 +124,13 @@
 				</p>
 			</section>
 
-			{#if reev}
-				<section class="space-y-2.5">
-					<p id="welcome-petrol" class="text-sm font-semibold">
-						<span class="text-muted-foreground">3 ·</span>
-						{m.welcome.petrol}
-					</p>
-					<div role="radiogroup" aria-labelledby="welcome-petrol" class="flex gap-2">
-						{#each GRADES as grade (grade)}
-							<button
-								type="button"
-								role="radio"
-								aria-checked={settings.fuelGrade === grade}
-								class={choice}
-								onclick={() => (settings.fuelGrade = grade)}
-							>
-								{m.dataPage.octane(grade)}
-								<span class="block text-xs font-normal opacity-80">
-									{settings.formatCurrency(
-										grade === '95' ? settings.fuelPrice95 : settings.fuelPrice92
-									)}
-									{m.dataPage.perLitre}
-								</span>
-							</button>
-						{/each}
-					</div>
-					<p class="text-sm text-muted-foreground">{m.welcome.petrolHint}</p>
-				</section>
-			{/if}
-
 			<details class="group rounded-lg border">
 				<summary
 					class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-4 py-2 text-sm font-semibold"
 				>
 					<span>
-						<span class="text-muted-foreground">{reev ? 4 : 3} ·</span>
-						{reev ? m.welcome.prices : m.welcome.pricesEv}
+						<span class="text-muted-foreground">3 ·</span>
+						{m.welcome.pricesEv}
 						<span class="block text-xs font-normal text-muted-foreground">
 							AC {settings.formatCurrency(settings.priceAc)} · DC {settings.formatCurrency(
 								settings.priceDc
@@ -172,7 +142,7 @@
 				</summary>
 				<div class="space-y-3 border-t px-4 py-4">
 					<p class="text-sm text-muted-foreground">{m.welcome.pricesHint}</p>
-					{#each [{ id: 'welcome-ac', label: m.dataPage.priceAc, unit: m.dataPage.perKwh, value: settings.priceAc, set: (v: number) => (settings.priceAc = v) }, { id: 'welcome-dc', label: m.dataPage.priceDc, unit: m.dataPage.perKwh, value: settings.priceDc, set: (v: number) => (settings.priceDc = v) }, ...(reev ? [{ id: 'welcome-fuel', label: m.dataPage.fuelPrice(settings.fuelGrade), unit: m.dataPage.perLitre, value: settings.fuelPrice, set: (v: number) => (settings.fuelGrade === '95' ? (settings.fuelPrice95 = v) : (settings.fuelPrice92 = v)) }] : [])] as row (row.id)}
+					{#each [{ id: 'welcome-ac', label: m.dataPage.priceAc, unit: m.dataPage.perKwh, value: settings.priceAc, set: (v: number) => (settings.priceAc = v) }, { id: 'welcome-dc', label: m.dataPage.priceDc, unit: m.dataPage.perKwh, value: settings.priceDc, set: (v: number) => (settings.priceDc = v) }] as row (row.id)}
 						<div class="flex items-center justify-between gap-3">
 							<Label for={row.id} class="text-sm">{row.label}</Label>
 							<div class="flex items-center gap-2">

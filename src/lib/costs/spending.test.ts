@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { spending } from './spending';
 
-const PRICES = { ac: 3.97, dc: 7.67, fuel: 26.5, litresPer100km: 8 };
+const PRICES = { ac: 3.97, dc: 7.67 };
 const sessions = [
 	{ startTime: 100, kwhDelivered: 30, isDc: false },
 	{ startTime: 200, kwhDelivered: 20, isDc: true },
@@ -27,11 +27,6 @@ describe('spending over a period', () => {
 
 	it('finds the costliest single charge', () => {
 		expect(s.priciest).toEqual({ startTime: 200, cost: 20 * 7.67, isDc: true });
-	});
-
-	it('compares with petrol on the same distance', () => {
-		expect(s.petrol).toBeCloseTo(4 * 8 * 26.5, 6);
-		expect(s.saved).toBeCloseTo(s.petrol - s.total, 6);
 	});
 
 	it('stays sensible for a period with no driving or charging', () => {

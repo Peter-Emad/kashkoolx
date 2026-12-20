@@ -24,7 +24,6 @@
 		EGYPT_PRICES,
 		PRICES_AS_OF,
 		settings,
-		type FuelGrade,
 		type VehicleType
 	} from '#lib/state/settings.svelte.js';
 	import { ACCOUNTS_ENABLED } from '#lib/features.js';
@@ -74,7 +73,6 @@
 		if (files.length) void data.extend(files);
 	}
 
-	const FUEL_GRADES: FuelGrade[] = ['95', '92'];
 	const VEHICLES: VehicleType[] = ['ev', 'reev'];
 
 	/** The editable prices, in the order they are listed. */
@@ -96,41 +94,12 @@
 			step: '0.01',
 			get: () => settings.priceDc,
 			set: (value: number) => (settings.priceDc = value)
-		},
-		...(settings.vehicleType === 'reev'
-			? [
-					{
-						id: 'fuel-price',
-						label: m.dataPage.fuelPrice(settings.fuelGrade),
-						hint: m.dataPage.fuelPriceHint,
-						unit: m.dataPage.perLitre,
-						step: '0.25',
-						get: () => settings.fuelPrice,
-						set: (value: number) =>
-							settings.fuelGrade === '95'
-								? (settings.fuelPrice95 = value)
-								: (settings.fuelPrice92 = value)
-					},
-					{
-						id: 'consumption',
-						label: m.dataPage.consumption,
-						hint: m.dataPage.consumptionHint,
-						unit: m.dataPage.litresPer100,
-						step: '0.1',
-						get: () => settings.litresPer100km,
-						set: (value: number) => (settings.litresPer100km = value)
-					}
-				]
-			: [])
+		}
 	]);
 
 	function resetPrices() {
 		settings.priceAc = EGYPT_PRICES.ac;
 		settings.priceDc = EGYPT_PRICES.dc;
-		settings.fuelPrice95 = EGYPT_PRICES.petrol['95'];
-		settings.fuelPrice92 = EGYPT_PRICES.petrol['92'];
-		settings.litresPer100km = EGYPT_PRICES.litresPer100km;
-		settings.fuelGrade = '95';
 	}
 
 	function longDate(iso: string): string {
@@ -272,7 +241,7 @@
 				<div class="space-y-1 py-5">
 					<p class="text-[15px] font-medium">{m.dataPage.prices}</p>
 					<p class="text-sm text-muted-foreground">
-						{m.dataPage.pricesHint(longDate(PRICES_AS_OF.charging), longDate(PRICES_AS_OF.petrol))}
+						{m.dataPage.pricesHint(longDate(PRICES_AS_OF.charging))}
 					</p>
 				</div>
 				<div class="flex flex-wrap items-center gap-4 py-5">
@@ -323,31 +292,6 @@
 							<span class="w-20 text-sm text-muted-foreground">{row.unit}</span>
 						</div>
 					</div>
-					{#if row.id === 'price-dc' && settings.vehicleType === 'reev'}
-						<div class="flex flex-wrap items-center gap-4 py-5">
-							<div class="min-w-60 flex-1">
-								<p id="fuel-grade" class="text-[15px] font-medium">{m.dataPage.fuelGrade}</p>
-								<p class="text-sm text-muted-foreground">{m.dataPage.fuelGradeHint}</p>
-							</div>
-							<div
-								role="radiogroup"
-								aria-labelledby="fuel-grade"
-								class="inline-flex rounded-lg border p-1"
-							>
-								{#each FUEL_GRADES as grade (grade)}
-									<button
-										type="button"
-										role="radio"
-										aria-checked={settings.fuelGrade === grade}
-										class="h-9 min-w-24 rounded-md px-3 text-sm font-medium transition-colors hover:bg-accent aria-checked:bg-primary aria-checked:text-primary-foreground aria-checked:hover:bg-primary"
-										onclick={() => (settings.fuelGrade = grade)}
-									>
-										{m.dataPage.octane(grade)}
-									</button>
-								{/each}
-							</div>
-						</div>
-					{/if}
 				{/each}
 				<div class="py-4">
 					<Button variant="outline" size="sm" onclick={resetPrices}>{m.dataPage.resetPrices}</Button

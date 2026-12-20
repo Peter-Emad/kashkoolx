@@ -62,7 +62,10 @@ const NOISE = [
 	// A deploy replaced the chunks this tab was built against; SvelteKit reloads.
 	/dynamically imported module|Importing a module script failed/,
 	// Offline or a dropped connection: a `TypeError` from `fetch`, in Chrome, Firefox, Safari.
-	/^(Failed to fetch|NetworkError when attempting to fetch resource\.|Load failed)$/
+	/^(Failed to fetch|NetworkError when attempting to fetch resource\.|Load failed)$/,
+	// The browser would not install the offline worker: private windows, some
+	// in-app browsers. The app works without it, so this is not worth a report.
+	/ServiceWorker|service worker/i
 ];
 
 /** Errors that are not a bug in this app, or not one a report would help with. */

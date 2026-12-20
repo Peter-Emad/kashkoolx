@@ -1,7 +1,8 @@
 <!--
   What the period on screen cost, a card at a time: the first thing on the
-  dashboard, in plain numbers, before any chart. The petrol comparison is
-  one card among them, and only for cars with a range extender.
+  dashboard, in plain numbers, before any chart. A range-extender car also
+  burns petrol, which the export does not record: its owner can enter what
+  they spent, and the total covers both.
 -->
 <script lang="ts">
 	import { m } from '#lib/i18n/index.svelte.js';
@@ -28,11 +29,10 @@
 	const s = $derived(
 		spending(sessions, km, days, {
 			ac: settings.priceAc,
-			dc: settings.priceDc,
-			fuel: settings.fuelPrice,
-			litresPer100km: settings.litresPer100km
+			dc: settings.priceDc
 		})
 	);
+	const reev = $derived(settings.vehicleType === 'reev');
 	const money = (amount: number) =>
 		Number.isFinite(amount) ? settings.formatCurrency(amount) : '—';
 
@@ -89,14 +89,13 @@
 				href: sessionLink(s.priciest.startTime)
 			});
 		}
-		if (settings.vehicleType === 'reev' && km > 0) {
-			list.push({
-				key: 'petrol',
-				kicker:
-					s.saved >= 0 ? m.spend.saved(settings.fuelGrade) : m.spend.costlier(settings.fuelGrade),
-				value: money(Math.abs(s.saved)),
-				detail: m.spend.petrolDetail(money(s.petrol)),
-				accent: '--viz-3'
+		if (reev && settings.fuelSpent > 0) {
+			list.splice(1, 0, {
+				key: 'total',
+				kicker: m.spend.total,
+				value: money(s.total + settings.fuelSpent),
+				detail: m.spend.totalDetail(money(s.total), money(settings.fuelSpent)),
+				accent: '--viz-2'
 			});
 		}
 		return list;
@@ -172,5 +171,34 @@
 				{/if}
 			</article>
 		{/each}
+		{#if reev}
+			<article
+				data-card
+				role="listitem"
+				class="flex w-[78%] shrink-0 snap-start flex-col gap-2 rounded-2xl border border-dashed p-5 sm:w-64"
+			>
+				<label for="fuel-spent" class="text-sm font-medium text-muted-foreground"
+					>{m.spend.fuelSpent}</label
+				>
+				<div class="flex items-center gap-2">
+					<input
+						id="fuel-spent"
+						type="number"
+						inputmode="decimal"
+						min="0"
+						step="10"
+						placeholder="0"
+						value={settings.fuelSpent || ''}
+						oninput={(event) => {
+							const next = event.currentTarget.valueAsNumber;
+							settings.fuelSpent = Number.isFinite(next) && next > 0 ? next : 0;
+						}}
+						class="h-11 w-full min-w-0 rounded-md border bg-background px-3 text-lg tabular-nums focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+					/>
+					<span class="shrink-0 text-sm text-muted-foreground">{settings.currency}</span>
+				</div>
+				<p class="mt-auto text-sm leading-relaxed text-muted-foreground">{m.spend.fuelSpentHint}</p>
+			</article>
+		{/if}
 	</div>
 </section>

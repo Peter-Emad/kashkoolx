@@ -65,16 +65,7 @@
 	$effect(() => {
 		if (!prefsReady) return;
 		// Read every field, so a change to any of them stores them all.
-		void [
-			settings.onboarded,
-			settings.vehicleType,
-			settings.fuelGrade,
-			settings.priceAc,
-			settings.priceDc,
-			settings.fuelPrice95,
-			settings.fuelPrice92,
-			settings.litresPer100km
-		];
+		void [settings.onboarded, settings.vehicleType, settings.priceAc, settings.priceDc];
 		untrack(storePrefs);
 	});
 

@@ -28,9 +28,7 @@ const FORMAT: FactFormat = {
 	list: (items) => items.join(', '),
 	money: (amount) => settings.formatCurrency(amount),
 	chargingCost: (acKwh, dcKwh) =>
-		acKwh * settings.sessionPrice(false) + dcKwh * settings.sessionPrice(true),
-	petrolCost: (km) => settings.petrolCost(km),
-	fuelGrade: () => settings.fuelGrade
+		acKwh * settings.sessionPrice(false) + dcKwh * settings.sessionPrice(true)
 };
 
 /** `format` swaps single formatters, e.g. to read times in another zone. */

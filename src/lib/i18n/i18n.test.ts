@@ -77,7 +77,7 @@ describe('the Arabic edition', () => {
 			ar.landing.headline,
 			ar.landing.demo,
 			ar.dataPage.priceAc,
-			ar.dataPage.fuelGrade,
+			ar.welcome.vehicle,
 			ar.overview.monthlyCosts,
 			ar.tripsPage.cost,
 			ar.site.description,

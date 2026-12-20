@@ -34,7 +34,7 @@ export const landing = {
 	promise: 'Nothing leaves this browser, and nothing is saved',
 	headline: 'Your car has been keeping',
 	headlineAccent: 'a very detailed diary.',
-	lede: 'Drop in the export XPeng sends under the EU Data Act. You get your trips, charging and what it cost in pounds, your battery, and how much you saved against petrol.',
+	lede: 'Drop in the export XPeng sends under the EU Data Act. You get your trips, what charging cost you in pounds, your battery and your driving style.',
 	demo: 'Try it with a demo month',
 	noExport: 'No file yet? Here’s how to get it in five minutes',
 	welcome: 'Welcome back',
@@ -89,7 +89,7 @@ export const landing = {
 	about: {
 		title: 'A viewer for the XPeng data export',
 		body: [
-			'KashkoolX is a free, open-source viewer for the vehicle data XPeng hands out under the EU Data Act, made for owners in Egypt and built on the open-source LogbooX. The export is up to three CSV files of raw signals — a month is about 340 MB and 3.6 million rows, with no trips, no charging sessions and no locations in it. KashkoolX reads them in your browser and works out the rest: every trip second by second, charging sessions with what they cost at AC and DC prices in pounds, how that compares with octane 92 or 95, standby drain and real-world range, driving style, and a trip log to download as PDF, spreadsheet or CSV.',
+			'KashkoolX is a free, open-source viewer for the vehicle data XPeng hands out under the EU Data Act, made for owners in Egypt and built on the open-source LogbooX. The export is up to three CSV files of raw signals — a month is about 340 MB and 3.6 million rows, with no trips, no charging sessions and no locations in it. KashkoolX reads them in your browser and works out the rest: every trip second by second, charging sessions with what they cost at AC and DC prices in pounds, standby drain and real-world range, driving style, and a trip log to download as PDF, spreadsheet or CSV.',
 			'New to the export? Read [how to request your XPeng data](/guides/request-xpeng-data), [what the files contain](/guides/xpeng-export-format), [what the EU Data Act gives you](/guides/eu-data-act-car-data) and [how to draft a logbook from it](/guides/xpeng-driving-logbook).'
 		]
 	},

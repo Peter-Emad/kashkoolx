@@ -1,25 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { monthlyCosts, petrolCost } from './monthly';
+import { monthlyCosts } from './monthly';
 
 const CAIRO = 'Africa/Cairo';
-const PRICES = { ac: 3.97, dc: 7.67, fuel: 26.5, litresPer100km: 8 };
+const PRICES = { ac: 3.97, dc: 7.67 };
 /** Noon on a Cairo date, as epoch seconds. */
 const at = (date: string) => Date.parse(`${date}T10:00:00Z`) / 1000;
-
-describe('petrol comparison', () => {
-	it('costs a distance at the litres and price given', () => {
-		// 250 km at 8 L/100 km is 20 litres; at EGP 26.50 that is EGP 530.
-		expect(petrolCost(250, PRICES)).toBeCloseTo(530, 6);
-		expect(petrolCost(250, { ...PRICES, fuel: 24.5 })).toBeCloseTo(490, 6);
-	});
-
-	it('is nothing for no distance, or for nonsense', () => {
-		expect(petrolCost(0, PRICES)).toBe(0);
-		expect(petrolCost(-5, PRICES)).toBe(0);
-		expect(petrolCost(Number.NaN, PRICES)).toBe(0);
-		expect(petrolCost(100, { fuel: Number.NaN, litresPer100km: 8 })).toBe(0);
-	});
-});
 
 describe('monthly costs', () => {
 	const trips = [
@@ -43,22 +28,6 @@ describe('monthly costs', () => {
 		expect(november.ac).toBeCloseTo(20 * 3.97, 6);
 		expect(november.dc).toBeCloseTo(30 * 7.67, 6);
 		expect(november.total).toBeCloseTo(20 * 3.97 + 30 * 7.67, 6);
-	});
-
-	it('sets charging against petrol for the same distance', () => {
-		const [, november] = monthlyCosts(trips, sessions, CAIRO, PRICES);
-		expect(november.petrol).toBeCloseTo(530, 6);
-		expect(november.saved).toBeCloseTo(530 - (20 * 3.97 + 30 * 7.67), 6);
-	});
-
-	it('shows a loss as a negative saving when charging cost more', () => {
-		const [month] = monthlyCosts(
-			[{ startTime: at('2026-11-03'), distanceKm: 10 }],
-			[{ startTime: at('2026-11-03'), kwhDelivered: 50, isDc: true }],
-			CAIRO,
-			PRICES
-		);
-		expect(month.saved).toBeLessThan(0);
 	});
 
 	it('puts a trip in the month it started in the reader’s own time zone', () => {

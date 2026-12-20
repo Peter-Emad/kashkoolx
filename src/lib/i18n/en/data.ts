@@ -15,8 +15,8 @@ export const dataPage = {
 	imported: (count: number) => `Imported files (${count})`,
 	preferences: 'Preferences',
 	prices: 'Prices',
-	pricesHint: (charging: string, petrol: string) =>
-		`Start from Egyptian prices: public charging as of ${charging}, petrol as of ${petrol}. Change any of them to match what you pay.`,
+	pricesHint: (charging: string) =>
+		`Start from Egyptian public charging prices as of ${charging}. Change them to match what you pay.`,
 	priceAc: 'AC charging price',
 	priceAcHint:
 		'Slow charging, at home or a public AC charger. At home, use the price on your electricity bill.',

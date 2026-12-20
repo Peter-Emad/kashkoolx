@@ -4,7 +4,6 @@
  */
 
 import type { Prices } from './monthly';
-import { petrolCost } from './monthly';
 
 interface SessionLike {
 	startTime: number;
@@ -26,9 +25,6 @@ export interface Spending {
 	sessions: number;
 	/** The single costliest session, or null when there were none. */
 	priciest: { startTime: number; cost: number; isDc: boolean } | null;
-	/** What a petrol car would have spent on the same distance, and the difference. */
-	petrol: number;
-	saved: number;
 }
 
 export function spending(
@@ -58,7 +54,6 @@ export function spending(
 		}
 	}
 	const total = ac + dc;
-	const petrol = petrolCost(km, prices);
 	return {
 		total,
 		ac,
@@ -69,8 +64,6 @@ export function spending(
 		perDay: days > 0 ? total / days : Number.NaN,
 		perKm: km > 0 ? total / km : Number.NaN,
 		sessions: sessions.length,
-		priciest,
-		petrol,
-		saved: petrol - total
+		priciest
 	};
 }

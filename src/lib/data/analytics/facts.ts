@@ -31,7 +31,6 @@ export interface FactParams {
 	'longest-trip': { km: number; seconds: number; time: number };
 	'hardest-brake': { g: number; speed: number; time: number };
 	'energy-charged': { kwh: number; sessions: number };
-	'petrol-savings': { km: number; acKwh: number; dcKwh: number };
 	'charging-spend': { acKwh: number; dcKwh: number; sessions: number };
 	'departure-rhythm': {
 		hour: number;
@@ -210,8 +209,8 @@ export function headlineFacts(input: FactInputs): Fact[] {
 	}
 
 	// Costed when worded, at the prices the reader has set: the analysis
-	// knows the energy and the distance, not what anyone pays.
-	if (totalKm > 0 && charging.totalKwh > 0) {
+	// knows the energy, not what anyone pays.
+	if (charging.totalKwh > 0) {
 		let acKwh = 0;
 		let dcKwh = 0;
 		for (const session of charging.sessions) {
@@ -224,12 +223,6 @@ export function headlineFacts(input: FactInputs): Fact[] {
 			tone: 'headline',
 			params: { acKwh, dcKwh, sessions: charging.sessions.length },
 			href: '/dash/charging'
-		});
-		facts.push({
-			id: 'petrol-savings',
-			tone: 'headline',
-			params: { km: totalKm, acKwh, dcKwh },
-			href: '/dash/overview'
 		});
 	}
 

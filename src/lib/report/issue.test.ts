@@ -135,3 +135,15 @@ describe('describeError / signature', () => {
 		expect(signature(at(ORIGIN))).toBe(signature(at('http://localhost:5173')));
 	});
 });
+
+describe('offline worker refused', () => {
+	it('is not reported as a bug', () => {
+		expect(
+			isNoise({
+				name: 'TypeError',
+				message:
+					"Failed to register a ServiceWorker for scope ('https://peter-emad.github.io/kashkoolx/') with script ('https://peter-emad.github.io/kashkoolx/service-worker.js'): An unknown error occurred when fetching the script."
+			})
+		).toBe(true);
+	});
+});

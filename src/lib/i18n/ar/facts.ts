@@ -51,22 +51,6 @@ export const facts: FactCatalog = {
 		value: f.money(f.chargingCost(p.acKwh, p.dcKwh)),
 		detail: `في ${p.sessions} شحنة: AC ${f.money(f.chargingCost(p.acKwh, 0))}، و DC ${f.money(f.chargingCost(0, p.dcKwh))}.`
 	}),
-	'petrol-savings': (p, f) => {
-		const ev = f.chargingCost(p.acKwh, p.dcKwh);
-		const petrol = f.petrolCost(p.km);
-		return petrol >= ev
-			? {
-					kicker: `مقارنةً ببنزين ${f.fuelGrade()}، وفّرت`,
-					value: f.money(petrol - ev),
-					detail: `الشحن اتكلف ${f.money(ev)}. نفس المسافة بالبنزين كانت هتتكلف ${f.money(petrol)}.`
-				}
-			: {
-					kicker: `مقارنةً ببنزين ${f.fuelGrade()}، الشحن كلّفك`,
-					value: f.money(ev - petrol),
-					unit: 'زيادة',
-					detail: `الشحن اتكلف ${f.money(ev)}، والبنزين كان هيتكلف ${f.money(petrol)}. الشحن السريع هو الغالي.`
-				};
-	},
 	'departure-rhythm': (p, f) => ({
 		kicker: 'عادةً بتنزل الساعة',
 		value: f.hour(p.hour),

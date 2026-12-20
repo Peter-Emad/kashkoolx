@@ -41,7 +41,7 @@ export const welcome = {
 	evHint:
 		'Costs come from your charging prices. Picked wrong? Change it any time under Data & settings.',
 	reevHint:
-		'The petrol engine charges the battery on long drives. Pick the petrol you fill up with.',
+		'The export has no petrol data, so you can enter what you spent on petrol on the home page to see the full cost.',
 	petrol: 'Petrol you fill up with',
 	petrolHint: 'Savings are worked out against a petrol car using this grade.',
 	prices: 'Charging and petrol prices',

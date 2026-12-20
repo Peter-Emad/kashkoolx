@@ -15,8 +15,8 @@ export const dataPage = {
 	imported: (count: number) => `الملفات اللي اتفتحت (${count})`,
 	preferences: 'الإعدادات',
 	prices: 'الأسعار',
-	pricesHint: (charging: string, petrol: string) =>
-		`بادئين بأسعار مصر: الشحن العام من ${charging}، والبنزين من ${petrol}. غيّر أي سعر عشان يبقى زي اللي بتدفعه.`,
+	pricesHint: (charging: string) =>
+		`بادئين بأسعار الشحن العام في مصر من ${charging}. غيّرهم عشان يبقوا زي اللي بتدفعه.`,
 	priceAc: 'سعر شحن AC',
 	priceAcHint:
 		'الشحن البطيء، في البيت أو على شاحن AC عام. لو بتشحن في البيت، حط سعر الكيلووات اللي على فاتورة الكهربا.',

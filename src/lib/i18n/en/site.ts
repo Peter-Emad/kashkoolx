@@ -14,7 +14,7 @@ export const site = {
 export const featuresPage = {
 	title: 'Features',
 	description:
-		'Everything KashkoolX makes of an XPeng data export: trips, charging costs at Egyptian AC and DC prices, a comparison with petrol, battery, driving style and a trip logbook.',
+		'Everything KashkoolX makes of an XPeng data export: trips, charging costs at Egyptian AC and DC prices, battery, driving style and a trip logbook.',
 	eyebrow: 'Features',
 	headline: 'Everything the export can tell you.',
 	lede: 'The file XPeng sends is raw signals and nothing else: no trips, no charging sessions, no summary. All of it is worked out in your browser.',
@@ -64,8 +64,8 @@ export const featuresPage = {
 					body: 'Every session is costed at its own price: AC for slow charging at home or a public AC charger, DC for fast charging. Both start from current Egyptian public charging prices.'
 				},
 				{
-					title: 'Against petrol',
-					body: 'What a petrol car would have spent on the same distance, at octane 95 or 92 — and how much you saved.'
+					title: 'Range-extender cars',
+					body: 'The export has no petrol data. Enter what you spent on petrol for the period, and the total covers charging and petrol together.'
 				},
 				{
 					title: 'Your own prices',
@@ -119,7 +119,7 @@ export const featuresPage = {
 export const faqPage = {
 	title: 'FAQ',
 	description:
-		'Questions about KashkoolX: getting your XPeng data export in Egypt, privacy, charging and petrol prices, combining months and the logbook.',
+		'Questions about KashkoolX: getting your XPeng data export in Egypt, privacy, charging prices, combining months and the logbook.',
 	eyebrow: 'FAQ',
 	headline: 'Questions, answered.',
 	lede: 'Something missing?',
@@ -176,9 +176,9 @@ export const faqPage = {
 					]
 				},
 				{
-					q: 'And the petrol prices?',
+					q: 'My XPeng has a range extender. Is the petrol included?',
 					a: [
-						'Octane 95 at EGP 26.50 and octane 92 at EGP 24.50 a litre, the prices set on 10 December 2026. Pick either grade under Data; 95 is the default. The comparison assumes a petrol car using 8 litres per 100 km, which you can change too.'
+						'Not automatically: the export has no fuel data at all — no fuel level, litres or engine signal. Enter what you spent on petrol for the period on the home page, and the total shows charging and petrol together. Trips where the engine charged the battery are marked REx.'
 					]
 				},
 				{
@@ -201,7 +201,7 @@ export const faqPage = {
 				{
 					q: 'Is anything saved on my device?',
 					a: [
-						'No. The export lives in the tab’s memory only and is gone when you close it. The browser only remembers settings: your language, light or dark theme, petrol grade and prices.'
+						'No. The export lives in the tab’s memory only and is gone when you close it. The browser only remembers settings: your language, light or dark theme, car type and charging prices.'
 					]
 				},
 				{
@@ -257,7 +257,7 @@ export const faqPage = {
 				{
 					q: 'Who made it?',
 					a: [
-						'KashkoolX is made for XPeng owners in Egypt and built on [LogbooX](https://github.com/schliflo/logboox), the open-source viewer by schliflo. It adds Arabic, Egyptian prices and a comparison with petrol, and leaves out the accounts.'
+						'KashkoolX is made for XPeng owners in Egypt and built on [LogbooX](https://github.com/schliflo/logboox), the open-source viewer by schliflo. It adds Arabic, Egyptian charging prices, and leaves out the accounts.'
 					]
 				},
 				{

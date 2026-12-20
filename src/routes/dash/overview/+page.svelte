@@ -54,7 +54,6 @@
 	const coverage = $derived(dataset.time.length / stats.recordedSeconds);
 	const kwhPer100km = $derived(totalKm > 0 ? (stats.charging.totalKwh / totalKm) * 100 : NaN);
 	const cost = $derived(settings.chargingCost(stats.charging.sessions));
-	const petrol = $derived(settings.petrolCost(totalKm));
 
 	const calendar = $derived(
 		stats.days.map((day) => ({
@@ -92,11 +91,7 @@
 	);
 	const highlightText = $derived(highlight ? factText(highlight) : null);
 	const moments = $derived(
-		whole.facts.headline.filter(
-			(fact) => fact.id !== 'petrol-savings' || settings.vehicleType === 'reev'
-		).length +
-			whole.facts.habit.length +
-			Math.min(3, whole.facts.quirk.length)
+		whole.facts.headline.length + whole.facts.habit.length + Math.min(3, whole.facts.quirk.length)
 	);
 
 	const latestTrips = $derived(
@@ -147,20 +142,6 @@
 				settings.formatCurrency(settings.priceDc)
 			)
 		},
-		...(settings.vehicleType === 'reev'
-			? [
-					{
-						kicker: m.overview.petrolCost,
-						value: settings.formatCurrency(petrol),
-						unit: '',
-						accent: '--viz-2',
-						detail:
-							petrol >= cost
-								? m.overview.saved(settings.formatCurrency(petrol - cost), settings.fuelGrade)
-								: m.overview.costlier(settings.formatCurrency(cost - petrol), settings.fuelGrade)
-					}
-				]
-			: []),
 		{
 			kicker: m.overview.consumption,
 			explain: m.glossary.consumption,
@@ -298,10 +279,7 @@
 
 	<section
 		aria-label={m.overview.atAGlance}
-		class="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border bg-border {settings.vehicleType ===
-		'reev'
-			? 'lg:grid-cols-3 2xl:grid-cols-6'
-			: 'lg:grid-cols-5'}"
+		class="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border bg-border lg:grid-cols-5"
 	>
 		{#each glance as stat (stat.accent)}
 			<div class="bg-card p-5 last:col-span-2 sm:p-6 lg:last:col-span-1">

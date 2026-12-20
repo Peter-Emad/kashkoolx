@@ -20,6 +20,14 @@ export const spend = {
 	saved: (grade: string) => `وفّرت مقارنةً ببنزين ${grade}`,
 	costlier: (grade: string) => `أكتر من بنزين ${grade}`,
 	petrolDetail: (petrol: string) => `نفس المسافة بالبنزين: ${petrol}.`,
+	assumption: (litres: string, grade: string, price: string) =>
+		`* مقارنةً بعربية بنزين بتصرف ${litres} لتر/100 كم بنزين ${grade} بسعر ${price} للتر. تقدر تغيّرهم من الداتا والإعدادات.`,
+	fuelSpent: 'البنزين اللي موّنته',
+	fuelSpentHint:
+		'الملف مفيهوش داتا البنزين، فاكتب صرفت كام بنزين في الفترة دي عشان تشوف التكلفة كلها.',
+	fuelSpentLabel: 'البنزين اللي صرفته في الفترة دي',
+	total: 'الشحن والبنزين مع بعض',
+	totalDetail: (charging: string, fuel: string) => `شحن ${charging} + بنزين ${fuel}.`,
 	previous: 'الكارت اللي قبله',
 	next: 'الكارت اللي بعده',
 	seeIt: 'شوف الشحنة دي',

@@ -18,12 +18,8 @@ function reset() {
 	store.clear();
 	settings.onboarded = false;
 	settings.vehicleType = 'ev';
-	settings.fuelGrade = '95';
 	settings.priceAc = EGYPT_PRICES.ac;
 	settings.priceDc = EGYPT_PRICES.dc;
-	settings.fuelPrice95 = EGYPT_PRICES.petrol['95'];
-	settings.fuelPrice92 = EGYPT_PRICES.petrol['92'];
-	settings.litresPer100km = EGYPT_PRICES.litresPer100km;
 }
 
 describe('remembered preferences', () => {
@@ -39,22 +35,11 @@ describe('remembered preferences', () => {
 		expect(settings.onboarded).toBe(true);
 	});
 
-	it('brings back the petrol grade and prices chosen', () => {
-		settings.fuelGrade = '92';
-		settings.priceAc = 2.34;
-		settings.priceDc = 6.5;
-		storePrefs();
-		reset();
-		store.set(
-			'kashkoolx:prefs',
-			JSON.stringify({ onboarded: true, fuelGrade: '92', priceAc: 2.34, priceDc: 6.5 })
-		);
+	it('brings back the prices chosen', () => {
+		store.set('kashkoolx:prefs', JSON.stringify({ onboarded: true, priceAc: 2.34, priceDc: 6.5 }));
 		restorePrefs();
-		expect(settings.fuelGrade).toBe('92');
 		expect(settings.priceAc).toBe(2.34);
 		expect(settings.priceDc).toBe(6.5);
-		// Untouched fields keep the defaults.
-		expect(settings.fuelPrice95).toBe(EGYPT_PRICES.petrol['95']);
 	});
 
 	it('remembers whether the car has a range extender', () => {
@@ -70,13 +55,12 @@ describe('remembered preferences', () => {
 	it('ignores damaged or out-of-range entries', () => {
 		store.set(
 			'kashkoolx:prefs',
-			JSON.stringify({ fuelGrade: '100', priceAc: -3, priceDc: 'free', litresPer100km: null })
+			JSON.stringify({ vehicleType: 'tank', priceAc: -3, priceDc: 'free' })
 		);
 		restorePrefs();
-		expect(settings.fuelGrade).toBe('95');
+		expect(settings.vehicleType).toBe('ev');
 		expect(settings.priceAc).toBe(EGYPT_PRICES.ac);
 		expect(settings.priceDc).toBe(EGYPT_PRICES.dc);
-		expect(settings.litresPer100km).toBe(EGYPT_PRICES.litresPer100km);
 
 		store.set('kashkoolx:prefs', '{not json');
 		expect(() => restorePrefs()).not.toThrow();
@@ -86,16 +70,7 @@ describe('remembered preferences', () => {
 		storePrefs();
 		const saved = JSON.parse(store.get('kashkoolx:prefs')!);
 		expect(Object.keys(saved).sort()).toEqual(
-			[
-				'fuelGrade',
-				'fuelPrice92',
-				'fuelPrice95',
-				'litresPer100km',
-				'onboarded',
-				'priceAc',
-				'priceDc',
-				'vehicleType'
-			].sort()
+			['onboarded', 'priceAc', 'priceDc', 'vehicleType'].sort()
 		);
 	});
 });
