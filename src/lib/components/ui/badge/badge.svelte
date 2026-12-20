@@ -23,6 +23,7 @@
 </script>
 
 <script lang="ts">
+	import { withBase } from '#lib/paths.js';
 	import { cn, type WithElementRef } from '#lib/utils.js';
 	import type { HTMLAnchorAttributes } from 'svelte/elements';
 
@@ -42,7 +43,7 @@
 	this={href ? 'a' : 'span'}
 	bind:this={ref}
 	data-slot="badge"
-	{href}
+	href={withBase(href)}
 	class={cn(badgeVariants({ variant }), className)}
 	{...restProps}
 >

@@ -54,7 +54,7 @@
 	<Sidebar.MenuItem>
 		<Sidebar.MenuButton isActive={current} tooltipContent={label} class="h-10 text-[15px]">
 			{#snippet child({ props })}
-				<a {href} {...props} aria-current={current ? 'page' : undefined}>
+				<a href={withBase(href)} {...props} aria-current={current ? 'page' : undefined}>
 					<Icon />
 					<span>{label}</span>
 				</a>
