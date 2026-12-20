@@ -33,7 +33,8 @@ export const logbookPage = {
 	arrivalsAt: (place: string) => `الوصول لـ ${place}`,
 	arrivalsUnit: 'وصول',
 	arrivals: (count: string, n: number) => `${count} ${s(n, 'مرة وصول', 'مرتين وصول', 'مرات وصول')}`,
-	departures: (count: string, n: number) => `${count} ${s(n, 'مرة خروج', 'مرتين خروج', 'مرات خروج')}`,
+	departures: (count: string, n: number) =>
+		`${count} ${s(n, 'مرة خروج', 'مرتين خروج', 'مرات خروج')}`,
 	commute: 'مشوار الشغل',
 	commuteHint: 'المشوار اللي بتعمله أكتر من أي مشوار تاني، رايح وجاي.',
 	out: 'رايح',
@@ -51,7 +52,8 @@ export const logbookPage = {
 		`${km} في المجمل · ${weekday} في أيام الشغل، ${weekend} في الويك إند · آخر مرة ${last}`,
 	trip: (index: number) => `مشوار ${index}`,
 	completeness: 'الاكتمال',
-	completenessHint: 'الكشكول الكامل بيغطي كل كيلومتر العربية اتحركته، وده مهم لو بتحسب مشاوير الشغل.',
+	completenessHint:
+		'الكشكول الكامل بيغطي كل كيلومتر العربية اتحركته، وده مهم لو بتحسب مشاوير الشغل.',
 	unwritten: (count: string, n: number) =>
 		n === 1 ? `فيه مشوار لسه ملوش أي حاجة مكتوبة.` : `${count} مشوار لسه ملهمش أي حاجة مكتوبة.`,
 	labelNext: 'اكتب اللي بعده',

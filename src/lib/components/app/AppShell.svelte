@@ -130,7 +130,8 @@
 		<Sidebar.Rail />
 	</Sidebar.Root>
 
-	<Sidebar.Inset>
+	<!-- min-w-0: a wide table scrolls inside its card instead of widening the page. -->
+	<Sidebar.Inset class="min-w-0">
 		<header
 			class="sticky top-0 z-10 border-b bg-background/80 px-4 backdrop-blur-lg supports-[backdrop-filter]:bg-background/70 sm:px-6 lg:px-10"
 		>
@@ -143,7 +144,7 @@
 			</div>
 			<SectionTabs />
 		</header>
-		<main class="flex-1 px-4 pt-8 sm:px-6 lg:px-10 {withCar ? 'pb-28 md:pb-16' : 'pb-16'}">
+		<main class="min-w-0 flex-1 px-4 pt-8 sm:px-6 lg:px-10 {withCar ? 'pb-28 md:pb-16' : 'pb-16'}">
 			{@render children()}
 		</main>
 	</Sidebar.Inset>

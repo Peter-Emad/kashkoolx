@@ -127,7 +127,13 @@
 
 <svelte:head>
 	<!-- Otherwise found only once the stylesheet has arrived. -->
-	<link rel="preload" href={withBase(geistLatin)} as="font" type="font/woff2" crossorigin="anonymous" />
+	<link
+		rel="preload"
+		href={withBase(geistLatin)}
+		as="font"
+		type="font/woff2"
+		crossorigin="anonymous"
+	/>
 	<link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
 	<link rel="icon" href={withBase('/favicon.ico')} sizes="32x32" />
 	<link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />

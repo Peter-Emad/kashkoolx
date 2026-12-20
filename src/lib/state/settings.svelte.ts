@@ -208,7 +208,8 @@ export function restorePrefs(): void {
 	const price = (value: unknown, fallback: number) =>
 		typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : fallback;
 	settings.onboarded = saved.onboarded === true;
-	if (saved.vehicleType === 'ev' || saved.vehicleType === 'reev') settings.vehicleType = saved.vehicleType;
+	if (saved.vehicleType === 'ev' || saved.vehicleType === 'reev')
+		settings.vehicleType = saved.vehicleType;
 	if (saved.fuelGrade === '92' || saved.fuelGrade === '95') settings.fuelGrade = saved.fuelGrade;
 	settings.priceAc = price(saved.priceAc, settings.priceAc);
 	settings.priceDc = price(saved.priceDc, settings.priceDc);

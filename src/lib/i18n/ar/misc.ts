@@ -8,8 +8,7 @@ export const range = {
 	more: 'أكتر',
 	moreRanges: 'فترات تانية',
 	updating: 'بيتحدث',
-	showingOnly: (label: string) =>
-		`بنعرض ${label} بس. المجاميع والرسومات للفترة دي، مش للملف كله.`,
+	showingOnly: (label: string) => `بنعرض ${label} بس. المجاميع والرسومات للفترة دي، مش للملف كله.`,
 	showEverything: 'اعرض كل حاجة',
 	recent: 'الأخيرة',
 	months: 'الشهور',
@@ -53,8 +52,7 @@ export const offline = {
 	updateDetail: 'اعمل reload عشان تستخدمها. اللي مفتوح دلوقتي هتحتاج تحطه تاني بعدها.',
 	reload: 'Reload',
 	ready: 'جاهز يشتغل من غير نت',
-	readyDetail:
-		'التطبيق اتحفظ في المتصفح وبيفتح من غير نت. ملفاتك مش محفوظة: حطها تاني كل مرة.'
+	readyDetail: 'التطبيق اتحفظ في المتصفح وبيفتح من غير نت. ملفاتك مش محفوظة: حطها تاني كل مرة.'
 };
 
 /** Notices raised by the stores rather than by a page. */
@@ -64,8 +62,7 @@ export const notices = {
 	rangeFailed: 'الفترة دي ماتعرضتش',
 	somethingWrong: 'حصلت مشكلة.',
 	notKept: 'مفيش حاجة بتتحفظ',
-	notKeptDetail: (_reason: string) =>
-		'ملفك بيتقري في التابة دي بس. اقفلها وهيروح من الجهاز.',
+	notKeptDetail: (_reason: string) => 'ملفك بيتقري في التابة دي بس. اقفلها وهيروح من الجهاز.',
 	kept: 'اتحفظ في المتصفح',
 	keptDetail: 'الملف ده اتحفظ على جهازك.',
 	notCopied: 'الملف ده ماتنسخش على حسابك',

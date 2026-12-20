@@ -38,8 +38,10 @@ export const welcome = {
 	vehicle: 'Your XPeng',
 	ev: 'Electric (EV)',
 	reev: 'Range extender (EREV)',
-	evHint: 'Costs come from your charging prices. Picked wrong? Change it any time under Data & settings.',
-	reevHint: 'The petrol engine charges the battery on long drives. Pick the petrol you fill up with.',
+	evHint:
+		'Costs come from your charging prices. Picked wrong? Change it any time under Data & settings.',
+	reevHint:
+		'The petrol engine charges the battery on long drives. Pick the petrol you fill up with.',
 	petrol: 'Petrol you fill up with',
 	petrolHint: 'Savings are worked out against a petrol car using this grade.',
 	prices: 'Charging and petrol prices',

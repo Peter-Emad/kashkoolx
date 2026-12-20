@@ -50,7 +50,8 @@ export function monthlyCosts(
 	prices: Prices
 ): MonthCost[] {
 	const format = new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit' });
-	const monthOf = (epochSeconds: number) => format.format(new Date(epochSeconds * 1000)).slice(0, 7);
+	const monthOf = (epochSeconds: number) =>
+		format.format(new Date(epochSeconds * 1000)).slice(0, 7);
 
 	const byKey = new Map<string, { km: number; acKwh: number; dcKwh: number }>();
 	const get = (key: string) => {

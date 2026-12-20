@@ -38,7 +38,8 @@ export const welcome = {
 	vehicle: 'عربيتك XPeng',
 	ev: 'كهربا بس (EV)',
 	reev: 'فيها موتور بنزين بيشحن (EREV)',
-	evHint: 'التكاليف بتتحسب من أسعار الشحن بتاعتك. اخترت غلط؟ غيّرها في أي وقت من الداتا والإعدادات.',
+	evHint:
+		'التكاليف بتتحسب من أسعار الشحن بتاعتك. اخترت غلط؟ غيّرها في أي وقت من الداتا والإعدادات.',
 	reevHint: 'موتور البنزين بيشحن البطارية في المشاوير الطويلة. اختار البنزين اللي بتموّن بيه.',
 	petrol: 'البنزين اللي بتموّن بيه',
 	petrolHint: 'التوفير بيتحسب قصاد عربية بنزين بتستخدم النوع ده.',
@@ -64,7 +65,7 @@ export const format = {
 	},
 	seconds: (s: number) => `${s} ث`,
 	minutes: (min: number, _short: boolean) => `${min} د`,
-	hoursMinutes: (h: number, mm: string, _short: boolean) => `${h} س ${mm} د`
+	hoursMinutes: (h: number, mm: string, _short: boolean) => `${h}س ${mm}د`
 };
 
 export const nav = {

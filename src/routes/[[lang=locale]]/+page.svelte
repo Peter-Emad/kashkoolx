@@ -171,7 +171,7 @@
 								onclick={() => data.openRecord()}
 							>
 								{m.landing.open}
-								<ArrowRightIcon class="rtl:-scale-x-100 size-4" />
+								<ArrowRightIcon class="size-4 rtl:-scale-x-100" />
 							</Button>
 							<p class="mt-4 text-xs leading-relaxed text-muted-foreground">
 								{m.landing.joinOn}
@@ -219,7 +219,9 @@
 							<summary
 								class="flex cursor-pointer list-none items-center gap-2 px-1 text-sm text-muted-foreground hover:text-foreground"
 							>
-								<ChevronRightIcon class="rtl:-scale-x-100 size-4 transition-transform group-open:rotate-90" />
+								<ChevronRightIcon
+									class="size-4 transition-transform group-open:rotate-90 rtl:-scale-x-100"
+								/>
 								{m.landing.imported(history.count)}
 							</summary>
 							<ExportLibrary />

@@ -141,7 +141,7 @@
 	<div class="mx-auto max-w-5xl space-y-6">
 		<div class="flex items-center gap-3">
 			<Button variant="ghost" size="sm" onclick={() => goto(withBase('/dash/charging'))}>
-				<ArrowLeftIcon class="rtl:-scale-x-100 size-4" />
+				<ArrowLeftIcon class="size-4 rtl:-scale-x-100" />
 				{m.charging.allSessions}
 			</Button>
 			<span class="text-sm text-muted-foreground">{fullDateTime(selected.startTime)}</span>
@@ -322,8 +322,7 @@
 										<Table.Cell class="text-end tabular-nums">
 											{num(session.kwhDelivered, 1)} kWh
 										</Table.Cell>
-										<Table.Cell class="text-end tabular-nums"
-											>{num(session.maxKw, 1)} kW</Table.Cell
+										<Table.Cell class="text-end tabular-nums">{num(session.maxKw, 1)} kW</Table.Cell
 										>
 										<Table.Cell class="text-end tabular-nums">
 											{num(session.socStart)}% → {num(session.socEnd)}%

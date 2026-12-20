@@ -15,7 +15,6 @@
  * values.
  */
 
-
 export const SITE_NAME = 'KashkoolX';
 
 export const SITE_DESCRIPTION =

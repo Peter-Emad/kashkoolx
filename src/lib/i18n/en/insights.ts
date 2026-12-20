@@ -57,7 +57,8 @@ export const privacyPage = {
 		`The ${samples} samples from these exports exist only in this tab's memory. Nothing is written to this browser's storage.`,
 	keptOne: (samples: string) =>
 		`The ${samples} samples in front of you exist only in this tab's memory. Nothing is written to this browser's storage.`,
-	staysHere: ' Close the tab and they are gone from this device; to see them again, drop the files in again.',
+	staysHere:
+		' Close the tab and they are gone from this device; to see them again, drop the files in again.',
 	windowMany: (sources: number, days: number) =>
 		`These ${sources} exports cover ${days} days between them. Each one XPeng sends covers a rolling thirty days, so keeping them is the only way to hold a record longer than that.`,
 	windowOne: (days: number) =>

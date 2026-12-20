@@ -26,17 +26,20 @@ export const overview = {
 	energyCharged: 'الطاقة المشحونة',
 	sessions: (count: number) => `${count} شحنة`,
 	chargingCost: 'تكلفة الشحن',
-	atPrice: (ac: string, dc: string) => `AC بـ ${ac} · DC بـ ${dc} للكيلووات ساعة، تقدر تغيّرهم من الداتا`,
+	atPrice: (ac: string, dc: string) =>
+		`AC بـ ${ac} · DC بـ ${dc} للكيلووات ساعة، تقدر تغيّرهم من الداتا`,
 	petrolCost: 'نفس المسافة بالبنزين',
 	saved: (amount: string, grade: string) => `وفّرت ${amount} مقارنةً ببنزين ${grade}`,
 	costlier: (amount: string, grade: string) => `${amount} أكتر من بنزين ${grade}`,
 	monthlyCosts: 'كل شهر اتكلف كام',
-	monthlyCostsHint: (grade: string) => `الشحن بأسعار AC و DC بتاعتك، قصاد بنزين ${grade} لنفس المسافة.`,
+	monthlyCostsHint: (grade: string) =>
+		`الشحن بأسعار AC و DC بتاعتك، قصاد بنزين ${grade} لنفس المسافة.`,
 	monthlyCostsHintEv: 'الشحن بأسعار AC و DC بتاعتك.',
 	month: 'الشهر',
 	petrolShort: (grade: string) => `بنزين ${grade}`,
 	savedShort: 'وفّرت',
-	monthlyCostsNote: 'الشهر بيتحسب حسب ميعاد بداية كل مشوار أو شحنة، بتوقيتك. غيّر الأسعار من صفحة الداتا.',
+	monthlyCostsNote:
+		'الشهر بيتحسب حسب ميعاد بداية كل مشوار أو شحنة، بتوقيتك. غيّر الأسعار من صفحة الداتا.',
 	consumption: 'الاستهلاك',
 	odometerNow: (km: string) => `العدّاد دلوقتي ${km}`,
 	perDay: 'المسافة في اليوم',

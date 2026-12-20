@@ -34,6 +34,11 @@
 		return [...headline, ...stats.facts.habit, ...stats.facts.quirk.slice(0, 3)];
 	});
 
+	/** Savings read green; everything else takes the next colour in turn. */
+	function accentFor(fact: Fact, index: number): string {
+		return fact.id === 'petrol-savings' ? '--viz-3' : accents[index % accents.length];
+	}
+
 	const accents = [
 		'--viz-1',
 		'--viz-3',
@@ -90,9 +95,10 @@
 			>
 				<div
 					class="pointer-events-none absolute inset-0"
-					style="background: radial-gradient(70% 60% at 50% 45%, color-mix(in oklab, var({accents[
-						index % accents.length
-					]}) 26%, transparent), transparent 72%)"
+					style="background: radial-gradient(70% 60% at 50% 45%, color-mix(in oklab, var({accentFor(
+						fact,
+						index
+					)}) 26%, transparent), transparent 72%)"
 					aria-hidden="true"
 				></div>
 
@@ -104,7 +110,7 @@
 					<p class="mt-6 flex flex-wrap items-baseline justify-center gap-3">
 						<span
 							class="text-8xl font-extrabold tracking-tighter tabular-nums sm:text-[11rem] sm:leading-none"
-							style="color: var({accents[index % accents.length]})"
+							style="color: var({accentFor(fact, index)})"
 						>
 							{text.value}
 						</span>
@@ -173,7 +179,7 @@
 				class:w-6={index === active}
 				class:w-1.5={index !== active}
 				style="background: {index === active
-					? `var(${accents[index % accents.length]})`
+					? `var(${accentFor(fact, index)})`
 					: 'var(--viz-grid)'}"
 				aria-label={m.wrapped.goTo(factText(fact).kicker)}
 				onclick={() => scrollTo(index)}

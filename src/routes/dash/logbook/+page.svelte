@@ -47,9 +47,7 @@
 	const kwhPrice = $derived(settings.blendedPrice(stats.charging.sessions));
 	const notes = $derived(logbook.bound.byTrip);
 
-	const analysis = $derived(
-		analyseLogbook(stats.trips, notes, settings.timeZone, kwhPrice)
-	);
+	const analysis = $derived(analyseLogbook(stats.trips, notes, settings.timeZone, kwhPrice));
 
 	// The same book the trips page offers, assembled once so the two agree.
 	const vehicle = $derived(
@@ -124,7 +122,7 @@
 			<Card.Content>
 				<Button href={withBase(nextUnlabelled !== null ? tripLink(nextUnlabelled) : '/dash/trips')}>
 					{m.logbookPage.labelTrip}
-					<ArrowRightIcon class="rtl:-scale-x-100 size-4" />
+					<ArrowRightIcon class="size-4 rtl:-scale-x-100" />
 				</Button>
 			</Card.Content>
 		</Card.Root>

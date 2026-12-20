@@ -1,5 +1,5 @@
-# Checks every branch and pull request with exactly what the deploy workflow
-# runs before it ships, so a green tick here means the same build succeeded.
+# Checks every branch and pull request with what the Pages workflow runs
+# before it publishes, so a green tick here means the same build succeeded.
 name: CI
 
 on:
@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   check:
-    name: Lint, types, tests, build, smoke
+    name: Lint, types, tests, build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -34,13 +34,5 @@ jobs:
       - run: pnpm test
 
       - run: pnpm build
-
-      # The Cloudflare adapter writes its Worker to whatever `main` names in
-      # wrangler.jsonc, deleting what was there. A stray change to that field
-      # would leave nothing to deploy, and the deploy itself would still pass.
-      - name: The adapter produced a Worker
-        run: test -f .svelte-kit/cloudflare/_worker.js
-
-      # The built Worker under Wrangler, with its bindings: what the unit
-      # tests cannot see. See tooling/smoke.ts.
-      - run: pnpm test:smoke
+        env:
+          BASE_PATH: /kashkoolx

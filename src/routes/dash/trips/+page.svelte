@@ -333,7 +333,10 @@
 						{m.tripsPage.count(sorted.length)}
 					</a>
 					{#if unlabelled > 0 && !shared}
-						<a href={withBase('/dash/trips/label')} class="text-xs text-muted-foreground hover:text-foreground">
+						<a
+							href={withBase('/dash/trips/label')}
+							class="text-xs text-muted-foreground hover:text-foreground"
+						>
 							{m.tripsPage.labelOneByOne}
 						</a>
 					{/if}
@@ -379,7 +382,7 @@
 		<div class="min-w-0 space-y-6">
 			<div class="flex items-center gap-3">
 				<Button variant="ghost" size="sm" href={withBase(listLink)} class="xl:hidden">
-					<ArrowLeftIcon class="rtl:-scale-x-100 size-4" />
+					<ArrowLeftIcon class="size-4 rtl:-scale-x-100" />
 					{m.tripsPage.allTrips}
 				</Button>
 				<div class="min-w-0">
@@ -399,9 +402,10 @@
 						size="icon"
 						aria-label={m.tripsPage.previousTrip}
 						disabled={!neighbours.previous}
-						onclick={() => neighbours.previous && goto(withBase(linkTo(neighbours.previous.startTime)))}
+						onclick={() =>
+							neighbours.previous && goto(withBase(linkTo(neighbours.previous.startTime)))}
 					>
-						<ChevronLeftIcon class="rtl:-scale-x-100 size-4" />
+						<ChevronLeftIcon class="size-4 rtl:-scale-x-100" />
 					</Button>
 					<Button
 						variant="ghost"
@@ -410,7 +414,7 @@
 						disabled={!neighbours.next}
 						onclick={() => neighbours.next && goto(withBase(linkTo(neighbours.next.startTime)))}
 					>
-						<ChevronRightIcon class="rtl:-scale-x-100 size-4" />
+						<ChevronRightIcon class="size-4 rtl:-scale-x-100" />
 					</Button>
 					{#if ACCOUNTS_ENABLED}
 						<ShareButton
@@ -445,7 +449,7 @@
 						onclick={() => goto(withBase(linkTo(nextUnlabelled.startTime)))}
 					>
 						{m.tripsPage.nextUnlabelled}
-						<ArrowRightIcon class="rtl:-scale-x-100 size-4" />
+						<ArrowRightIcon class="size-4 rtl:-scale-x-100" />
 					</Button>
 				</div>
 			{/if}
@@ -623,7 +627,12 @@
 					<div class="flex flex-wrap items-center gap-2 pt-2">
 						{@render chips()}
 						{#if unlabelled > 0}
-							<Button href={withBase('/dash/trips/label')} variant="ghost" size="sm" class="ms-auto">
+							<Button
+								href={withBase('/dash/trips/label')}
+								variant="ghost"
+								size="sm"
+								class="ms-auto"
+							>
 								<ListChecksIcon class="size-4" />
 								{m.tripsPage.labelOneByOne}
 							</Button>
@@ -761,7 +770,9 @@
 												: '—'}
 										{/if}
 									</Table.Cell>
-									<Table.Cell class="text-end tabular-nums">{money(tripCost(row.energyKwh))}</Table.Cell>
+									<Table.Cell class="text-end tabular-nums"
+										>{money(tripCost(row.energyKwh))}</Table.Cell
+									>
 									<Table.Cell class="text-end text-muted-foreground tabular-nums"
 										>{money(costPer100(row.energyKwh, row.distanceKm))}</Table.Cell
 									>

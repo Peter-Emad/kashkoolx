@@ -18,7 +18,8 @@ export const dataPage = {
 	pricesHint: (charging: string, petrol: string) =>
 		`Start from Egyptian prices: public charging as of ${charging}, petrol as of ${petrol}. Change any of them to match what you pay.`,
 	priceAc: 'AC charging price',
-	priceAcHint: 'Slow charging, at home or a public AC charger. At home, use the price on your electricity bill.',
+	priceAcHint:
+		'Slow charging, at home or a public AC charger. At home, use the price on your electricity bill.',
 	priceDc: 'DC charging price',
 	priceDcHint: 'Fast charging on a public DC charger.',
 	perKwh: 'per kWh',
@@ -32,7 +33,8 @@ export const dataPage = {
 	consumptionHint: 'A comparable petrol car. 8 L/100 km is a typical family SUV in the city.',
 	litresPer100: 'L/100 km',
 	resetPrices: 'Back to the default prices',
-	vehicleEvHint: 'Battery only. Pick the range extender if your XPeng has a petrol engine that charges it.',
+	vehicleEvHint:
+		'Battery only. Pick the range extender if your XPeng has a petrol engine that charges it.',
 	currency: 'Currency',
 	currencyHint: 'Used for every price and cost.',
 	distanceUnit: 'Distance unit',

@@ -50,7 +50,8 @@ export const logbookPage = {
 		`${km} in all · ${weekday} on weekdays, ${weekend} at weekends · last driven ${last}`,
 	trip: (index: number) => `Trip ${index}`,
 	completeness: 'Completeness',
-	completenessHint: 'A complete log accounts for every kilometre the car moved, which matters if you claim work trips.',
+	completenessHint:
+		'A complete log accounts for every kilometre the car moved, which matters if you claim work trips.',
 	unwritten: (count: string, n: number) =>
 		n === 1
 			? `${count} trip has nothing written against it.`

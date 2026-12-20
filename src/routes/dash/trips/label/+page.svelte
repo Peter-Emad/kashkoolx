@@ -188,7 +188,9 @@
 				{m.labelPage.download}
 			</p>
 			<div class="flex flex-wrap justify-center gap-2">
-				<a href={withBase('/dash/trips')} class={buttonVariants({ size: 'lg' })}>{m.labelPage.toLogbook}</a>
+				<a href={withBase('/dash/trips')} class={buttonVariants({ size: 'lg' })}
+					>{m.labelPage.toLogbook}</a
+				>
 				{#if skipped > 0}
 					<Button
 						variant="ghost"

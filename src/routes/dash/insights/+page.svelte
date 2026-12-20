@@ -106,7 +106,7 @@
 				class="{buttonVariants()} bg-[var(--viz-5)] text-[#0a0a0c] hover:bg-[color-mix(in_oklab,var(--viz-5)_85%,white)]"
 			>
 				{m.insights.readAccount}
-				<ArrowRightIcon class="rtl:-scale-x-100 size-4" />
+				<ArrowRightIcon class="size-4 rtl:-scale-x-100" />
 			</a>
 		</section>
 	{/if}
@@ -157,7 +157,7 @@
 				</dl>
 				<a href={withBase('/dash/driving')} class={buttonVariants({ variant: 'outline' })}>
 					{m.insights.drivingInFull}
-					<ArrowRightIcon class="rtl:-scale-x-100 size-4" />
+					<ArrowRightIcon class="size-4 rtl:-scale-x-100" />
 				</a>
 			</Card.Content>
 		</Card.Root>
@@ -212,7 +212,9 @@
 				<Card.Content>
 					<span class="inline-flex items-center gap-1 text-sm font-medium">
 						{m.insights.seeWeek}
-						<ArrowRightIcon class="rtl:-scale-x-100 size-4 transition-transform group-hover:translate-x-0.5" />
+						<ArrowRightIcon
+							class="size-4 transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100"
+						/>
 					</span>
 				</Card.Content>
 			</Card.Root>
@@ -251,7 +253,9 @@
 					<span class="text-xl font-bold">{m.insights.plotAny(num(signals))}</span>
 					<span class="mt-auto inline-flex items-center gap-1 text-sm font-medium">
 						{m.insights.openExplorer}
-						<ArrowRightIcon class="rtl:-scale-x-100 size-4 transition-transform group-hover:translate-x-0.5" />
+						<ArrowRightIcon
+							class="size-4 transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100"
+						/>
 					</span>
 				</a>
 			</li>

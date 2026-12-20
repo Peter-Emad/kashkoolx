@@ -6,7 +6,8 @@ export const library = {
 	somethingWrong: 'حصلت مشكلة.',
 	nothingCopied: 'مفيش حاجة اتنسخت',
 	notCopied: (count: number) => (count === 1 ? 'ملف واحد ماتنسخش' : `${count} ملفات ماتنسخوش`),
-	keptInAccount: (count: number) => (count === 1 ? 'محفوظ في حسابك' : `${count} ملفات محفوظة في حسابك`),
+	keptInAccount: (count: number) =>
+		count === 1 ? 'محفوظ في حسابك' : `${count} ملفات محفوظة في حسابك`,
 	keptInAccountDetail: 'هيفضلوا موجودين حتى لو المتصفح نسي كل حاجة.',
 	linkCopied: 'اللينك اتنسخ',
 	linkCopiedDetail: 'أي حد معاه اللينك يقدر يقرا الملف ده.',

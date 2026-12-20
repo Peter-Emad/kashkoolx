@@ -90,12 +90,15 @@
 
 <nav aria-label="Breadcrumb" class="text-sm text-muted-foreground">
 	<ol class="flex flex-wrap items-center gap-1.5">
-		<li><a href={withBase(localHref('/'))} class="hover:text-foreground">{m.guidesPage.home}</a></li>
-		<li aria-hidden="true"><ChevronRightIcon class="rtl:-scale-x-100 size-3.5" /></li>
 		<li>
-			<a href={withBase(localHref('/guides'))} class="hover:text-foreground">{m.guidesPage.title}</a>
+			<a href={withBase(localHref('/'))} class="hover:text-foreground">{m.guidesPage.home}</a>
 		</li>
-		<li aria-hidden="true"><ChevronRightIcon class="rtl:-scale-x-100 size-3.5" /></li>
+		<li aria-hidden="true"><ChevronRightIcon class="size-3.5 rtl:-scale-x-100" /></li>
+		<li>
+			<a href={withBase(localHref('/guides'))} class="hover:text-foreground">{m.guidesPage.title}</a
+			>
+		</li>
+		<li aria-hidden="true"><ChevronRightIcon class="size-3.5 rtl:-scale-x-100" /></li>
 		<li aria-current="page" class="text-foreground">{guide.title}</li>
 	</ol>
 </nav>
@@ -217,7 +220,7 @@
 	<div class="mt-6">
 		<Button href={withBase(localHref('/'))} size="lg" class="h-11 px-5">
 			{m.site.readExport}
-			<ArrowRightIcon class="rtl:-scale-x-100 size-4" />
+			<ArrowRightIcon class="size-4 rtl:-scale-x-100" />
 		</Button>
 	</div>
 </section>
