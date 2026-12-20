@@ -8,7 +8,7 @@
 	import MovedPage from '#lib/components/app/MovedPage.svelte';
 	import { page } from '$app/state';
 	import { untrack } from 'svelte';
-	import { applyLocale, restoreLocale, type Locale } from '#lib/i18n/index.svelte.js';
+	import { applyLocale, restoreLocale, storeLocale, type Locale } from '#lib/i18n/index.svelte.js';
 	import { isLocalizedRoute } from '#lib/i18n/paths.js';
 	import geistLatin from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
 	import {
@@ -18,6 +18,8 @@
 		SITE_DESCRIPTION,
 		SITE_NAME,
 		SITE_URL,
+		REPO_URL,
+		UPSTREAM_URL,
 		absolute
 	} from '#lib/seo.js';
 
@@ -32,7 +34,7 @@
 	// is in its own language and hydration finds the same text.
 	function addressLocale(): Locale | null {
 		if (!isLocalizedRoute(page.route.id)) return null;
-		return page.params.lang === 'de' ? 'de' : 'en';
+		return page.params.lang === 'ar' ? 'ar' : 'en';
 	}
 	applyLocale(addressLocale() ?? 'en');
 
@@ -46,7 +48,10 @@
 	// prerendered English and the first client render agree; leaving the
 	// public pages hands the language back to it.
 	$effect(() => {
-		if (!addressLocale()) untrack(restoreLocale);
+		const fromAddress = addressLocale();
+		// Arriving on /ar keeps the dashboard in Arabic too.
+		if (fromAddress) untrack(() => storeLocale(fromAddress));
+		else untrack(restoreLocale);
 	});
 
 	// Describes the app to search engines as what it is: a free, install-free
@@ -58,16 +63,16 @@
 			{
 				'@type': 'WebApplication',
 				name: SITE_NAME,
-				alternateName: 'XPeng Data Export Browser',
+				alternateName: 'كشكولX',
 				description: SITE_DESCRIPTION,
 				applicationCategory: 'UtilitiesApplication',
 				applicationSubCategory: 'Vehicle data viewer',
 				operatingSystem: 'Any browser',
 				browserRequirements: 'Requires JavaScript and Web Workers',
-				inLanguage: ['en', 'de'],
+				inLanguage: ['en', 'ar'],
 				isAccessibleForFree: true,
 				license: 'https://opensource.org/licenses/MIT',
-				offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+				offers: { '@type': 'Offer', price: '0', priceCurrency: 'EGP' },
 				featureList: [
 					'Reads the XPeng EU Data Act export (CSV or ZIP) in the browser, without uploading it',
 					'Trips second by second: speed, power and state of charge',
@@ -80,7 +85,7 @@
 				],
 				about: { '@type': 'Brand', name: 'XPeng' },
 				author: { '@type': 'Person', name: AUTHOR, url: AUTHOR_URL },
-				sameAs: ['https://github.com/schliflo/logboox'],
+				sameAs: [REPO_URL, UPSTREAM_URL],
 				...(SITE_URL ? { url: SITE_URL } : {}),
 				...(absolute('/og.png') ? { image: absolute('/og.png') } : {})
 			},
@@ -88,7 +93,7 @@
 				'@type': 'WebSite',
 				name: SITE_NAME,
 				description: SITE_DESCRIPTION,
-				inLanguage: ['en', 'de'],
+				inLanguage: ['en', 'ar'],
 				publisher: { '@type': 'Person', name: AUTHOR, url: AUTHOR_URL },
 				...(SITE_URL ? { url: SITE_URL } : {})
 			}

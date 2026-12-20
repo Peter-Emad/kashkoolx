@@ -181,7 +181,7 @@
 										</span>
 										<span class="text-xs text-muted-foreground"> {group.unit}</span>
 									</Table.Cell>
-									<Table.Cell class="py-2 text-right text-xs text-muted-foreground">
+									<Table.Cell class="py-2 text-end text-xs text-muted-foreground">
 										{dateTime(event.time)}
 										{#if group.unit === 'g' && Number.isFinite(event.speed)}
 											<span class="block">{m.drivingPage.atSpeed(speed(event.speed))}</span>

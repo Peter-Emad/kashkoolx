@@ -3,10 +3,10 @@
 	import Seo from '#lib/components/app/Seo.svelte';
 	import RichText from '#lib/components/app/RichText.svelte';
 	import { plainText } from '#lib/utils/rich-text.js';
-	import { absolute } from '#lib/seo.js';
+	import { absolute, REPO_URL } from '#lib/seo.js';
 	import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
 
-	const CONTACT = 'info@logboox.app';
+	const CONTACT = `${REPO_URL}/issues`;
 
 	/** Lets search engines show the answers as rich results. */
 	const structuredData = $derived(
@@ -39,8 +39,12 @@
 	<p class="mt-5 text-lg text-muted-foreground">
 		{m.faqPage.lede}
 		{m.faqPage.contact}
-		<a href="mailto:{CONTACT}" class="underline underline-offset-4" style="color: var(--viz-1)"
-			>{CONTACT}</a
+		<a
+			href={CONTACT}
+			target="_blank"
+			rel="noreferrer noopener"
+			class="underline underline-offset-4"
+			style="color: var(--viz-1)">GitHub</a
 		>.
 	</p>
 </header>
@@ -66,7 +70,7 @@
 							<summary
 								class="flex cursor-pointer list-none items-center gap-4 py-4 font-medium [&::-webkit-details-marker]:hidden"
 							>
-								<span class="mr-auto">{item.q}</span>
+								<span class="me-auto">{item.q}</span>
 								<ChevronDownIcon
 									class="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
 									aria-hidden="true"

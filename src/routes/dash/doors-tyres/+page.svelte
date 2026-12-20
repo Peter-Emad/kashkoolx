@@ -104,7 +104,7 @@
 				{/each}
 			</div>
 
-			<p class="border-l-2 pl-4 text-sm leading-relaxed text-muted-foreground">
+			<p class="border-s-2 ps-4 text-sm leading-relaxed text-muted-foreground">
 				{m.doorsPage.rearNote}
 			</p>
 		</Card.Content>

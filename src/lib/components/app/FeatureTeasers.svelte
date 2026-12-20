@@ -142,7 +142,7 @@
 					<p class="mt-3 text-sm text-foreground/80">{wrapped.detail}</p>
 				</div>
 				<span
-					class="absolute top-1/2 right-5 flex -translate-y-1/2 flex-col items-end gap-1.5"
+					class="absolute top-1/2 end-5 flex -translate-y-1/2 flex-col items-end gap-1.5"
 					aria-hidden="true"
 				>
 					{#each Array(7) as _, index (index)}
@@ -157,7 +157,7 @@
 		</article>
 
 		<article class="tile">
-			<div class="viz grid place-items-center p-3 text-left">
+			<div class="viz grid place-items-center p-3 text-start">
 				<div class="w-full">
 					<GgDiagram
 						grid={ggGrid}
@@ -182,7 +182,7 @@
 				</p>
 				<div class="relative flex-1" role="img" aria-label={t.trip.title}>
 					<span
-						class="absolute inset-y-0 border-l border-dashed border-muted-foreground/60"
+						class="absolute inset-y-0 border-s border-dashed border-muted-foreground/60"
 						style="left: {peakAt}%"
 						aria-hidden="true"
 					></span>
@@ -251,12 +251,12 @@
 						/>
 					</svg>
 					<span
-						class="absolute left-1 -translate-y-full pb-1 text-xs font-semibold tabular-nums"
+						class="absolute start-1 -translate-y-full pb-1 text-xs font-semibold tabular-nums"
 						style="top: {100 - charge.socStart}%; color: var(--viz-soc)"
 						>{num(charge.socStart)} %</span
 					>
 					<span
-						class="absolute right-1 -translate-y-full pb-1 text-xs font-semibold tabular-nums"
+						class="absolute end-1 -translate-y-full pb-1 text-xs font-semibold tabular-nums"
 						style="top: {100 - charge.socEnd}%; color: var(--viz-soc)">{num(charge.socEnd)} %</span
 					>
 				</div>
@@ -289,7 +289,7 @@
 		</article>
 
 		<article class="tile sm:col-span-2">
-			<div class="viz grid content-center justify-items-center px-5 py-4 text-left">
+			<div class="viz grid content-center justify-items-center px-5 py-4 text-start">
 				<div class="w-full max-w-xl">
 					<Punchcard
 						grid={teasers.doors}

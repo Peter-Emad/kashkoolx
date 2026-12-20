@@ -134,6 +134,15 @@ async function handleParse(files: File[], timeZone: string) {
 }
 
 async function handleRestore(backups: Uint8Array[]) {
+	// A backup restores into this browser's storage, which KashkoolX never writes.
+	if (!storageAvailable()) {
+		post({
+			type: 'error',
+			message: 'This is a backup from another app.',
+			hint: 'KashkoolX keeps nothing in the browser, so it cannot restore backups. Drop the ZIP files XPeng sent instead.'
+		});
+		return;
+	}
 	post({ type: 'progress', phase: 'restoring', loaded: 0, total: 1 });
 	const ids: string[] = [];
 	const skipped: string[] = [];

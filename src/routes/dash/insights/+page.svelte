@@ -95,7 +95,7 @@
 							style="color: var(--viz-5)"
 						>
 							{text.value}{#if text.unit}<span
-									class="ml-1 text-sm font-medium text-muted-foreground">{text.unit}</span
+									class="ms-1 text-sm font-medium text-muted-foreground">{text.unit}</span
 								>{/if}
 						</p>
 					</li>
@@ -106,7 +106,7 @@
 				class="{buttonVariants()} bg-[var(--viz-5)] text-[#0a0a0c] hover:bg-[color-mix(in_oklab,var(--viz-5)_85%,white)]"
 			>
 				{m.insights.readAccount}
-				<ArrowRightIcon class="size-4" />
+				<ArrowRightIcon class="rtl:-scale-x-100 size-4" />
 			</a>
 		</section>
 	{/if}
@@ -157,7 +157,7 @@
 				</dl>
 				<a href={withBase('/dash/driving')} class={buttonVariants({ variant: 'outline' })}>
 					{m.insights.drivingInFull}
-					<ArrowRightIcon class="size-4" />
+					<ArrowRightIcon class="rtl:-scale-x-100 size-4" />
 				</a>
 			</Card.Content>
 		</Card.Root>
@@ -212,7 +212,7 @@
 				<Card.Content>
 					<span class="inline-flex items-center gap-1 text-sm font-medium">
 						{m.insights.seeWeek}
-						<ArrowRightIcon class="size-4 transition-transform group-hover:translate-x-0.5" />
+						<ArrowRightIcon class="rtl:-scale-x-100 size-4 transition-transform group-hover:translate-x-0.5" />
 					</span>
 				</Card.Content>
 			</Card.Root>
@@ -234,7 +234,7 @@
 						<span class="eyebrow">{text.kicker}</span>
 						<span class="text-xl font-bold tabular-nums">
 							{text.value}{#if text.unit}<span
-									class="ml-1 text-sm font-medium text-muted-foreground">{text.unit}</span
+									class="ms-1 text-sm font-medium text-muted-foreground">{text.unit}</span
 								>{/if}
 						</span>
 						<span class="line-clamp-2 text-sm text-muted-foreground">{text.detail}</span>
@@ -251,7 +251,7 @@
 					<span class="text-xl font-bold">{m.insights.plotAny(num(signals))}</span>
 					<span class="mt-auto inline-flex items-center gap-1 text-sm font-medium">
 						{m.insights.openExplorer}
-						<ArrowRightIcon class="size-4 transition-transform group-hover:translate-x-0.5" />
+						<ArrowRightIcon class="rtl:-scale-x-100 size-4 transition-transform group-hover:translate-x-0.5" />
 					</span>
 				</a>
 			</li>

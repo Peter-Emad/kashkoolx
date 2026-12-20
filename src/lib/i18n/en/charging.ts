@@ -3,7 +3,7 @@ export const charging = {
 	allSessions: 'All sessions',
 	duration: 'Duration',
 	peakPower: 'Peak power',
-	rapidDc: 'Rapid DC charging',
+	rapidDc: 'DC fast charging',
 	onboardAc: 'Through the onboard AC charger',
 	chargeAdded: 'Charge added',
 	estimatedCostIs: (cost: string) => `Estimated cost ${cost}`,
@@ -13,7 +13,7 @@ export const charging = {
 	energyCharged: 'Energy charged',
 	sessionsCount: (count: string) => `${count} sessions`,
 	cost: 'Cost',
-	perKwh: (price: string) => `At ${price} per kWh`,
+	perKwh: (ac: string, dc: string) => `AC ${ac} · DC ${dc} per kWh`,
 	fast: 'Fast charging',
 	sessionUnit: (count: number) => (count === 1 ? 'session' : 'sessions'),
 	onAc: (count: string) => `${count} on AC`,
@@ -30,6 +30,6 @@ export const charging = {
 	energy: 'Energy',
 	peak: 'Peak',
 	charge: 'Charge',
-	rapid: 'Rapid',
+	rapid: 'DC',
 	ac: 'AC'
 };

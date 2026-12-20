@@ -10,8 +10,9 @@
 import { intlLocale } from '../i18n/index.svelte';
 import type { DistanceUnit } from '../export/columns';
 
-/** Where the currency isn't the euro. Anywhere else defaults to EUR. */
+/** Where the currency isn't the Egyptian pound, by region; anywhere else is EGP. */
 const REGION_CURRENCY: Record<string, string> = {
+	EG: 'EGP',
 	GB: 'GBP',
 	CH: 'CHF',
 	LI: 'CHF',
@@ -44,7 +45,32 @@ const REGION_CURRENCY: Record<string, string> = {
 	ZA: 'ZAR'
 };
 
-export const CURRENCIES = [...new Set(['EUR', ...Object.values(REGION_CURRENCY)])].sort();
+export const CURRENCIES = [...new Set(['EGP', 'EUR', ...Object.values(REGION_CURRENCY)])].sort();
+
+/**
+ * Egyptian prices the cost estimates start from. Every one of them can be
+ * changed on the Data page; these are only the defaults.
+ *
+ * Charging: Infinity EV's public network, from 5 April 2026 (EGP per kWh).
+ * Petrol: the fuel pricing committee's rates from 10 December 2026 (EGP per
+ * litre). The consumption is an assumption for a comparable petrol car.
+ */
+export const EGYPT_PRICES = {
+	ac: 3.97,
+	dc: 7.67,
+	petrol: { '95': 26.5, '92': 24.5 },
+	litresPer100km: 8
+} as const;
+
+export const PRICES_AS_OF = { charging: '2026-04-05', petrol: '2026-12-10' } as const;
+
+export type FuelGrade = '95' | '92';
+
+/** What a charging session's cost is worked out from. */
+interface Priced {
+	kwhDelivered: number;
+	isDc: boolean;
+}
 
 /** The region of the browser's preferred language, if it names one. */
 export function browserRegion(languages: readonly string[]): string | undefined {
@@ -69,9 +95,58 @@ class Settings {
 		typeof Intl !== 'undefined' ? Intl.DateTimeFormat().resolvedOptions().timeZone : 'UTC'
 	);
 
-	/** Electricity price for the cost estimates, in the chosen currency. */
-	pricePerKwh = $state(0.32);
-	currency = $state((region && REGION_CURRENCY[region]) || 'EUR');
+	/** Price per kWh on an AC charger (home or public), in the chosen currency. */
+	priceAc = $state<number>(EGYPT_PRICES.ac);
+	/** Price per kWh on a DC fast charger. */
+	priceDc = $state<number>(EGYPT_PRICES.dc);
+	/** The petrol the comparison is made against. */
+	fuelGrade = $state<FuelGrade>('95');
+	fuelPrice95 = $state<number>(EGYPT_PRICES.petrol['95']);
+	fuelPrice92 = $state<number>(EGYPT_PRICES.petrol['92']);
+	/** What a comparable petrol car uses, in litres per 100 km. */
+	litresPer100km = $state<number>(EGYPT_PRICES.litresPer100km);
+	currency = $state((region && REGION_CURRENCY[region]) || 'EGP');
+
+	/** Price per litre of the chosen grade. */
+	get fuelPrice(): number {
+		return this.fuelGrade === '95' ? this.fuelPrice95 : this.fuelPrice92;
+	}
+
+	/** What one kWh cost in a session of this kind. */
+	sessionPrice(isDc: boolean): number {
+		const price = isDc ? this.priceDc : this.priceAc;
+		return Number.isFinite(price) && price > 0 ? price : 0;
+	}
+
+	/** What a set of charging sessions cost, each at its own AC or DC price. */
+	chargingCost(sessions: readonly Priced[]): number {
+		let cost = 0;
+		for (const session of sessions) {
+			if (Number.isFinite(session.kwhDelivered)) {
+				cost += session.kwhDelivered * this.sessionPrice(session.isDc);
+			}
+		}
+		return cost;
+	}
+
+	/**
+	 * The average price of a kWh over these sessions, weighted by how much each
+	 * delivered: what the energy behind a trip cost when it is not known which
+	 * charge it came from. The AC price when there were no sessions.
+	 */
+	blendedPrice(sessions: readonly Priced[]): number {
+		const kwh = sessions.reduce(
+			(sum, s) => sum + (Number.isFinite(s.kwhDelivered) ? s.kwhDelivered : 0),
+			0
+		);
+		return kwh > 0 ? this.chargingCost(sessions) / kwh : this.sessionPrice(false);
+	}
+
+	/** What a petrol car would have spent on fuel for this distance. */
+	petrolCost(km: number): number {
+		if (!Number.isFinite(km) || km <= 0) return 0;
+		return (km / 100) * this.litresPer100km * this.fuelPrice;
+	}
 
 	/** Miles also means mph and mi/kWh. The data itself stays metric. */
 	distanceUnit = $state<DistanceUnit>(region === 'GB' || region === 'US' ? 'mi' : 'km');

@@ -100,7 +100,7 @@
 		</span>
 		<a
 			href="/leaderboard/{held.month}"
-			class="ml-auto text-xs underline underline-offset-4 hover:text-foreground"
+			class="ms-auto text-xs underline underline-offset-4 hover:text-foreground"
 		>
 			{m.claims.seeIt}
 		</a>

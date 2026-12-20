@@ -43,7 +43,7 @@ export const guidesPage = {
 	home: 'Home',
 	ctaTitle: 'Have your export already?',
 	ctaBody:
-		'Drop it on the start page and it becomes trips, charging, battery and a logbook — read in your browser, never uploaded.'
+		'Drop it on the start page and it becomes trips, charging costs in pounds, battery and a logbook — read in your browser, never uploaded or saved.'
 };
 
 export const guides: Guide[] = [
@@ -53,9 +53,9 @@ export const guides: Guide[] = [
 		description:
 			'Step by step: how to download your vehicle data from XPeng under the EU Data Act — log in, pick the data and the period, download the ZIP — and how to build a record longer than thirty days.',
 		headline: 'How to request your XPeng vehicle data under the EU Data Act',
-		lede: 'Every XPeng sold in the EU records what it does, once a second. The EU Data Act gives you the right to a copy. Here is how to get it.',
+		lede: 'Every XPeng records what it does, once a second, and XPeng hands owners a copy under the EU Data Act — owners with cars registered in Egypt included. Here is how to get it.',
 		summary: [
-			'Log in at [xpeng.com/data-act](https://www.xpeng.com/data-act) with your XPeng account, select all data categories and the last 30 days, and send the request. The ZIP of CSV files is usually ready to download in the same page within minutes, and the link stays valid for seven days. An export never reaches further back than thirty days, so request one at least every month if you want a longer record — [LogbooX](/) joins consecutive exports into one timeline.'
+			'Log in at [xpeng.com/data-act](https://www.xpeng.com/data-act) with your XPeng account, select all data categories and the last 30 days, and send the request. The ZIP of CSV files is usually ready to download in the same page within minutes, and the link stays valid for seven days. An export never reaches further back than thirty days, so request one at least every month if you want a longer record — drop consecutive exports into [KashkoolX](/) together and they join into one timeline.'
 		],
 		sections: [
 			{
@@ -66,11 +66,11 @@ export const guides: Guide[] = [
 				list: [
 					'Open [xpeng.com/data-act](https://www.xpeng.com/data-act) and choose “Get my data”. Log in with your XPeng account — by e-mail, phone number or Google — and complete the slider check.',
 					'Your data centre lists the car by model with its VIN partly masked. Under “Download my vehicle data”, choose “Go to download”.',
-					'Select every data category — “Select all” does it. There are six: motion and driving dynamics, driver inputs, electric drivetrain, battery and charging, vehicle access and security, and vehicle state and telemetry. LogbooX needs all of them; a partial selection gives a partial export.',
+					'Select every data category — “Select all” does it. There are six: motion and driving dynamics, driver inputs, electric drivetrain, battery and charging, vehicle access and security, and vehicle state and telemetry. KashkoolX needs all of them; a partial selection gives a partial export.',
 					'Choose the period: the last 7, 14 or 30 days. Take 30 days. The newest data is from yesterday.',
 					'Send the request. It appears under “Recent activity” as “Processing”, and usually turns into a “Download” button within minutes.',
 					'Download the ZIP, named like `DA2026…zip` and around 10 to 20 MB. Do not unpack or rename the files inside — the names tell any reader which stream and which part each file is.',
-					'Drop the ZIP on [the LogbooX start page](/). It is read in your browser; nothing is uploaded.'
+					'Drop the ZIP on [the KashkoolX start page](/). It is read in your browser; nothing is uploaded or saved.'
 				],
 				ordered: true
 			},
@@ -85,7 +85,7 @@ export const guides: Guide[] = [
 				heading: 'Only thirty days: request every month',
 				body: [
 					'Each request covers at most the last thirty days, up to yesterday. A month that has fallen out of that window cannot be requested later, so the only way to a longer history is to ask again before it closes. There is no limit on how often you can ask, and each download link expires seven days after the request, so download it promptly.',
-					'A reminder in your calendar on the same day each month works. With a free LogbooX account, you get an e-mail before the window on your last export runs out. Exports from the same car open as one continuous record; where two overlap, the newer one wins.'
+					'A reminder in your calendar on the same day each month works. Keep the ZIP files: dropped in together, exports from the same car open as one continuous record; where two overlap, the newer one wins.'
 				]
 			},
 			{
@@ -110,7 +110,7 @@ export const guides: Guide[] = [
 			},
 			{
 				q: 'Which program opens the XPeng export?',
-				a: 'The files are plain CSV, so any spreadsheet program opens them, but a month is millions of rows. LogbooX reads the whole ZIP in the browser and turns it into trips, charging sessions, battery figures and a logbook.'
+				a: 'The files are plain CSV, so any spreadsheet program opens them, but a month is millions of rows. KashkoolX reads the whole ZIP in the browser and turns it into trips, charging sessions and their cost, battery figures and a logbook.'
 			}
 		]
 	},
@@ -185,7 +185,7 @@ export const guides: Guide[] = [
 				body: [
 					'Some columns use fixed codes to mean "signal not available" rather than a measurement — a speed of 255 km/h or a range of 1,638 km are placeholders, not readings. Plotted as they are, they make charts unreadable, so filter them out first.',
 					'The car samples only while it is awake. Gaps between rows are the car asleep, not missing data, and charging sessions are often interrupted by short naps that have to be joined back together.',
-					'Nothing in the export is a trip or a charging session: both have to be detected from the signals. [LogbooX](/features) does this in the browser, and its signal explorer plots any column — including ones it has never seen before.'
+					'Nothing in the export is a trip or a charging session: both have to be detected from the signals. [KashkoolX](/features) does this in the browser, and its signal explorer plots any column — including ones it has never seen before.'
 				]
 			}
 		],
@@ -248,7 +248,7 @@ export const guides: Guide[] = [
 			{
 				heading: 'Using the data',
 				body: [
-					'Raw signals are a right on paper until something reads them. [LogbooX](/) is a free, open-source reader for the XPeng export that runs in the browser: it finds trips and charging sessions, measures battery behaviour and driving style, and drafts a logbook — without sending the data anywhere. It is not affiliated with XPeng.'
+					'Raw signals are a right on paper until something reads them. [KashkoolX](/) is a free, open-source reader for the XPeng export that runs in the browser: it finds trips and charging sessions, costs them in Egyptian pounds, measures battery behaviour and driving style, and drafts a logbook — without sending the data anywhere. It is not affiliated with XPeng.'
 				]
 			}
 		],
@@ -275,7 +275,7 @@ export const guides: Guide[] = [
 		headline: 'A driving logbook from your XPeng, drafted from its own data',
 		lede: 'The export records every trip to the second. What it does not know is where you went and why. Add those, and you have the draft of a logbook.',
 		summary: [
-			'[LogbooX](/) detects every trip in your XPeng export — start, end, distance and odometer readings — and lets you add an origin, a destination, a purpose and a note to each. The logbook downloads as a PDF, a spreadsheet or a CSV for any range. It is a draft built from raw signals, not a certified logbook.'
+			'[KashkoolX](/) detects every trip in your XPeng export — start, end, distance and odometer readings — and lets you add an origin, a destination, a purpose and a note to each. The logbook downloads as a PDF, a spreadsheet or a CSV for any range. It is a draft built from raw signals, not a certified logbook.'
 		],
 		sections: [
 			{
@@ -287,7 +287,7 @@ export const guides: Guide[] = [
 			{
 				heading: 'What you add',
 				body: [
-					'The export contains no location data, so places and purposes come from you. LogbooX keeps the typing down:'
+					'The export contains no location data, so places and purposes come from you. KashkoolX keeps the typing down:'
 				],
 				list: [
 					'Where the last trip ended is offered as where the next one starts.',
@@ -299,13 +299,13 @@ export const guides: Guide[] = [
 			{
 				heading: 'Downloading it',
 				body: [
-					'Narrow the dashboard to the range you need — a month, a quarter, a year, or dates you pick — and download the logbook as a PDF to hand over, a spreadsheet to work on, or a CSV for other software. Months join into one record as long as you request the export every month: see [the request guide](/guides/request-xpeng-data).'
+					'Narrow the dashboard to the range you need — a month, a quarter, a year, or dates you pick — and download the logbook as a PDF to hand over, a spreadsheet to work on, or a CSV for other software. Each trip carries what its electricity cost. Nothing is saved, so download it before you close the tab. Months join into one record when you drop their exports in together: see [the request guide](/guides/request-xpeng-data).'
 				]
 			},
 			{
-				heading: 'Is it valid for tax purposes?',
+				heading: 'Can I hand it to my employer or accountant?',
 				body: [
-					'Treat it as a draft. Tax authorities usually set rules for a logbook that a file derived afterwards from raw signals does not meet by itself. In Germany, for example, the Finanzamt expects a Fahrtenbuch to be kept promptly and in a form that cannot be changed later without trace — a spreadsheet is not that. Use the draft to fill in or check the logbook you keep, and ask a tax adviser what your authority accepts.'
+					'Treat it as a draft. It is derived afterwards from raw signals and can be edited, so it is not a certified record. It is a good basis for claiming work trips from an employer, or for checking a log you keep yourself; ask whoever receives it what they accept.'
 				]
 			}
 		],
@@ -319,8 +319,8 @@ export const guides: Guide[] = [
 				a: 'Because the XPeng export contains no location data. Origins and destinations have to come from you, with suggestions from trips you have already labelled.'
 			},
 			{
-				q: 'Is the LogbooX logbook accepted by the tax office?',
-				a: 'Not on its own. It is derived from raw signals and can be edited, which most tax rules for logbooks do not allow. Use it as a draft and check with a tax adviser.'
+				q: 'Is the KashkoolX logbook an official record?',
+				a: 'No. It is derived from raw signals and can be edited. Use it as a draft, and check with whoever receives it what they accept.'
 			}
 		]
 	}

@@ -2,21 +2,21 @@
  * Where each language lives.
  *
  * The public pages — the landing page, features, the FAQ and the guides — have
- * an address per language, so a search engine can index the German text as
- * German: English at the root, German under `/de`. They sit under the route
+ * an address per language, so a search engine can index the Arabic text as
+ * Arabic: English at the root, Arabic under `/ar`. They sit under the route
  * segment `[[lang=locale]]`, and on them the address alone decides the
  * language. Every other page has one address and follows the reader's stored
  * choice, as it always has.
  *
  * Links are written once, as the English path, and passed through
- * `localizedPath` on the way out; a path with no German counterpart, such as
+ * `localizedPath` on the way out; a path with no Arabic counterpart, such as
  * the leaderboard or the legal pages, comes back unchanged.
  */
 
-export type Locale = 'en' | 'de';
+export type Locale = 'en' | 'ar';
 
 /** The languages with an address prefix of their own. English has none. */
-export const PREFIXED = ['de'] as const;
+export const PREFIXED = ['ar'] as const;
 
 export type PrefixedLocale = (typeof PREFIXED)[number];
 
@@ -26,7 +26,7 @@ const LOCALIZED_ROUTE = '/[[lang=locale]]';
 /** The English paths that exist in every language. */
 const TRANSLATED = /^\/(?:features|faq|guides(?:\/[^/]+)?)?$/;
 
-const PREFIX = /^\/de(?=\/|$)/;
+const PREFIX = /^\/ar(?=\/|$)/;
 
 /** The `locale` param matcher: a language prefix, or nothing. */
 export function matchLocale(param: string): PrefixedLocale | undefined {
@@ -40,12 +40,12 @@ export function isLocalizedRoute(routeId: string | null | undefined): boolean {
 
 /** The language an address is in, going by its prefix alone. */
 export function pathLocale(pathname: string): Locale {
-	return PREFIX.test(pathname) ? 'de' : 'en';
+	return PREFIX.test(pathname) ? 'ar' : 'en';
 }
 
 /**
- * The address of `path` in `locale`: prefixed for German when the page exists
- * in German, unchanged otherwise. Accepts a path in either language, with a
+ * The address of `path` in `locale`: prefixed for Arabic when the page exists
+ * in Arabic, unchanged otherwise. Accepts a path in either language, with a
  * query or a fragment; anything that is not a site path is returned as given.
  */
 export function localizedPath(path: string, locale: Locale): string {

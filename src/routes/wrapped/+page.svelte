@@ -118,7 +118,7 @@
 						<div class="mt-12 flex flex-col items-center gap-3">
 							<Button size="lg" onclick={() => goto(withBase('/dash/overview'))}>
 								{m.wrapped.exploreAll}
-								<ArrowRightIcon class="size-4" />
+								<ArrowRightIcon class="rtl:-scale-x-100 size-4" />
 							</Button>
 							<p class="text-xs text-muted-foreground">
 								{m.wrapped.exploreHint}
@@ -141,7 +141,7 @@
 
 	<a
 		href={withBase('/dash/overview')}
-		class="fixed top-6 left-6 z-10 flex items-center gap-2.5 font-semibold tracking-tight"
+		class="fixed top-6 start-6 z-10 flex items-center gap-2.5 font-semibold tracking-tight"
 		aria-label={m.wrapped.toDashboard}
 	>
 		<LogoMark size={28} />
@@ -149,7 +149,7 @@
 	</a>
 
 	<!-- Progress rail, and an escape hatch for anyone who wants the data now. -->
-	<div class="fixed top-6 right-6 z-10 flex items-center gap-3">
+	<div class="fixed top-6 end-6 z-10 flex items-center gap-3">
 		{#if data.isDemo}
 			<Badge variant="secondary">{m.wrapped.demonstration}</Badge>
 		{/if}
@@ -159,7 +159,7 @@
 	</div>
 
 	<div
-		class="fixed top-1/2 right-6 z-10 hidden w-6 -translate-y-1/2 flex-col items-end gap-2 sm:flex"
+		class="fixed top-1/2 end-6 z-10 hidden w-6 -translate-y-1/2 flex-col items-end gap-2 sm:flex"
 	>
 		{#each cards as fact, index (fact.id)}
 			<button

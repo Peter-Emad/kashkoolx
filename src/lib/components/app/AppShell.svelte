@@ -13,6 +13,7 @@
 	import { page } from '$app/state';
 	import * as Sidebar from '#lib/components/ui/sidebar/index.js';
 	import MadeBy from './MadeBy.svelte';
+	import ThemeSwitch from './ThemeSwitch.svelte';
 	import LocaleSwitch from './LocaleSwitch.svelte';
 	import RecordBox from './RecordBox.svelte';
 	import LogoMark from './LogoMark.svelte';
@@ -123,12 +124,10 @@
 			{/if}
 			<div class="space-y-1 px-2 group-data-[collapsible=icon]:hidden">
 				<MadeBy />
-				<p class="text-xs text-muted-foreground">
-					<a href={withBase('/legal/imprint')} class="hover:text-foreground">{m.common.imprint}</a>
-					·
-					<a href={withBase('/legal/privacy')} class="hover:text-foreground">{m.common.privacy}</a>
-				</p>
-				<LocaleSwitch />
+				<div class="flex items-center justify-between gap-2">
+					<LocaleSwitch />
+					<ThemeSwitch />
+				</div>
 			</div>
 		</Sidebar.Footer>
 		<Sidebar.Rail />
@@ -139,10 +138,10 @@
 			class="sticky top-0 z-10 border-b bg-background/80 px-4 backdrop-blur-lg supports-[backdrop-filter]:bg-background/70 sm:px-6 lg:px-10"
 		>
 			<div class="flex min-h-16 flex-wrap items-center gap-x-3 gap-y-2 py-3">
-				<Sidebar.Trigger class="-ml-1" />
+				<Sidebar.Trigger class="-ms-1" />
 				<h1 class="min-w-0 truncate text-lg font-semibold tracking-tight">{title}</h1>
 				{@render badge?.()}
-				<span class="mr-auto"></span>
+				<span class="me-auto"></span>
 				{@render actions?.()}
 			</div>
 			<SectionTabs />

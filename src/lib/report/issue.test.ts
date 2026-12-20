@@ -69,7 +69,7 @@ describe('issueUrl', () => {
 
 	it('fills the template by field id', () => {
 		const url = issueUrl(report);
-		expect(url.startsWith('https://github.com/schliflo/logboox/issues/new?')).toBe(true);
+		expect(url.startsWith('https://github.com/Peter-Emad/kashkoolx/issues/new?')).toBe(true);
 		const f = fields(url);
 		expect(f.template).toBe('bug_report.yml');
 		expect(f.title).toBe("[Bug] TypeError: Cannot read properties of undefined (reading 'time')");

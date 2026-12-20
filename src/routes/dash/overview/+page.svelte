@@ -13,6 +13,7 @@
 	import * as Card from '#lib/components/ui/card/index.js';
 	import { buttonVariants } from '#lib/components/ui/button/index.js';
 	import BigStat from '#lib/components/charts/BigStat.svelte';
+	import MonthlyCosts from '#lib/components/app/MonthlyCosts.svelte';
 	import DailyBars from '#lib/components/charts/DailyBars.svelte';
 	import { data } from '#lib/state/dataset.svelte.js';
 	import { logbook } from '#lib/state/logbook.svelte.js';
@@ -48,7 +49,8 @@
 	// calendar span: a merged record has holes that were never recorded.
 	const coverage = $derived(dataset.time.length / stats.recordedSeconds);
 	const kwhPer100km = $derived(totalKm > 0 ? (stats.charging.totalKwh / totalKm) * 100 : NaN);
-	const cost = $derived(stats.charging.totalKwh * settings.pricePerKwh);
+	const cost = $derived(settings.chargingCost(stats.charging.sessions));
+	const petrol = $derived(settings.petrolCost(totalKm));
 
 	const calendar = $derived(
 		stats.days.map((day) => ({
@@ -123,7 +125,20 @@
 			value: settings.formatCurrency(cost),
 			unit: '',
 			accent: '--viz-5',
-			detail: m.overview.atPrice(settings.formatCurrency(settings.pricePerKwh))
+			detail: m.overview.atPrice(
+				settings.formatCurrency(settings.priceAc),
+				settings.formatCurrency(settings.priceDc)
+			)
+		},
+		{
+			kicker: m.overview.petrolCost,
+			value: settings.formatCurrency(petrol),
+			unit: '',
+			accent: '--viz-2',
+			detail:
+				petrol >= cost
+					? m.overview.saved(settings.formatCurrency(petrol - cost), settings.fuelGrade)
+					: m.overview.costlier(settings.formatCurrency(cost - petrol), settings.fuelGrade)
 		},
 		{
 			kicker: m.overview.consumption,
@@ -243,7 +258,7 @@
 
 	<section
 		aria-label={m.overview.atAGlance}
-		class="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border bg-border lg:grid-cols-5"
+		class="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border bg-border lg:grid-cols-3 2xl:grid-cols-6"
 	>
 		{#each glance as stat (stat.accent)}
 			<div class="bg-card p-5 last:col-span-2 sm:p-6 lg:last:col-span-1">
@@ -258,6 +273,8 @@
 			</div>
 		{/each}
 	</section>
+
+	<MonthlyCosts trips={stats.trips} sessions={stats.charging.sessions} />
 
 	<Card.Root>
 		<Card.Header class="flex flex-wrap items-start justify-between gap-x-6 gap-y-1">

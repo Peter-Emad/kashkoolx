@@ -133,7 +133,7 @@
 				<Switch id="empty" bind:checked={settings.showEmptySignals} />
 			</div>
 
-			<div class="max-h-[60svh] space-y-4 overflow-y-auto pr-1">
+			<div class="max-h-[60svh] space-y-4 overflow-y-auto pe-1">
 				{#each groups as group (group.category)}
 					<div class="space-y-1">
 						<p class="text-xs font-medium tracking-wide text-muted-foreground uppercase">
@@ -142,7 +142,7 @@
 						{#each group.items as item (item.key)}
 							<button
 								type="button"
-								class="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm transition-colors hover:bg-muted"
+								class="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-start text-sm transition-colors hover:bg-muted"
 								class:bg-muted={picked.includes(item.key)}
 								onclick={() => toggle(item.key)}
 								disabled={item.empty}
@@ -155,7 +155,7 @@
 								></span>
 								<span class="truncate" class:opacity-40={item.empty}>{item.label}</span>
 								{#if item.empty}
-									<span class="ml-auto text-[10px] text-muted-foreground">{m.explorer.empty}</span>
+									<span class="ms-auto text-[10px] text-muted-foreground">{m.explorer.empty}</span>
 								{/if}
 							</button>
 						{/each}

@@ -13,6 +13,7 @@ import {
 } from '../utils/format';
 import { columnLabel } from './columns';
 import { m } from './index.svelte';
+import { settings } from '../state/settings.svelte';
 
 const FORMAT: FactFormat = {
 	num,
@@ -24,7 +25,12 @@ const FORMAT: FactFormat = {
 	hour: hourLabel,
 	day: prettyDay,
 	column: (key) => columnLabel(key),
-	list: (items) => items.join(', ')
+	list: (items) => items.join(', '),
+	money: (amount) => settings.formatCurrency(amount),
+	chargingCost: (acKwh, dcKwh) =>
+		acKwh * settings.sessionPrice(false) + dcKwh * settings.sessionPrice(true),
+	petrolCost: (km) => settings.petrolCost(km),
+	fuelGrade: () => settings.fuelGrade
 };
 
 /** `format` swaps single formatters, e.g. to read times in another zone. */

@@ -54,13 +54,12 @@ export const privacyPage = {
 	handlingOne:
 		"Your files were read by a worker inside this browser tab. There is no server to receive them: the app is a set of static files, and after they load, nothing is sent anywhere. You can confirm it — open your browser's network panel and reload with the data loaded, or disconnect from the network entirely and keep using the page.",
 	keptMany: (samples: string) =>
-		`Each of the exports behind these ${samples} samples is kept in this browser's own storage, so they can be opened again without the files.`,
+		`The ${samples} samples from these exports exist only in this tab's memory. Nothing is written to this browser's storage.`,
 	keptOne: (samples: string) =>
-		`A copy of the ${samples} samples in front of you is kept in this browser's own storage, so the export can be opened again without the files.`,
-	staysHere:
-		"It stays on this device — there is nowhere else for it to go. The start page lists everything kept and removes any of it in a click, and your browser's own site-data controls clear the lot.",
+		`The ${samples} samples in front of you exist only in this tab's memory. Nothing is written to this browser's storage.`,
+	staysHere: ' Close the tab and they are gone from this device; to see them again, drop the files in again.',
 	windowMany: (sources: number, days: number) =>
 		`These ${sources} exports cover ${days} days between them. Each one XPeng sends covers a rolling thirty days, so keeping them is the only way to hold a record longer than that.`,
 	windowOne: (days: number) =>
-		`The export covers a rolling ${days} days. Request the next one before this window ages out, then open them together: kept side by side they become one continuous record, which is more than you were ever given at once.`
+		`The export covers a rolling ${days} days. Request the next one before this window ages out and keep the ZIP files: dropped in together, they become one continuous record, which is more than you were ever given at once.`
 };

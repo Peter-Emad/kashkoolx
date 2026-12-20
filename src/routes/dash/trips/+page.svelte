@@ -71,7 +71,7 @@
 		}
 	});
 
-	type SortKey = 'startTime' | 'distanceKm' | 'duration' | 'maxSpeed' | 'consumption';
+	type SortKey = 'startTime' | 'distanceKm' | 'duration' | 'maxSpeed' | 'consumption' | 'energyKwh';
 	let sortKey = $state<SortKey>('startTime');
 	let ascending = $state(false);
 	type Show = 'all' | 'unlabelled' | 'business' | 'commute' | 'private';
@@ -86,7 +86,7 @@
 		const url = new URL(page.url.href);
 		if (next === 'all') url.searchParams.delete('show');
 		else url.searchParams.set('show', next);
-		void goto(withBase(url), { replace: true, reset: false });
+		void goto(url, { replace: true, reset: false });
 	}
 
 	const notes = $derived(logbook.bound.byTrip);
@@ -128,7 +128,7 @@
 			notes,
 			settings.timeZone,
 			vehicle,
-			settings.pricePerKwh,
+			settings.blendedPrice(stats.charging.sessions),
 			undefined,
 			settings.distanceUnit
 		)
@@ -269,11 +269,27 @@
 
 	const columns: Array<{ key: SortKey; label: string; align?: string }> = $derived([
 		{ key: 'startTime', label: m.tripsPage.started },
-		{ key: 'distanceKm', label: m.tripsPage.distance, align: 'text-right' },
-		{ key: 'duration', label: m.tripsPage.duration, align: 'text-right' },
-		{ key: 'maxSpeed', label: m.tripsPage.topSpeed, align: 'text-right' },
-		{ key: 'consumption', label: units().consumption, align: 'text-right' }
+		{ key: 'distanceKm', label: m.tripsPage.distance, align: 'text-end' },
+		{ key: 'duration', label: m.tripsPage.duration, align: 'text-end' },
+		{ key: 'maxSpeed', label: m.tripsPage.topSpeed, align: 'text-end' },
+		{ key: 'consumption', label: units().consumption, align: 'text-end' },
+		// Every trip's energy costs the same average kWh, so energy sorts as cost does.
+		{ key: 'energyKwh', label: m.tripsPage.cost, align: 'text-end' }
 	]);
+
+	/** What a trip's electricity cost, at the average price of what was charged. */
+	const tripKwhPrice = $derived(settings.blendedPrice(stats.charging.sessions));
+	function tripCost(kwh: number): number {
+		return Number.isFinite(kwh) ? kwh * tripKwhPrice : NaN;
+	}
+	/** The same, per 100 km or miles in the reader's unit. */
+	function costPer100(kwh: number, km: number): number {
+		const d = toDistance(km);
+		return Number.isFinite(kwh) && d > 0.5 ? (kwh * tripKwhPrice * 100) / d : NaN;
+	}
+	function money(amount: number): string {
+		return Number.isFinite(amount) ? settings.formatCurrency(amount) : '—';
+	}
 </script>
 
 <svelte:window onkeydown={step} />
@@ -363,7 +379,7 @@
 		<div class="min-w-0 space-y-6">
 			<div class="flex items-center gap-3">
 				<Button variant="ghost" size="sm" href={withBase(listLink)} class="xl:hidden">
-					<ArrowLeftIcon class="size-4" />
+					<ArrowLeftIcon class="rtl:-scale-x-100 size-4" />
 					{m.tripsPage.allTrips}
 				</Button>
 				<div class="min-w-0">
@@ -372,8 +388,8 @@
 						{timeOnly(trip.startTime)} – {timeOnly(trip.endTime)}
 					</p>
 				</div>
-				<div class="ml-auto flex items-center gap-1">
-					<span class="mr-2 hidden items-center gap-1 text-xs text-muted-foreground lg:flex">
+				<div class="ms-auto flex items-center gap-1">
+					<span class="me-2 hidden items-center gap-1 text-xs text-muted-foreground lg:flex">
 						<kbd class="rounded border border-b-2 px-1.5 font-mono">J</kbd>
 						<kbd class="rounded border border-b-2 px-1.5 font-mono">K</kbd>
 						{m.tripsPage.nextPrevious}
@@ -385,7 +401,7 @@
 						disabled={!neighbours.previous}
 						onclick={() => neighbours.previous && goto(withBase(linkTo(neighbours.previous.startTime)))}
 					>
-						<ChevronLeftIcon class="size-4" />
+						<ChevronLeftIcon class="rtl:-scale-x-100 size-4" />
 					</Button>
 					<Button
 						variant="ghost"
@@ -394,7 +410,7 @@
 						disabled={!neighbours.next}
 						onclick={() => neighbours.next && goto(withBase(linkTo(neighbours.next.startTime)))}
 					>
-						<ChevronRightIcon class="size-4" />
+						<ChevronRightIcon class="rtl:-scale-x-100 size-4" />
 					</Button>
 					{#if ACCOUNTS_ENABLED}
 						<ShareButton
@@ -429,7 +445,7 @@
 						onclick={() => goto(withBase(linkTo(nextUnlabelled.startTime)))}
 					>
 						{m.tripsPage.nextUnlabelled}
-						<ArrowRightIcon class="size-4" />
+						<ArrowRightIcon class="rtl:-scale-x-100 size-4" />
 					</Button>
 				</div>
 			{/if}
@@ -607,7 +623,7 @@
 					<div class="flex flex-wrap items-center gap-2 pt-2">
 						{@render chips()}
 						{#if unlabelled > 0}
-							<Button href={withBase('/dash/trips/label')} variant="ghost" size="sm" class="ml-auto">
+							<Button href={withBase('/dash/trips/label')} variant="ghost" size="sm" class="ms-auto">
 								<ListChecksIcon class="size-4" />
 								{m.tripsPage.labelOneByOne}
 							</Button>
@@ -662,6 +678,7 @@
 						<option value="startTime:up">{m.tripsPage.oldest}</option>
 						<option value="distanceKm:down">{m.tripsPage.longestFirst}</option>
 						<option value="consumption:up">{m.tripsPage.efficient}</option>
+						<option value="energyKwh:down">{m.tripsPage.costliest}</option>
 					</select>
 				</div>
 				<ul class="-mx-5 mt-3 divide-y border-t sm:hidden" aria-label={m.tripsPage.trips}>
@@ -683,6 +700,9 @@
 								<span class="flex flex-col items-end gap-1">
 									<span class="text-sm font-semibold tabular-nums"
 										>{distance(row.distanceKm, 1)}</span
+									>
+									<span class="text-xs text-muted-foreground tabular-nums"
+										>{money(tripCost(row.energyKwh))}</span
 									>
 									{#if purpose || !shared}<PurposeChip {purpose} />{/if}
 								</span>
@@ -706,9 +726,10 @@
 										</button>
 									</Table.Head>
 								{/each}
+								<Table.Head class="text-end">{m.tripsPage.per100(units().distance)}</Table.Head>
 								<Table.Head>{m.tripsPage.route}</Table.Head>
 								<Table.Head>{m.tripsPage.purpose}</Table.Head>
-								<Table.Head class="text-right">{m.tripsPage.charge}</Table.Head>
+								<Table.Head class="text-end">{m.tripsPage.charge}</Table.Head>
 							</Table.Row>
 						</Table.Header>
 						<Table.Body>
@@ -718,20 +739,24 @@
 									onclick={() => goto(withBase(linkTo(row.startTime)))}
 								>
 									<Table.Cell class="font-medium">{dateTime(row.startTime)}</Table.Cell>
-									<Table.Cell class="text-right tabular-nums"
+									<Table.Cell class="text-end tabular-nums"
 										>{num(toDistance(row.distanceKm), 1)}</Table.Cell
 									>
-									<Table.Cell class="text-right tabular-nums">
+									<Table.Cell class="text-end tabular-nums">
 										{duration(row.duration, 'short')}
 									</Table.Cell>
-									<Table.Cell class="text-right tabular-nums"
+									<Table.Cell class="text-end tabular-nums"
 										>{num(toDistance(row.maxSpeed))}</Table.Cell
 									>
-									<Table.Cell class="text-right tabular-nums">
+									<Table.Cell class="text-end tabular-nums">
 										{Number.isFinite(row.consumption)
 											? num(toConsumption(row.consumption), 1)
 											: '—'}
 									</Table.Cell>
+									<Table.Cell class="text-end tabular-nums">{money(tripCost(row.energyKwh))}</Table.Cell>
+									<Table.Cell class="text-end text-muted-foreground tabular-nums"
+										>{money(costPer100(row.energyKwh, row.distanceKm))}</Table.Cell
+									>
 									<Table.Cell class="max-w-56">
 										{#if route(row.startTime)}
 											<span class="flex items-center gap-1.5">
@@ -752,7 +777,7 @@
 											<span class="text-muted-foreground">—</span>
 										{/if}
 									</Table.Cell>
-									<Table.Cell class="text-right">
+									<Table.Cell class="text-end">
 										{#if Number.isFinite(row.socStart)}
 											<Badge variant="secondary" class="tabular-nums">
 												{num(row.socStart)}% → {num(row.socEnd)}%

@@ -5,7 +5,7 @@ import { factText } from '../i18n/facts';
 import { valueAt } from '../data/store/columnar';
 import { localParts } from '../data/analytics/daily';
 
-const TZ = 'Europe/Berlin';
+const TZ = 'Africa/Cairo';
 
 describe('generateDemoDataset', () => {
 	const dataset = generateDemoDataset({ seed: 7 });

@@ -58,7 +58,7 @@
 					style="color: var(--viz-1)"
 				>
 					{m.guidesPage.read}
-					<ArrowRightIcon class="size-4 transition-transform group-hover:translate-x-0.5" />
+					<ArrowRightIcon class="rtl:-scale-x-100 size-4 transition-transform group-hover:translate-x-0.5" />
 				</span>
 			</a>
 		</li>

@@ -54,7 +54,7 @@
 	></div>
 
 	<nav class="relative flex items-center gap-2 px-4 py-5 sm:px-8 lg:px-12">
-		<span class="mr-auto flex items-center gap-2.5 text-lg font-semibold tracking-tight">
+		<span class="me-auto flex items-center gap-2.5 text-lg font-semibold tracking-tight">
 			<LogoMark size={32} />
 			{SITE_NAME}
 		</span>
@@ -80,7 +80,7 @@
 			</p>
 			<Button href={withBase(MOVED_TO)} size="lg" class="mt-8 h-14 px-8 text-lg">
 				{m.moved.open(host)}
-				<ArrowRightIcon class="size-5" />
+				<ArrowRightIcon class="rtl:-scale-x-100 size-5" />
 			</Button>
 		</header>
 

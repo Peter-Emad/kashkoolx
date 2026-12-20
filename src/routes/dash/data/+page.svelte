@@ -19,10 +19,16 @@
 	import { data } from '#lib/state/dataset.svelte.js';
 	import { account } from '#lib/state/account.svelte.js';
 	import { history } from '#lib/state/history.svelte.js';
-	import { CURRENCIES, settings } from '#lib/state/settings.svelte.js';
+	import {
+		CURRENCIES,
+		EGYPT_PRICES,
+		PRICES_AS_OF,
+		settings,
+		type FuelGrade
+	} from '#lib/state/settings.svelte.js';
 	import { ACCOUNTS_ENABLED } from '#lib/features.js';
 	import { monthLabel } from '#lib/i18n/dates.js';
-	import { i18n, isLocale, LOCALES, m, setLocale } from '#lib/i18n/index.svelte.js';
+	import { i18n, intlLocale, isLocale, LOCALES, m, setLocale } from '#lib/i18n/index.svelte.js';
 	import { EXPORT_WINDOW_DAYS } from '#lib/data/range.js';
 	import { dateOnly, distance, maskVin, num } from '#lib/utils/format.js';
 	import PlusIcon from '@lucide/svelte/icons/plus';
@@ -65,6 +71,68 @@
 	function add(list: FileList | null) {
 		const files = [...(list ?? [])].filter((file) => /\.(csv|zip)$/i.test(file.name));
 		if (files.length) void data.extend(files);
+	}
+
+	const FUEL_GRADES: FuelGrade[] = ['95', '92'];
+
+	/** The editable prices, in the order they are listed. */
+	const priceRows = $derived([
+		{
+			id: 'price-ac',
+			label: m.dataPage.priceAc,
+			hint: m.dataPage.priceAcHint,
+			unit: m.dataPage.perKwh,
+			step: '0.01',
+			get: () => settings.priceAc,
+			set: (value: number) => (settings.priceAc = value)
+		},
+		{
+			id: 'price-dc',
+			label: m.dataPage.priceDc,
+			hint: m.dataPage.priceDcHint,
+			unit: m.dataPage.perKwh,
+			step: '0.01',
+			get: () => settings.priceDc,
+			set: (value: number) => (settings.priceDc = value)
+		},
+		{
+			id: 'fuel-price',
+			label: m.dataPage.fuelPrice(settings.fuelGrade),
+			hint: m.dataPage.fuelPriceHint,
+			unit: m.dataPage.perLitre,
+			step: '0.25',
+			get: () => settings.fuelPrice,
+			set: (value: number) =>
+				settings.fuelGrade === '95'
+					? (settings.fuelPrice95 = value)
+					: (settings.fuelPrice92 = value)
+		},
+		{
+			id: 'consumption',
+			label: m.dataPage.consumption,
+			hint: m.dataPage.consumptionHint,
+			unit: m.dataPage.litresPer100,
+			step: '0.1',
+			get: () => settings.litresPer100km,
+			set: (value: number) => (settings.litresPer100km = value)
+		}
+	]);
+
+	function resetPrices() {
+		settings.priceAc = EGYPT_PRICES.ac;
+		settings.priceDc = EGYPT_PRICES.dc;
+		settings.fuelPrice95 = EGYPT_PRICES.petrol['95'];
+		settings.fuelPrice92 = EGYPT_PRICES.petrol['92'];
+		settings.litresPer100km = EGYPT_PRICES.litresPer100km;
+		settings.fuelGrade = '95';
+	}
+
+	function longDate(iso: string): string {
+		return new Date(`${iso}T12:00:00`).toLocaleDateString(intlLocale(), {
+			day: 'numeric',
+			month: 'long',
+			year: 'numeric'
+		});
 	}
 </script>
 
@@ -178,7 +246,7 @@
 							<summary
 								class="flex cursor-pointer list-none items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
 							>
-								<ChevronRightIcon class="size-4 transition-transform group-open:rotate-90" />
+								<ChevronRightIcon class="rtl:-scale-x-100 size-4 transition-transform group-open:rotate-90" />
 								{m.dataPage.imported(history.count)}
 							</summary>
 							<ExportLibrary />
@@ -193,22 +261,63 @@
 		<h2 id="prefs" class="text-xl font-semibold tracking-tight">{m.dataPage.preferences}</h2>
 		<Card.Root class="py-0">
 			<Card.Content class="divide-y px-6">
-				<div class="flex flex-wrap items-center gap-4 py-5">
-					<div class="min-w-60 flex-1">
-						<Label for="price" class="text-[15px]">{m.dataPage.price}</Label>
-						<p class="text-sm text-muted-foreground">{m.dataPage.priceHint}</p>
+				<div class="space-y-1 py-5">
+					<p class="text-[15px] font-medium">{m.dataPage.prices}</p>
+					<p class="text-sm text-muted-foreground">
+						{m.dataPage.pricesHint(longDate(PRICES_AS_OF.charging), longDate(PRICES_AS_OF.petrol))}
+					</p>
+				</div>
+				{#each priceRows as row (row.id)}
+					<div class="flex flex-wrap items-center gap-4 py-5">
+						<div class="min-w-60 flex-1">
+							<Label for={row.id} class="text-[15px]">{row.label}</Label>
+							<p class="text-sm text-muted-foreground">{row.hint}</p>
+						</div>
+						<div class="flex items-center gap-2">
+							<Input
+								id={row.id}
+								type="number"
+								inputmode="decimal"
+								step={row.step}
+								min="0"
+								class="w-28 tabular-nums"
+								value={row.get()}
+								oninput={(event) => {
+									const next = event.currentTarget.valueAsNumber;
+									if (Number.isFinite(next) && next >= 0) row.set(next);
+								}}
+							/>
+							<span class="w-20 text-sm text-muted-foreground">{row.unit}</span>
+						</div>
 					</div>
-					<div class="flex items-center gap-2">
-						<Input
-							id="price"
-							type="number"
-							step="0.01"
-							min="0"
-							class="w-28 tabular-nums"
-							bind:value={settings.pricePerKwh}
-						/>
-						<span class="text-sm text-muted-foreground">{m.dataPage.perKwh}</span>
-					</div>
+					{#if row.id === 'price-dc'}
+						<div class="flex flex-wrap items-center gap-4 py-5">
+							<div class="min-w-60 flex-1">
+								<p id="fuel-grade" class="text-[15px] font-medium">{m.dataPage.fuelGrade}</p>
+								<p class="text-sm text-muted-foreground">{m.dataPage.fuelGradeHint}</p>
+							</div>
+							<div
+								role="radiogroup"
+								aria-labelledby="fuel-grade"
+								class="inline-flex rounded-lg border p-1"
+							>
+								{#each FUEL_GRADES as grade (grade)}
+									<button
+										type="button"
+										role="radio"
+										aria-checked={settings.fuelGrade === grade}
+										class="h-9 min-w-24 rounded-md px-3 text-sm font-medium transition-colors aria-checked:bg-primary aria-checked:text-primary-foreground hover:bg-accent aria-checked:hover:bg-primary"
+										onclick={() => (settings.fuelGrade = grade)}
+									>
+										{m.dataPage.octane(grade)}
+									</button>
+								{/each}
+							</div>
+						</div>
+					{/if}
+				{/each}
+				<div class="py-4">
+					<Button variant="outline" size="sm" onclick={resetPrices}>{m.dataPage.resetPrices}</Button>
 				</div>
 				<div class="flex flex-wrap items-center gap-4 py-5">
 					<div class="min-w-60 flex-1">
@@ -311,7 +420,7 @@
 									<span class="block text-[15px] font-medium">{link.title}</span>
 									<span class="text-sm text-muted-foreground">{link.body}</span>
 								</span>
-								<ChevronRightIcon class="size-4 text-muted-foreground" />
+								<ChevronRightIcon class="rtl:-scale-x-100 size-4 text-muted-foreground" />
 							</a>
 						{/each}
 					{:else}

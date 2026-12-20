@@ -1,6 +1,10 @@
-/** The German catalog. Its type is the English one, so no key can go missing. */
+/**
+ * The Arabic catalog, in Egyptian Arabic. It mirrors the English one key for
+ * key; `Messages` makes sure nothing is missing.
+ */
 
 import type { Messages } from '../en/index';
+
 import { common, format, nav, shell, progress, purpose, findings } from './core';
 import { facts } from './facts';
 import { columns } from './columns';
@@ -24,7 +28,7 @@ import { explorer } from './explorer';
 import { dataPage } from './data';
 import { logbookPage, labelPage, tripsPage } from './logbook';
 
-export const de: Messages = {
+export const ar: Messages = {
 	common,
 	format,
 	nav,

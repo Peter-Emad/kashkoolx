@@ -8,7 +8,7 @@
 import { resolve } from '$app/paths';
 
 /** The base path without a trailing slash: `''` or `/kashkoolx`. */
-export const BASE = resolve('/').replace(/\/+$/, '');
+export const BASE = (resolve as (path: string) => string)('/').replace(/\/+$/, '');
 
 /** An internal path with the base in front. Anything else comes back unchanged. */
 export function withBase<T extends string | null | undefined>(path: T): T {

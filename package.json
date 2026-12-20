@@ -4,7 +4,7 @@
 	"version": "0.0.1",
 	"license": "MIT",
 	"author": "Peter-Emad (https://github.com/Peter-Emad), based on LogbooX by Florian Schlittenbauer",
-	"description": "KashkoolX \u2014 explore an XPeng EU Data Act vehicle export in your browser, in Arabic or English, with Egyptian prices. Based on LogbooX.",
+	"description": "KashkoolX — explore an XPeng EU Data Act vehicle export in your browser, in Arabic or English, with Egyptian prices. Based on LogbooX.",
 	"repository": "https://github.com/Peter-Emad/kashkoolx",
 	"type": "module",
 	"packageManager": "pnpm@12.3.4",
@@ -21,6 +21,7 @@
 		"format": "prettier --write ."
 	},
 	"devDependencies": {
+		"@fontsource-variable/cairo": "^5.3.1",
 		"@fontsource-variable/geist": "^5.3.0",
 		"@fontsource-variable/inter": "^5.3.0",
 		"@internationalized/date": "^3.12.4",

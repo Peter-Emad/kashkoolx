@@ -25,7 +25,7 @@ export const range = {
 export const dropZone = {
 	aria: 'Drop your export files here',
 	title: 'Drop the ZIP or the CSV files here',
-	hint: 'All parts at once is fine. We sort and join them. Backups made here work too.',
+	hint: 'All parts at once is fine, and several months too. We sort and join them.',
 	choose: 'Choose files'
 };
 
@@ -58,11 +58,11 @@ export const moved = {
 export const offline = {
 	update: 'A newer version is available',
 	updateDetail:
-		'Reload to use it. Anything open now can be opened again from the start page afterwards.',
+		'Reload to use it. Whatever is open now will have to be dropped in again afterwards.',
 	reload: 'Reload',
 	ready: 'Ready to work offline',
 	readyDetail:
-		'The app is now stored in this browser and opens without a connection. The exports you keep are here too.'
+		'The app is now stored in this browser and opens without a connection. Your exports are not: drop them in again each time.'
 };
 
 /** Notices raised by the stores rather than by a page. */
@@ -71,9 +71,10 @@ export const notices = {
 	tooLittle: (label: string) => `${label} holds too little data to show on its own.`,
 	rangeFailed: 'That range could not be shown',
 	somethingWrong: 'Something went wrong.',
-	notKept: 'This export was not kept',
-	notKeptDetail: (reason: string) =>
-		`${reason} You can still read it now, but it will be gone when the tab closes.`,
+	notKept: 'Nothing is saved',
+	// The reason is a technical one; KashkoolX never saves, so it is not shown.
+	notKeptDetail: (_reason: string) =>
+		'Your export is read in this tab only. Close the tab and it is gone from this device.',
 	kept: 'Kept in this browser',
 	keptDetail:
 		'This export is now stored on your device, so you can reopen it without dropping the files in again. Remove it whenever you like from the start page.',
@@ -94,13 +95,13 @@ export const notices = {
 export const report = {
 	title: 'Something went wrong',
 	detail:
-		'This looks like a bug in LogbooX. Reporting it on GitHub helps get it fixed. You see the report before anything is sent.',
+		'This looks like a bug in KashkoolX. Reporting it on GitHub helps get it fixed. You see the report before anything is sent.',
 	action: 'Report',
 	link: 'Report this problem on GitHub'
 };
 
 export const errors = {
-	unreachable: 'LogbooX could not be reached.',
+	unreachable: 'KashkoolX could not be reached.',
 	checkConnection: 'Check your connection and try again.',
 	server: 'Something went wrong on the server.',
 	fetch: 'That could not be fetched from your account.',

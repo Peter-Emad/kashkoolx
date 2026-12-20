@@ -6,15 +6,15 @@ export const site = {
 	guides: 'Guides',
 	readExport: 'Read your export',
 	/** The landing page's title after the site name, and its meta description. */
-	tagline: 'XPeng data export viewer: trips, charging & logbook',
+	tagline: 'XPeng data viewer for Egypt: trips, charging costs & logbook',
 	description:
-		'LogbooX turns your XPeng EU Data Act export into trips, charging sessions, battery health and driving style. Read in your browser — nothing is uploaded.'
+		'KashkoolX turns your XPeng data export into trips, charging costs in Egyptian pounds, battery health and driving style, in Arabic or English. Read in your browser — nothing is uploaded or saved.'
 };
 
 export const featuresPage = {
 	title: 'Features',
 	description:
-		'Everything LogbooX makes of an XPeng EU Data Act export: trips, charging, battery, driving style, a logbook, and an optional account.',
+		'Everything KashkoolX makes of an XPeng data export: trips, charging costs at Egyptian AC and DC prices, a comparison with petrol, battery, driving style and a trip logbook.',
 	eyebrow: 'Features',
 	headline: 'Everything the export can tell you.',
 	lede: 'The file XPeng sends is raw signals and nothing else: no trips, no charging sessions, no summary. All of it is worked out in your browser.',
@@ -28,7 +28,7 @@ export const featuresPage = {
 				},
 				{
 					title: 'Charging sessions',
-					body: "Found from the plug's power signal and joined across the naps the car takes mid-charge. Energy is integrated from pack voltage and current, so regeneration is never mistaken for charging."
+					body: "Found from the plug's power signal and joined across the naps the car takes mid-charge. Each one is marked AC or DC, and energy is integrated from pack voltage and current, so regeneration is never mistaken for charging."
 				},
 				{
 					title: 'Battery behaviour',
@@ -57,6 +57,23 @@ export const featuresPage = {
 			]
 		},
 		{
+			title: 'What it costs, in pounds',
+			items: [
+				{
+					title: 'AC and DC priced separately',
+					body: 'Every session is costed at its own price: AC for slow charging at home or a public AC charger, DC for fast charging. Both start from current Egyptian public charging prices.'
+				},
+				{
+					title: 'Against petrol',
+					body: 'What a petrol car would have spent on the same distance, at octane 95 or 92 — and how much you saved.'
+				},
+				{
+					title: 'Your own prices',
+					body: 'Charge at home, or pay a different network? Change any price under Data, and every cost on the dashboard follows.'
+				}
+			]
+		},
+		{
 			title: 'Keep a logbook',
 			items: [
 				{
@@ -69,53 +86,28 @@ export const featuresPage = {
 				},
 				{
 					title: 'Ready to hand over',
-					body: 'The logbook downloads as CSV, spreadsheet or PDF for the range on screen. It is a draft built from raw signals, not a certified logbook.'
+					body: 'The logbook downloads as CSV, spreadsheet or PDF for the range on screen, with what each trip cost. Download it before you close the tab: nothing is saved.'
 				}
 			]
 		},
 		{
-			title: 'Keep every month',
+			title: 'Private by design',
 			items: [
 				{
-					title: 'Kept in this browser',
-					body: 'Every export you open is stored compressed — 5 to 15 MB for a month that arrived as 340 MB — and reopens in a second or two.'
+					title: 'Nothing uploaded, nothing saved',
+					body: 'The export is read in this tab and lives only in its memory. Close the tab and it is gone from the device.'
 				},
 				{
 					title: 'One continuous record',
-					body: 'Exports from the same car join into a single timeline. Where two overlap the newer wins, and days no export covers are marked unrecorded.'
+					body: 'Drop several months in at once and they join into a single timeline. Where two overlap the newer wins, and days no export covers are marked unrecorded.'
 				},
 				{
-					title: 'Backup and restore',
-					body: 'One ZIP holds everything kept. Drop it back on the start page, in this browser or any other.'
+					title: 'Open source',
+					body: 'Static files on GitHub Pages, built in the open. No accounts, no server, no analytics.'
 				},
 				{
 					title: 'Works offline',
 					body: 'After the first visit the app opens without a connection, and installs as an app from the browser menu.'
-				}
-			]
-		},
-		{
-			title: 'Sign in, if you like',
-			items: [
-				{
-					title: 'Exports that outlive the browser',
-					body: 'A copy in your account, restored to any browser you sign in on. Nothing is copied unless you ask, or switch automatic copying on.'
-				},
-				{
-					title: 'A reminder before the window closes',
-					body: 'XPeng only hands out the last thirty days. You get an e-mail before a month is lost for good.'
-				},
-				{
-					title: 'An API over your own data',
-					body: 'Trips, charging and logbook over HTTP, with tokens you make and revoke. Includes a Home Assistant example.'
-				},
-				{
-					title: 'Share a trip',
-					body: 'Publish one trip, one charging session or a whole export at a link. Shares never carry the vehicle identification number.'
-				},
-				{
-					title: 'Leaderboards',
-					body: 'Monthly boards for the fastest charge, the longest drive and more. Nothing is published unless you say so; the top three get a badge.'
 				}
 			]
 		}
@@ -127,11 +119,11 @@ export const featuresPage = {
 export const faqPage = {
 	title: 'FAQ',
 	description:
-		'Questions about LogbooX: getting your XPeng data export, privacy, combining months, the logbook and the optional account.',
+		'Questions about KashkoolX: getting your XPeng data export in Egypt, privacy, charging and petrol prices, combining months and the logbook.',
 	eyebrow: 'FAQ',
 	headline: 'Questions, answered.',
 	lede: 'Something missing?',
-	contact: 'Write to',
+	contact: 'Ask on',
 	groups: [
 		{
 			title: 'Getting your data',
@@ -139,11 +131,11 @@ export const faqPage = {
 				{
 					q: 'How do I get my export?',
 					a: [
-						'Log in at xpeng.com/data-act with your XPeng account, select all data and the last 30 days, and send the request. The ZIP is usually ready to download in your data centre within minutes, for seven days. [The request guide](/guides/request-xpeng-data) goes through it step by step.'
+						'Log in at xpeng.com/data-act with the XPeng account your car is linked to, select all data and the last 30 days, and send the request. The ZIP is usually ready to download within minutes, for seven days. Owners with cars registered in Egypt can request it too. [The request guide](/guides/request-xpeng-data) goes through it step by step.'
 					]
 				},
 				{
-					q: 'Which files does LogbooX need?',
+					q: 'Which files does KashkoolX need?',
 					a: [
 						'The CSV files in that ZIP — driving status, driving operation and power & energy. Long months spill into extra parts. Drop the ZIP as downloaded, or all the files at once.'
 					]
@@ -157,19 +149,42 @@ export const faqPage = {
 				{
 					q: 'Which XPeng models does it work with?',
 					a: [
-						'LogbooX reads the export format rather than a list of models: if your files are named like DA…_dwd_opp_gdpr_veh_driving_status_di.csv, it opens them, and it takes the model name from the file itself.'
+						'KashkoolX reads the export format rather than a list of models: if your files are named like DA…_dwd_opp_gdpr_veh_driving_status_di.csv, it opens them, and it takes the model name from the file itself.'
 					]
 				},
 				{
 					q: 'Why does an export only cover thirty days?',
 					a: [
-						'XPeng hands out a rolling thirty days per request, and an older month cannot be requested later. Ask again every month and LogbooX joins the exports into one record.'
+						'XPeng hands out a rolling thirty days per request, and an older month cannot be requested later. Ask again every month, keep the ZIP files, and drop them in together to see one long record.'
 					]
 				},
 				{
 					q: 'Can I try it without an export?',
 					a: [
-						'Yes. The demo month is generated in your browser, with commutes, a weekend trip and a rapid-charging stop.'
+						'Yes. The demo month is generated in your browser, with commutes, a weekend trip, home AC charging and a DC fast-charging stop.'
+					]
+				}
+			]
+		},
+		{
+			title: 'Prices',
+			items: [
+				{
+					q: 'Where do the charging prices come from?',
+					a: [
+						'They start from the public charging prices of Infinity EV, which publishes its rates: EGP 3.97 per kWh on AC and EGP 7.67 on DC, in force since 5 April 2026. Other networks and home electricity cost differently, so change them under Data to match what you pay.'
+					]
+				},
+				{
+					q: 'And the petrol prices?',
+					a: [
+						'Octane 95 at EGP 26.50 and octane 92 at EGP 24.50 a litre, the prices set on 10 December 2026. Pick either grade under Data; 95 is the default. The comparison assumes a petrol car using 8 litres per 100 km, which you can change too.'
+					]
+				},
+				{
+					q: 'I charge at home. Which price should I use?',
+					a: [
+						'The price per kWh on your electricity bill, as the AC price. Home tariffs in Egypt rise with how much the household uses each month, so the bracket you usually land in is the honest number.'
 					]
 				}
 			]
@@ -180,7 +195,13 @@ export const faqPage = {
 				{
 					q: 'Is my export uploaded anywhere?',
 					a: [
-						"No. The files are read by a worker inside the page and kept in this browser's own storage. Without an account there is nowhere to upload them to."
+						'No. The files are read by a worker inside the page. There is no server and no account, so there is nowhere to upload them to.'
+					]
+				},
+				{
+					q: 'Is anything saved on my device?',
+					a: [
+						'No. The export lives in the tab’s memory only and is gone when you close it. The only things the browser remembers are your language and light or dark theme.'
 					]
 				},
 				{
@@ -192,13 +213,7 @@ export const faqPage = {
 				{
 					q: 'What about the vehicle identification number?',
 					a: [
-						'It is on every row of the export. The app keeps it masked unless you ask to see it, and shared links never carry it.'
-					]
-				},
-				{
-					q: 'How do I remove my data?',
-					a: [
-						"Each kept export is removed with one click, and the browser's site-data controls clear everything at once. Deleting an account removes every byte it holds, including shared links."
+						'It is on every row of the export. The app keeps it masked unless you ask to see it, so screenshots are safe to share. Never send the export file itself to anyone.'
 					]
 				}
 			]
@@ -209,25 +224,19 @@ export const faqPage = {
 				{
 					q: 'Can I combine several months?',
 					a: [
-						'Yes. Exports from the same car open as one timeline. Where two overlap the newer one wins, and gaps no export covers are marked unrecorded rather than counted as days parked.'
+						'Yes. Drop several exports from the same car in at once and they open as one timeline. Where two overlap the newer one wins, and gaps no export covers are marked unrecorded rather than counted as days parked.'
 					]
 				},
 				{
-					q: 'Will my exports still be there next time?',
+					q: 'Will my notes still be there next time?',
 					a: [
-						'They are kept in this browser, which is not a safe place for the only copy: storage can be cleared, and Safari discards it after a week without a visit. Make a backup ZIP, or sign in to keep a copy in an account.'
-					]
-				},
-				{
-					q: 'Can I use the logbook for my tax return?',
-					a: [
-						'Treat it as a draft. It is derived from raw signals and is not a certified logbook, so check it before it goes to anyone who relies on it.'
+						'No: nothing is saved. Download the logbook as CSV, spreadsheet or PDF before you close the tab.'
 					]
 				},
 				{
 					q: 'Does it work offline?',
 					a: [
-						'Yes, after the first visit. Kept exports open without a connection too, and the browser can install the app in a window of its own.'
+						'Yes, after the first visit, and the browser can install the app in a window of its own. Your export is dropped in again each time.'
 					]
 				},
 				{
@@ -239,34 +248,17 @@ export const faqPage = {
 			]
 		},
 		{
-			title: 'Accounts',
-			items: [
-				{
-					q: 'Do I need an account?',
-					a: [
-						'No. Everything that reads an export works without one. An account adds a copy that outlives the browser, a reminder before the window closes, an API, share links and the leaderboards.'
-					]
-				},
-				{
-					q: 'How does signing in work?',
-					a: [
-						'By e-mail alone: you get a link that works once, for fifteen minutes. There is no password.'
-					]
-				},
-				{
-					q: 'Is a leaderboard place public?',
-					a: [
-						"Only if you publish it. A place shows a name you choose, the car's model and the figures — never the exact time."
-					]
-				}
-			]
-		},
-		{
 			title: 'About',
 			items: [
 				{
 					q: 'What does it cost?',
-					a: ['Nothing. LogbooX is free and open source under the MIT licence.']
+					a: ['Nothing. KashkoolX is free and open source under the MIT licence.']
+				},
+				{
+					q: 'Who made it?',
+					a: [
+						'KashkoolX is made for XPeng owners in Egypt and built on [LogbooX](https://github.com/schliflo/logboox), the open-source viewer by schliflo. It adds Arabic, Egyptian prices and a comparison with petrol, and leaves out the accounts.'
+					]
 				},
 				{
 					q: 'What is the EU Data Act?',
@@ -277,7 +269,7 @@ export const faqPage = {
 				{
 					q: 'Is this an XPeng app?',
 					a: [
-						'No. LogbooX is an independent project, not affiliated with or endorsed by XPeng. It reads the export XPeng provides under the EU Data Act.'
+						'No. KashkoolX is an independent project, not affiliated with or endorsed by XPeng. It reads the export XPeng provides under the EU Data Act.'
 					]
 				}
 			]

@@ -67,7 +67,7 @@
 	const exportRows = $derived(
 		[...charging.sessions]
 			.sort((a, b) => a.startTime - b.startTime)
-			.map((session) => ({ session, pricePerKwh: settings.pricePerKwh }))
+			.map((session) => ({ session, pricePerKwh: settings.sessionPrice(session.isDc) }))
 	);
 
 	const exportVehicle = $derived(
@@ -80,14 +80,10 @@
 	const exportTotals = $derived([
 		{ label: 'Sessions', value: `${num(charging.sessions.length)}` },
 		{ label: 'Energy delivered', value: measure(charging.totalKwh, 'kWh', 1) },
-		...(settings.pricePerKwh > 0
-			? [
-					{
-						label: 'Estimated cost',
-						value: `${num(charging.totalKwh * settings.pricePerKwh, 2)} at ${num(settings.pricePerKwh, 2)} per kWh`
-					}
-				]
-			: [])
+		{
+			label: 'Estimated cost',
+			value: `${num(settings.chargingCost(charging.sessions), 2)} ${settings.currency} (AC ${num(settings.priceAc, 2)}, DC ${num(settings.priceDc, 2)} per kWh)`
+		}
 	]);
 
 	const lowest = $derived(
@@ -107,10 +103,13 @@
 		},
 		{
 			kicker: m.charging.cost,
-			value: settings.formatCurrency(charging.totalKwh * settings.pricePerKwh),
+			value: settings.formatCurrency(settings.chargingCost(charging.sessions)),
 			unit: '',
 			accent: '--viz-5',
-			detail: m.charging.perKwh(settings.formatCurrency(settings.pricePerKwh))
+			detail: m.charging.perKwh(
+				settings.formatCurrency(settings.priceAc),
+				settings.formatCurrency(settings.priceDc)
+			)
 		},
 		{
 			kicker: m.charging.fast,
@@ -142,11 +141,11 @@
 	<div class="mx-auto max-w-5xl space-y-6">
 		<div class="flex items-center gap-3">
 			<Button variant="ghost" size="sm" onclick={() => goto(withBase('/dash/charging'))}>
-				<ArrowLeftIcon class="size-4" />
+				<ArrowLeftIcon class="rtl:-scale-x-100 size-4" />
 				{m.charging.allSessions}
 			</Button>
 			<span class="text-sm text-muted-foreground">{fullDateTime(selected.startTime)}</span>
-			<div class="ml-auto">
+			<div class="ms-auto">
 				{#if ACCOUNTS_ENABLED}
 					<ShareButton
 						kind="charging"
@@ -210,7 +209,7 @@
 						size="sm"
 						accent="--viz-4"
 						detail={m.charging.estimatedCostIs(
-							settings.formatCurrency(selected.kwhDelivered * settings.pricePerKwh)
+							settings.formatCurrency(selected.kwhDelivered * settings.sessionPrice(selected.isDc))
 						)}
 					/>
 				</Card.Content>
@@ -303,10 +302,10 @@
 							<Table.Header>
 								<Table.Row>
 									<Table.Head>{m.charging.started}</Table.Head>
-									<Table.Head class="text-right">{m.charging.duration}</Table.Head>
-									<Table.Head class="text-right">{m.charging.energy}</Table.Head>
-									<Table.Head class="text-right">{m.charging.peak}</Table.Head>
-									<Table.Head class="text-right">{m.charging.charge}</Table.Head>
+									<Table.Head class="text-end">{m.charging.duration}</Table.Head>
+									<Table.Head class="text-end">{m.charging.energy}</Table.Head>
+									<Table.Head class="text-end">{m.charging.peak}</Table.Head>
+									<Table.Head class="text-end">{m.charging.charge}</Table.Head>
 									<Table.Head></Table.Head>
 								</Table.Row>
 							</Table.Header>
@@ -317,19 +316,19 @@
 										onclick={() => goto(withBase(sessionLink(session.startTime)))}
 									>
 										<Table.Cell class="font-medium">{dateTime(session.startTime)}</Table.Cell>
-										<Table.Cell class="text-right tabular-nums">
+										<Table.Cell class="text-end tabular-nums">
 											{duration(session.duration, 'short')}
 										</Table.Cell>
-										<Table.Cell class="text-right tabular-nums">
+										<Table.Cell class="text-end tabular-nums">
 											{num(session.kwhDelivered, 1)} kWh
 										</Table.Cell>
-										<Table.Cell class="text-right tabular-nums"
+										<Table.Cell class="text-end tabular-nums"
 											>{num(session.maxKw, 1)} kW</Table.Cell
 										>
-										<Table.Cell class="text-right tabular-nums">
+										<Table.Cell class="text-end tabular-nums">
 											{num(session.socStart)}% → {num(session.socEnd)}%
 										</Table.Cell>
-										<Table.Cell class="text-right">
+										<Table.Cell class="text-end">
 											<Badge variant={session.isDc ? 'default' : 'secondary'}>
 												{session.isDc ? m.charging.rapid : m.charging.ac}
 											</Badge>

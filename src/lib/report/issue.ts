@@ -7,7 +7,7 @@
  * never anything read from an export.
  */
 
-export const NEW_ISSUE_URL = 'https://github.com/schliflo/logboox/issues/new';
+export const NEW_ISSUE_URL = 'https://github.com/Peter-Emad/kashkoolx/issues/new';
 
 /** A thrown value reduced to what survives `postMessage` and fits in a URL. */
 export interface ErrorDetail {

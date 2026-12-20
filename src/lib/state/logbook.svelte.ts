@@ -104,6 +104,18 @@ class LogbookStore {
 		return bucket;
 	}
 
+	/** Writes notes to the browser, when it may keep them; otherwise memory is all. */
+	private async persist(entries: Annotation[]): Promise<void> {
+		if (storageAvailable()) await putAnnotations(entries);
+	}
+
+	/** This car's notes as stored, or as held when nothing is stored. */
+	private async readBack(vin: string): Promise<Annotation[]> {
+		return storageAvailable()
+			? listAnnotations(vin)
+			: this.entries.filter((entry) => entry.vin === vin);
+	}
+
 	/** Queues a note, unless one newer is already waiting. */
 	private enqueue(entry: Annotation): void {
 		const bucket = this.bucket(entry.vin);
@@ -116,8 +128,17 @@ class LogbookStore {
 	 * replaces what is held rather than adding to it.
 	 */
 	async open(vin: string): Promise<void> {
-		if (!browser || !storageAvailable()) return;
+		if (!browser) return;
 		if (this.vin === vin && this.loaded) return;
+
+		// Nothing is kept in this browser: the notes for this car start empty
+		// and live in memory, for as long as the tab is open.
+		if (!storageAvailable()) {
+			if (this.vin !== vin) this.entries = [];
+			this.vin = vin;
+			this.loaded = true;
+			return;
+		}
 
 		if (this.vin !== vin) {
 			// A push scheduled for the last car must not find this one.
@@ -176,11 +197,11 @@ class LogbookStore {
 			});
 		}
 
-		await putAnnotations(writes);
+		await this.persist(writes);
 		// Both halves go up: a live note at the new time alone would leave the
 		// old one live on the account as well.
 		for (const write of writes) this.enqueue(write);
-		const entries = await listAnnotations(vin);
+		const entries = await this.readBack(vin);
 		if (this.vin === vin) this.entries = entries;
 	}
 
@@ -205,7 +226,7 @@ class LogbookStore {
 		// Queued before the write: a browser that refuses the write should not
 		// also keep the note from the account.
 		this.queue(next);
-		await putAnnotations([next]);
+		await this.persist([next]);
 	}
 
 	/** Several notes in one write, for filling in or undoing many trips at once. */
@@ -225,7 +246,7 @@ class LogbookStore {
 
 		this.entries = [...this.entries.filter((held) => !touched.has(held.startTime)), ...next];
 		for (const note of next) this.queue(note);
-		await putAnnotations(next);
+		await this.persist(next);
 	}
 
 	private queue(entry: Annotation): void {
@@ -330,7 +351,7 @@ class LogbookStore {
 			if (answered.get(mine.startTime) !== mine.updatedAt) this.enqueue(mine);
 		}
 
-		if (writes.length > 0) await putAnnotations(writes);
+		if (writes.length > 0) await this.persist(writes);
 		if (this.vin !== vin) return;
 
 		// Merged into what is held now, not what was held before the write: a

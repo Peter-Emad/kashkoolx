@@ -104,7 +104,7 @@
 
 					{#if data.status === 'error' && data.error}
 						<div
-							class="mt-4 flex gap-3 rounded-lg border border-destructive/40 bg-destructive/10 p-4 text-left"
+							class="mt-4 flex gap-3 rounded-lg border border-destructive/40 bg-destructive/10 p-4 text-start"
 							role="alert"
 						>
 							<AlertIcon class="mt-0.5 size-5 shrink-0 text-destructive" />
@@ -171,7 +171,7 @@
 								onclick={() => data.openRecord()}
 							>
 								{m.landing.open}
-								<ArrowRightIcon class="size-4" />
+								<ArrowRightIcon class="rtl:-scale-x-100 size-4" />
 							</Button>
 							<p class="mt-4 text-xs leading-relaxed text-muted-foreground">
 								{m.landing.joinOn}
@@ -219,7 +219,7 @@
 							<summary
 								class="flex cursor-pointer list-none items-center gap-2 px-1 text-sm text-muted-foreground hover:text-foreground"
 							>
-								<ChevronRightIcon class="size-4 transition-transform group-open:rotate-90" />
+								<ChevronRightIcon class="rtl:-scale-x-100 size-4 transition-transform group-open:rotate-90" />
 								{m.landing.imported(history.count)}
 							</summary>
 							<ExportLibrary />

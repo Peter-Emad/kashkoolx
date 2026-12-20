@@ -6,7 +6,7 @@ export const logbookPage = {
 	emptyHint:
 		'There is no location data anywhere in an XPeng export — not one coordinate. Write where a trip started and ended and this page fills in: the routes you actually drive, when you usually leave, what each purpose costs, and whether the book accounts for every kilometre.',
 	labelTrip: 'Label a trip',
-	title: 'Logbook (Fahrtenbuch)',
+	title: 'Logbook',
 	summary: (labelled: string, trips: string, count: number, km: string) =>
 		`${labelled} of ${trips} ${s(count, 'trip')} written down, over ${km}.`,
 	writtenDown: 'Written down',
@@ -21,7 +21,7 @@ export const logbookPage = {
 	gaps: (count: string, n: number) => `${count} ${s(n, 'gap')} between trips`,
 	byPurpose: 'By purpose',
 	byPurposeHint: (price: string) =>
-		`Distance, time and what the electricity cost at ${price} per kWh.`,
+		`Distance, time and what the electricity cost, at an average ${price} per kWh.`,
 	purpose: 'Purpose',
 	trips: 'Trips',
 	distance: 'Distance',
@@ -50,7 +50,7 @@ export const logbookPage = {
 		`${km} in all · ${weekday} on weekdays, ${weekend} at weekends · last driven ${last}`,
 	trip: (index: number) => `Trip ${index}`,
 	completeness: 'Completeness',
-	completenessHint: 'A logbook kept for tax has to account for every kilometre the car moved.',
+	completenessHint: 'A complete log accounts for every kilometre the car moved, which matters if you claim work trips.',
 	unwritten: (count: string, n: number) =>
 		n === 1
 			? `${count} trip has nothing written against it.`
@@ -70,7 +70,7 @@ export const labelPage = {
 	backToTrips: 'Back to the trips',
 	labelled: (count: number) => (count === 1 ? 'One trip labelled' : `${count} trips labelled`),
 	skipped: (count: number) => `${count} skipped for later.`,
-	download: 'Your logbook can be downloaded from the trip list, ready for the tax office.',
+	download: 'Your logbook can be downloaded from the trip list as a PDF, spreadsheet or CSV.',
 	toLogbook: 'Go to the logbook',
 	goSkipped: 'Go through the skipped ones',
 	details: 'details',
@@ -138,5 +138,8 @@ export const tripsPage = {
 	efficient: 'Most efficient first',
 	route: 'Route',
 	purpose: 'Purpose',
-	charge: 'Charge'
+	charge: 'Charge',
+	cost: 'Cost',
+	per100: (unit: string) => `Per 100 ${unit}`,
+	costliest: 'Costliest first'
 };

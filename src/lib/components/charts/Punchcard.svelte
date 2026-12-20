@@ -70,7 +70,7 @@
 	});
 </script>
 
-<figure bind:this={frame} class="relative flex flex-col gap-2">
+<figure dir="ltr" bind:this={frame} class="relative flex flex-col gap-2">
 	<div
 		class="overflow-x-auto"
 		role="img"

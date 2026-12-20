@@ -13,22 +13,23 @@
  */
 
 import { en, type Messages } from './en/index';
-import { de } from './de/index';
+import { ar } from './ar/index';
 import { localizedPath, type Locale } from './paths';
 
 export type { Messages, Locale };
 
 export const LOCALES: Array<{ code: Locale; label: string }> = [
 	{ code: 'en', label: 'English' },
-	{ code: 'de', label: 'Deutsch' }
+	{ code: 'ar', label: 'العربية' }
 ];
 
-const CATALOGS: Record<Locale, Messages> = { en, de };
+const CATALOGS: Record<Locale, Messages> = { en, ar };
 
 /** What `Intl` is given for each language. */
-const INTL: Record<Locale, string> = { en: 'en-GB', de: 'de-DE' };
+// Arabic as written in Egypt, with the Latin digits the car's own screens use.
+const INTL: Record<Locale, string> = { en: 'en-GB', ar: 'ar-EG-u-nu-latn' };
 
-const STORAGE_KEY = 'logboox:locale';
+const STORAGE_KEY = 'kashkoolx:locale';
 
 class I18n {
 	locale = $state<Locale>('en');
@@ -41,19 +42,27 @@ export const m: Messages = new Proxy({} as Messages, {
 	get: (_, key) => CATALOGS[i18n.locale][key as keyof Messages]
 });
 
+/** Which way a language is written. */
+export function dirOf(locale: Locale): 'rtl' | 'ltr' {
+	return locale === 'ar' ? 'rtl' : 'ltr';
+}
+
 /** The locale tag for `Intl` formatters. */
 export function intlLocale(): string {
 	return INTL[i18n.locale];
 }
 
 export function isLocale(value: unknown): value is Locale {
-	return value === 'en' || value === 'de';
+	return value === 'en' || value === 'ar';
 }
 
 /** Shows the page in `next` without remembering it, as an address does. */
 export function applyLocale(next: Locale): void {
 	i18n.locale = next;
-	if (typeof document !== 'undefined') document.documentElement.lang = next;
+	if (typeof document !== 'undefined') {
+		document.documentElement.lang = next;
+		document.documentElement.dir = dirOf(next);
+	}
 }
 
 /** Remembers `next` for the pages that follow the stored choice. */

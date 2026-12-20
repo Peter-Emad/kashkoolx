@@ -94,7 +94,7 @@
 	<div class="mt-6 flex flex-wrap gap-3">
 		<Button href={withBase(localHref('/'))} size="lg" class="h-11 px-5">
 			{m.site.readExport}
-			<ArrowRightIcon class="size-4" />
+			<ArrowRightIcon class="rtl:-scale-x-100 size-4" />
 		</Button>
 		<Button variant="outline" size="lg" class="h-11 px-5" onclick={demo}>
 			<PlayIcon class="size-4" />

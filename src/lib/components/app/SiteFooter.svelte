@@ -6,6 +6,7 @@
 	import { withBase } from '#lib/paths.js';
 	import { localHref, m } from '#lib/i18n/index.svelte.js';
 	import MadeBy from './MadeBy.svelte';
+	import { REPO_URL } from '#lib/seo.js';
 	import LocaleSwitch from './LocaleSwitch.svelte';
 
 	const links = $derived(
@@ -21,10 +22,10 @@
 	class="relative flex flex-wrap items-center gap-x-6 gap-y-2 border-t px-4 py-5 text-xs text-muted-foreground sm:px-8 lg:px-12"
 >
 	<MadeBy />
-	<p class="mr-auto">
+	<p class="me-auto">
 		{m.landing.openSource}
 		<a
-			href="https://github.com/schliflo/logboox/blob/main/LICENSE"
+			href="{REPO_URL}/blob/main/LICENSE"
 			class="underline underline-offset-4 hover:text-foreground"
 			target="_blank"
 			rel="noreferrer noopener">{m.landing.licence}</a

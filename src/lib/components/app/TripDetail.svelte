@@ -141,7 +141,7 @@
 			<figcaption class="flex items-center gap-3 text-xs text-muted-foreground">
 				<span>{panel.title}</span>
 				{#if panel.series.length > 1}
-					<span class="ml-auto flex items-center gap-3">
+					<span class="ms-auto flex items-center gap-3">
 						{#each panel.series as series (series.label)}
 							<span class="flex items-center gap-1.5">
 								<span class="h-0.5 w-3 rounded-full" style="background: var({series.color})"></span>

@@ -92,7 +92,7 @@
 					<TrophyIcon class="size-4" />
 					{m.accountMenu.leaderboard}
 					{#if waiting > 0}
-						<Badge variant="secondary" class="ml-auto tabular-nums">{waiting}</Badge>
+						<Badge variant="secondary" class="ms-auto tabular-nums">{waiting}</Badge>
 					{/if}
 				</DropdownMenu.Item>
 				<DropdownMenu.Separator />

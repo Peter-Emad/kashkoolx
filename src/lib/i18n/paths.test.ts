@@ -3,12 +3,12 @@ import { isLocalizedRoute, localeEntries, localizedPath, matchLocale, pathLocale
 import { params } from '../../params';
 
 describe('localizedPath', () => {
-	it('prefixes the public pages for German', () => {
-		expect(localizedPath('/', 'de')).toBe('/de');
-		expect(localizedPath('/features', 'de')).toBe('/de/features');
-		expect(localizedPath('/faq', 'de')).toBe('/de/faq');
-		expect(localizedPath('/guides', 'de')).toBe('/de/guides');
-		expect(localizedPath('/guides/request-xpeng-data', 'de')).toBe('/de/guides/request-xpeng-data');
+	it('prefixes the public pages for Arabic', () => {
+		expect(localizedPath('/', 'ar')).toBe('/ar');
+		expect(localizedPath('/features', 'ar')).toBe('/ar/features');
+		expect(localizedPath('/faq', 'ar')).toBe('/ar/faq');
+		expect(localizedPath('/guides', 'ar')).toBe('/ar/guides');
+		expect(localizedPath('/guides/request-xpeng-data', 'ar')).toBe('/ar/guides/request-xpeng-data');
 	});
 
 	it('leaves English paths as they are', () => {
@@ -16,46 +16,46 @@ describe('localizedPath', () => {
 		expect(localizedPath('/guides/request-xpeng-data', 'en')).toBe('/guides/request-xpeng-data');
 	});
 
-	it('turns a German path back into English, and is idempotent', () => {
-		expect(localizedPath('/de', 'en')).toBe('/');
-		expect(localizedPath('/de/faq', 'en')).toBe('/faq');
-		expect(localizedPath('/de/faq', 'de')).toBe('/de/faq');
-		expect(localizedPath('/de', 'de')).toBe('/de');
+	it('turns a Arabic path back into English, and is idempotent', () => {
+		expect(localizedPath('/ar', 'en')).toBe('/');
+		expect(localizedPath('/ar/faq', 'en')).toBe('/faq');
+		expect(localizedPath('/ar/faq', 'ar')).toBe('/ar/faq');
+		expect(localizedPath('/ar', 'ar')).toBe('/ar');
 	});
 
 	it('keeps a query and a fragment', () => {
-		expect(localizedPath('/faq#faq-2', 'de')).toBe('/de/faq#faq-2');
-		expect(localizedPath('/?demo=1', 'de')).toBe('/de?demo=1');
-		expect(localizedPath('/de/guides?x=1#questions', 'en')).toBe('/guides?x=1#questions');
-		expect(localizedPath('/de#top', 'en')).toBe('/#top');
+		expect(localizedPath('/faq#faq-2', 'ar')).toBe('/ar/faq#faq-2');
+		expect(localizedPath('/?demo=1', 'ar')).toBe('/ar?demo=1');
+		expect(localizedPath('/ar/guides?x=1#questions', 'en')).toBe('/guides?x=1#questions');
+		expect(localizedPath('/ar#top', 'en')).toBe('/#top');
 	});
 
-	it('leaves pages without a German version alone', () => {
+	it('leaves pages without a Arabic version alone', () => {
 		for (const path of ['/leaderboard', '/legal/privacy', '/dash/overview', '/s/abc', '/account']) {
-			expect(localizedPath(path, 'de')).toBe(path);
+			expect(localizedPath(path, 'ar')).toBe(path);
 		}
-		expect(localizedPath('/guides/a/b', 'de')).toBe('/guides/a/b');
-		expect(localizedPath('/features-old', 'de')).toBe('/features-old');
-		expect(localizedPath('/dex', 'en')).toBe('/dex');
+		expect(localizedPath('/guides/a/b', 'ar')).toBe('/guides/a/b');
+		expect(localizedPath('/features-old', 'ar')).toBe('/features-old');
+		expect(localizedPath('/arx', 'en')).toBe('/arx');
 	});
 
 	it('leaves anything that is not a site path alone', () => {
-		expect(localizedPath('https://www.xpeng.com/data-act', 'de')).toBe(
+		expect(localizedPath('https://www.xpeng.com/data-act', 'ar')).toBe(
 			'https://www.xpeng.com/data-act'
 		);
-		expect(localizedPath('//example.com/faq', 'de')).toBe('//example.com/faq');
-		expect(localizedPath('#questions', 'de')).toBe('#questions');
-		expect(localizedPath('mailto:info@logboox.app', 'de')).toBe('mailto:info@logboox.app');
+		expect(localizedPath('//example.com/faq', 'ar')).toBe('//example.com/faq');
+		expect(localizedPath('#questions', 'ar')).toBe('#questions');
+		expect(localizedPath('mailto:info@logboox.app', 'ar')).toBe('mailto:info@logboox.app');
 	});
 });
 
 describe('pathLocale', () => {
 	it('reads the language from the prefix', () => {
-		expect(pathLocale('/de')).toBe('de');
-		expect(pathLocale('/de/guides/request-xpeng-data')).toBe('de');
+		expect(pathLocale('/ar')).toBe('ar');
+		expect(pathLocale('/ar/guides/request-xpeng-data')).toBe('ar');
 		expect(pathLocale('/')).toBe('en');
 		expect(pathLocale('/dash/overview')).toBe('en');
-		expect(pathLocale('/dex')).toBe('en');
+		expect(pathLocale('/arx')).toBe('en');
 	});
 });
 
@@ -71,7 +71,7 @@ describe('isLocalizedRoute', () => {
 
 describe('locale param', () => {
 	it('matches only a language with addresses of its own', () => {
-		expect(matchLocale('de')).toBe('de');
+		expect(matchLocale('ar')).toBe('ar');
 		expect(matchLocale('en')).toBeUndefined();
 		expect(matchLocale('dash')).toBeUndefined();
 		expect(matchLocale('DE')).toBeUndefined();
@@ -80,11 +80,11 @@ describe('locale param', () => {
 
 	it('is the matcher the routes use', () => {
 		const validate = (value: string) => params.locale['~standard'].validate(value);
-		expect(validate('de')).toEqual({ value: 'de' });
+		expect(validate('ar')).toEqual({ value: 'ar' });
 		expect(validate('features')).toHaveProperty('issues');
 	});
 
 	it('prerenders every language', () => {
-		expect(localeEntries()).toEqual([{}, { lang: 'de' }]);
+		expect(localeEntries()).toEqual([{}, { lang: 'ar' }]);
 	});
 });

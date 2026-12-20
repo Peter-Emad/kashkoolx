@@ -5,7 +5,7 @@
 		"checkJs": false,
 		"sourceMap": true,
 		"strict": true,
-		"types": ["$app/types", "./worker-configuration.d.ts"]
+		"types": ["$app/types"]
 	},
 	"include": ["src", "test", "*"],
 	"exclude": ["src/service-worker"]

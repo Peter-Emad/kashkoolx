@@ -117,7 +117,7 @@
 	});
 </script>
 
-<figure bind:this={frame} class="relative flex flex-col gap-3">
+<figure dir="ltr" bind:this={frame} class="relative flex flex-col gap-3">
 	<div
 		class="overflow-x-auto pb-1"
 		role="group"

@@ -10,6 +10,8 @@
 	import { localHref, m } from '#lib/i18n/index.svelte.js';
 	import { buttonVariants } from '#lib/components/ui/button/index.js';
 	import AccountMenu from './AccountMenu.svelte';
+	import ThemeSwitch from './ThemeSwitch.svelte';
+	import { SITE_NAME } from '#lib/seo.js';
 	import LogoMark from './LogoMark.svelte';
 
 	interface Props {
@@ -29,10 +31,10 @@
 <nav class="relative flex items-center gap-2 px-4 py-5 sm:px-8 lg:px-12">
 	<a
 		href={withBase(localHref('/'))}
-		class="mr-auto flex items-center gap-2.5 text-lg font-semibold tracking-tight"
+		class="me-auto flex items-center gap-2.5 text-lg font-semibold tracking-tight"
 	>
 		<LogoMark size={32} />
-		LogbooX
+		{SITE_NAME}
 	</a>
 	{@render children?.()}
 	{#each links as link (link.href)}
@@ -50,5 +52,6 @@
 			{link.label}
 		</a>
 	{/each}
+	<ThemeSwitch />
 	<AccountMenu />
 </nav>

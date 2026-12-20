@@ -91,11 +91,11 @@
 <nav aria-label="Breadcrumb" class="text-sm text-muted-foreground">
 	<ol class="flex flex-wrap items-center gap-1.5">
 		<li><a href={withBase(localHref('/'))} class="hover:text-foreground">{m.guidesPage.home}</a></li>
-		<li aria-hidden="true"><ChevronRightIcon class="size-3.5" /></li>
+		<li aria-hidden="true"><ChevronRightIcon class="rtl:-scale-x-100 size-3.5" /></li>
 		<li>
 			<a href={withBase(localHref('/guides'))} class="hover:text-foreground">{m.guidesPage.title}</a>
 		</li>
-		<li aria-hidden="true"><ChevronRightIcon class="size-3.5" /></li>
+		<li aria-hidden="true"><ChevronRightIcon class="rtl:-scale-x-100 size-3.5" /></li>
 		<li aria-current="page" class="text-foreground">{guide.title}</li>
 	</ol>
 </nav>
@@ -139,10 +139,10 @@
 						{#if section.list}
 							<svelte:element
 								this={section.ordered ? 'ol' : 'ul'}
-								class="space-y-2.5 pl-6 {section.ordered ? 'list-decimal' : 'list-disc'}"
+								class="space-y-2.5 ps-6 {section.ordered ? 'list-decimal' : 'list-disc'}"
 							>
 								{#each section.list as item, i (i)}
-									<li class="pl-1"><RichText text={item} /></li>
+									<li class="ps-1"><RichText text={item} /></li>
 								{/each}
 							</svelte:element>
 						{/if}
@@ -217,7 +217,7 @@
 	<div class="mt-6">
 		<Button href={withBase(localHref('/'))} size="lg" class="h-11 px-5">
 			{m.site.readExport}
-			<ArrowRightIcon class="size-4" />
+			<ArrowRightIcon class="rtl:-scale-x-100 size-4" />
 		</Button>
 	</div>
 </section>

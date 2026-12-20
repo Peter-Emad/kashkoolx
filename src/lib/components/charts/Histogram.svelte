@@ -90,7 +90,7 @@
 	}
 </script>
 
-<figure class="flex flex-col gap-2">
+<figure dir="ltr" class="flex flex-col gap-2">
 	<div
 		bind:this={bars}
 		class="relative flex items-end gap-[2px]"

@@ -7,3 +7,6 @@
  */
 
 export const ACCOUNTS_ENABLED = false;
+
+/** Exports and trip notes are never written to this browser's storage. */
+export const KEEP_EXPORTS = false;

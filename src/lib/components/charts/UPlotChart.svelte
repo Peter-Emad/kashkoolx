@@ -289,7 +289,7 @@
 	});
 </script>
 
-<div
+<div dir="ltr"
 	bind:this={host}
 	class="relative w-full {className}"
 	style="height: {height}px"

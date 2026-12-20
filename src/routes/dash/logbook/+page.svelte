@@ -43,10 +43,12 @@
 	import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
 
 	const stats = $derived(data.derived!);
+	// Trips draw on whatever was charged, so their energy costs the average kWh.
+	const kwhPrice = $derived(settings.blendedPrice(stats.charging.sessions));
 	const notes = $derived(logbook.bound.byTrip);
 
 	const analysis = $derived(
-		analyseLogbook(stats.trips, notes, settings.timeZone, settings.pricePerKwh)
+		analyseLogbook(stats.trips, notes, settings.timeZone, kwhPrice)
 	);
 
 	// The same book the trips page offers, assembled once so the two agree.
@@ -65,7 +67,7 @@
 			notes,
 			settings.timeZone,
 			vehicle,
-			settings.pricePerKwh,
+			kwhPrice,
 			analysis,
 			settings.distanceUnit
 		)
@@ -122,7 +124,7 @@
 			<Card.Content>
 				<Button href={withBase(nextUnlabelled !== null ? tripLink(nextUnlabelled) : '/dash/trips')}>
 					{m.logbookPage.labelTrip}
-					<ArrowRightIcon class="size-4" />
+					<ArrowRightIcon class="rtl:-scale-x-100 size-4" />
 				</Button>
 			</Card.Content>
 		</Card.Root>
@@ -221,7 +223,7 @@
 				<Card.Header>
 					<Card.Title>{m.logbookPage.byPurpose}</Card.Title>
 					<Card.Description>
-						{m.logbookPage.byPurposeHint(settings.formatCurrency(settings.pricePerKwh))}
+						{m.logbookPage.byPurposeHint(settings.formatCurrency(kwhPrice))}
 					</Card.Description>
 				</Card.Header>
 				<Card.Content>
@@ -229,9 +231,9 @@
 						<Table.Header>
 							<Table.Row>
 								<Table.Head>{m.logbookPage.purpose}</Table.Head>
-								<Table.Head class="text-right">{m.logbookPage.trips}</Table.Head>
-								<Table.Head class="text-right">{m.logbookPage.distance}</Table.Head>
-								<Table.Head class="text-right">{m.logbookPage.cost}</Table.Head>
+								<Table.Head class="text-end">{m.logbookPage.trips}</Table.Head>
+								<Table.Head class="text-end">{m.logbookPage.distance}</Table.Head>
+								<Table.Head class="text-end">{m.logbookPage.cost}</Table.Head>
 							</Table.Row>
 						</Table.Header>
 						<Table.Body>
@@ -239,13 +241,13 @@
 								<Table.Row>
 									<Table.Cell class="font-medium">
 										{purposeLabels[row.purpose] ?? row.purpose}
-										<span class="ml-2 text-xs text-muted-foreground">
+										<span class="ms-2 text-xs text-muted-foreground">
 											{percent(row.share)}
 										</span>
 									</Table.Cell>
-									<Table.Cell class="text-right tabular-nums">{num(row.trips)}</Table.Cell>
-									<Table.Cell class="text-right tabular-nums">{distance(row.km)}</Table.Cell>
-									<Table.Cell class="text-right tabular-nums">
+									<Table.Cell class="text-end tabular-nums">{num(row.trips)}</Table.Cell>
+									<Table.Cell class="text-end tabular-nums">{distance(row.km)}</Table.Cell>
+									<Table.Cell class="text-end tabular-nums">
 										{settings.formatCurrency(row.cost)}
 									</Table.Cell>
 								</Table.Row>
@@ -346,11 +348,11 @@
 						<Table.Header>
 							<Table.Row>
 								<Table.Head>{m.logbookPage.route}</Table.Head>
-								<Table.Head class="text-right">{m.logbookPage.trips}</Table.Head>
-								<Table.Head class="text-right">{m.logbookPage.usually}</Table.Head>
-								<Table.Head class="text-right">{m.logbookPage.leaves}</Table.Head>
-								<Table.Head class="text-right">{m.logbookPage.best}</Table.Head>
-								<Table.Head class="text-right">{units().consumption}</Table.Head>
+								<Table.Head class="text-end">{m.logbookPage.trips}</Table.Head>
+								<Table.Head class="text-end">{m.logbookPage.usually}</Table.Head>
+								<Table.Head class="text-end">{m.logbookPage.leaves}</Table.Head>
+								<Table.Head class="text-end">{m.logbookPage.best}</Table.Head>
+								<Table.Head class="text-end">{units().consumption}</Table.Head>
 							</Table.Row>
 						</Table.Header>
 						<Table.Body>
@@ -366,20 +368,20 @@
 									<Table.Cell class="font-medium">
 										{route.origin} → {route.destination}
 										{#if route.purpose}
-											<Badge variant="secondary" class="ml-2">{purposeOf(route.purpose)}</Badge>
+											<Badge variant="secondary" class="ms-2">{purposeOf(route.purpose)}</Badge>
 										{/if}
 									</Table.Cell>
-									<Table.Cell class="text-right tabular-nums">{num(route.trips)}</Table.Cell>
-									<Table.Cell class="text-right tabular-nums">
+									<Table.Cell class="text-end tabular-nums">{num(route.trips)}</Table.Cell>
+									<Table.Cell class="text-end tabular-nums">
 										{duration(route.medianSeconds, 'short')}
 									</Table.Cell>
-									<Table.Cell class="text-right tabular-nums">
+									<Table.Cell class="text-end tabular-nums">
 										{clock(route.medianDeparture)}
 									</Table.Cell>
-									<Table.Cell class="text-right tabular-nums">
+									<Table.Cell class="text-end tabular-nums">
 										{duration(route.fastestSeconds, 'short')}
 									</Table.Cell>
-									<Table.Cell class="text-right tabular-nums">
+									<Table.Cell class="text-end tabular-nums">
 										{Number.isFinite(route.medianConsumption)
 											? num(toConsumption(route.medianConsumption), 1)
 											: '—'}
@@ -455,7 +457,7 @@
 										<span class="tabular-nums">
 											{num(toDistance(gap.fromOdo), 0)} → {distance(gap.toOdo)}
 										</span>
-										<span class="ml-auto font-medium tabular-nums">+{distance(gap.km)}</span>
+										<span class="ms-auto font-medium tabular-nums">+{distance(gap.km)}</span>
 									</li>
 								{/each}
 							</ul>

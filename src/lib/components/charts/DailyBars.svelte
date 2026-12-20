@@ -66,7 +66,7 @@
 	const weekend = (date: string) => [0, 6].includes(new Date(`${date}T12:00:00`).getDay());
 </script>
 
-<figure class="flex flex-col gap-2">
+<figure dir="ltr" class="flex flex-col gap-2">
 	<div
 		bind:this={plot}
 		class="relative flex items-end gap-[3px]"

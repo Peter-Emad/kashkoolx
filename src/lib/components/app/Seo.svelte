@@ -33,7 +33,7 @@
 	import { i18n, m, type Locale } from '#lib/i18n/index.svelte.js';
 	import { isLocalizedRoute, localizedPath } from '#lib/i18n/paths.js';
 
-	const OG_LOCALES: Record<Locale, string> = { en: 'en_GB', de: 'de_DE' };
+	const OG_LOCALES: Record<Locale, string> = { en: 'en_GB', ar: 'ar_EG' };
 
 	interface Props {
 		/** Page title without the site name; omit for the landing page. */
@@ -80,11 +80,11 @@
 	const alternates = $derived.by(() => {
 		if (!translated || canonicalUrl) return [];
 		const en = absolute(localizedPath(path, 'en'));
-		const de = absolute(localizedPath(path, 'de'));
-		if (!en || !de) return [];
+		const ar = absolute(localizedPath(path, 'ar'));
+		if (!en || !ar) return [];
 		return [
 			{ hreflang: 'en', href: en },
-			{ hreflang: 'de', href: de },
+			{ hreflang: 'ar', href: ar },
 			{ hreflang: 'x-default', href: en }
 		];
 	});

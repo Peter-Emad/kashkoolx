@@ -222,22 +222,22 @@
 						<Table.Header>
 							<Table.Row>
 								<Table.Head>{m.battery.parkedFrom}</Table.Head>
-								<Table.Head class="text-right">{m.battery.for}</Table.Head>
-								<Table.Head class="text-right">{m.battery.charge}</Table.Head>
-								<Table.Head class="text-right">{m.battery.lost}</Table.Head>
+								<Table.Head class="text-end">{m.battery.for}</Table.Head>
+								<Table.Head class="text-end">{m.battery.charge}</Table.Head>
+								<Table.Head class="text-end">{m.battery.lost}</Table.Head>
 							</Table.Row>
 						</Table.Header>
 						<Table.Body>
 							{#each stats.drain.events.slice(0, 12) as event (event.startTime)}
 								<Table.Row>
 									<Table.Cell>{dateTime(event.startTime)}</Table.Cell>
-									<Table.Cell class="text-right tabular-nums">
+									<Table.Cell class="text-end tabular-nums">
 										{duration(event.hours * 3600, 'short')}
 									</Table.Cell>
-									<Table.Cell class="text-right tabular-nums">
+									<Table.Cell class="text-end tabular-nums">
 										{num(event.socStart)}% → {num(event.socEnd)}%
 									</Table.Cell>
-									<Table.Cell class="text-right tabular-nums">
+									<Table.Cell class="text-end tabular-nums">
 										{num(event.socLost)}%
 									</Table.Cell>
 								</Table.Row>

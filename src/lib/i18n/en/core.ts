@@ -24,6 +24,8 @@ export const common = {
 	privacy: 'Privacy',
 	terms: 'Terms',
 	language: 'Language',
+	themeLight: 'Switch to light mode',
+	themeDark: 'Switch to dark mode',
 	/** Joins a short list: "a, b and c". */
 	andMore: 'and more',
 	andOthers: 'and others'
@@ -52,7 +54,7 @@ export const nav = {
 	privacyTab: 'What it knows',
 	leaderboard: 'Leaderboard',
 	leaderboardShort: 'Boards',
-	data: 'Data & account',
+	data: 'Data & settings',
 	dataShort: 'Data',
 	sections: 'Sections',
 	areaSections: (area: string) => `${area} sections`
@@ -66,6 +68,7 @@ export const shell = {
 	backToStart: (site: string) => `${site} — back to the start`,
 	tripsWithoutPlace: (count: number) => `${count} trips without a place`,
 	madeBy: 'Made by',
+	basedOn: (name: string) => `based on ${name}`,
 	demoCar: 'Demo car',
 	since: (label: string, date: string) => `${label} · since ${date}`,
 	upTo: (date: string) => `Up to ${date}`,

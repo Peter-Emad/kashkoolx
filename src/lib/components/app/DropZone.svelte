@@ -75,7 +75,7 @@
 		<Button onclick={() => input?.click()} size="lg" class="h-11 px-5">{m.dropZone.choose}</Button>
 
 		{#if picked.length}
-			<ul class="mt-2 space-y-1 text-left text-xs text-muted-foreground">
+			<ul class="mt-2 space-y-1 text-start text-xs text-muted-foreground">
 				{#each picked as file (file.name)}
 					<li class="flex items-center gap-2">
 						<FileIcon class="size-3.5 shrink-0" />

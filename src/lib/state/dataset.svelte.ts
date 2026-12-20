@@ -77,13 +77,8 @@ function recall(): Last | null {
 	}
 }
 
-function remember(patch: Partial<Last>): void {
-	try {
-		const next = { ...(recall() ?? { ids: [] }), ...patch };
-		localStorage.setItem(LAST_KEY, JSON.stringify(next));
-	} catch {
-		// Private windows and full storage: a reload will start from the beginning.
-	}
+function remember(_patch: Partial<Last>): void {
+	// KashkoolX keeps nothing, so there is nothing to reopen.
 }
 
 /** Whether a dashboard opened cold here has something to reopen. */

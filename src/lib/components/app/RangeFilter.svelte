@@ -99,7 +99,7 @@
 {#snippet choice(text: string, selected: boolean, onclick: () => void)}
 	<button
 		type="button"
-		class="flex w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left text-sm transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none aria-pressed:font-medium"
+		class="flex w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-start text-sm transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none aria-pressed:font-medium"
 		aria-pressed={selected}
 		{onclick}
 	>

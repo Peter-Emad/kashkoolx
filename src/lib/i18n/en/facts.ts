@@ -26,6 +26,13 @@ export interface FactFormat {
 	day: (key: string) => string;
 	column: (key: string) => string;
 	list: (items: string[]) => string;
+	/** An amount in the reader's currency. */
+	money: (amount: number) => string;
+	/** What this much AC and DC energy cost at the reader's prices. */
+	chargingCost: (acKwh: number, dcKwh: number) => number;
+	/** What a petrol car would have spent on this distance, and on which grade. */
+	petrolCost: (km: number) => number;
+	fuelGrade: () => string;
 }
 
 export type FactCatalog = {
@@ -73,6 +80,22 @@ export const facts: FactCatalog = {
 		unit: 'kWh',
 		detail: `Over ${p.sessions} charging sessions.`
 	}),
+	'petrol-savings': (p, f) => {
+		const ev = f.chargingCost(p.acKwh, p.dcKwh);
+		const petrol = f.petrolCost(p.km);
+		return petrol >= ev
+			? {
+					kicker: `Against octane ${f.fuelGrade()}, you saved`,
+					value: f.money(petrol - ev),
+					detail: `Charging cost ${f.money(ev)}. The same distance on petrol would have cost ${f.money(petrol)}.`
+				}
+			: {
+					kicker: `Against octane ${f.fuelGrade()}, charging cost you`,
+					value: f.money(ev - petrol),
+					unit: 'more',
+					detail: `Charging cost ${f.money(ev)}, petrol would have cost ${f.money(petrol)}. Fast charging is the expensive part.`
+				};
+	},
 	'departure-rhythm': (p, f) => ({
 		kicker: 'You usually set off at',
 		value: f.hour(p.hour),

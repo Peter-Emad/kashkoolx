@@ -7,7 +7,7 @@
   choice is remembered for the pages that follow it.
 -->
 <script lang="ts">
-	import { withBase } from '#lib/paths.js';
+	import { unbase, withBase } from '#lib/paths.js';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import {
@@ -31,7 +31,8 @@
 	function choose(next: Locale) {
 		if (!isLocalizedRoute(page.route.id)) return setLocale(next);
 		storeLocale(next);
-		const { pathname, search, hash } = page.url;
+		const { search, hash } = page.url;
+		const pathname = unbase(page.url.pathname);
 		void goto(withBase(localizedPath(`${pathname}${search}${hash}`, next)), { reset: false });
 	}
 </script>
@@ -42,7 +43,7 @@
 	<LanguagesIcon class="size-3.5 shrink-0" aria-hidden="true" />
 	<span class="sr-only">{m.common.language}</span>
 	<select
-		class="cursor-pointer appearance-none bg-transparent pr-1 focus-visible:underline focus-visible:outline-none"
+		class="cursor-pointer appearance-none bg-transparent pe-1 focus-visible:underline focus-visible:outline-none"
 		value={i18n.locale}
 		onchange={(event) => {
 			const next = event.currentTarget.value;

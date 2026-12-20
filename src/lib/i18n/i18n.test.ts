@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { en } from './en/index';
-import { de } from './de/index';
+import { ar } from './ar/index';
 import { i18n, intlLocale, localHref, m, setLocale } from './index.svelte';
 import { factText } from './facts';
 import { num } from '../utils/format';
@@ -26,23 +26,24 @@ function shape(value: unknown, path = ''): string[] {
 describe('catalogs', () => {
 	afterEach(() => setLocale('en'));
 
-	it('German has exactly the keys English has, of the same kinds', () => {
-		expect(shape(de).sort()).toEqual(shape(en).sort());
+	it('Arabic has exactly the keys English has, of the same kinds', () => {
+		expect(shape(ar).sort()).toEqual(shape(en).sort());
 	});
 
 	it('follows the chosen language', () => {
 		expect(m.nav.home).toBe('Home');
-		setLocale('de');
-		expect(i18n.locale).toBe('de');
-		expect(m.nav.home).toBe('Start');
-		expect(intlLocale()).toBe('de-DE');
-		expect(num(1234.5, 1)).toBe('1.234,5');
+		setLocale('ar');
+		expect(i18n.locale).toBe('ar');
+		expect(m.nav.home).toBe('الرئيسية');
+		expect(intlLocale()).toBe('ar-EG-u-nu-latn');
+		// Egyptian separators, Latin digits.
+		expect(num(1234.5, 1)).toBe('1,234.5');
 	});
 
 	it('links to the page in the language being read', () => {
 		expect(localHref('/guides/request-xpeng-data')).toBe('/guides/request-xpeng-data');
-		setLocale('de');
-		expect(localHref('/guides/request-xpeng-data')).toBe('/de/guides/request-xpeng-data');
+		setLocale('ar');
+		expect(localHref('/guides/request-xpeng-data')).toBe('/ar/guides/request-xpeng-data');
 		expect(localHref('/leaderboard')).toBe('/leaderboard');
 	});
 
@@ -50,7 +51,7 @@ describe('catalogs', () => {
 		const derived = analyze(generateDemoDataset({ seed: 7 }), 'Europe/Berlin');
 		const facts = Object.values(derived.facts).flat();
 		expect(facts.length).toBeGreaterThan(5);
-		for (const locale of ['en', 'de'] as const) {
+		for (const locale of ['en', 'ar'] as const) {
 			setLocale(locale);
 			for (const fact of facts) {
 				const text = factText(fact);

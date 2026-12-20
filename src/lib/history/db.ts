@@ -15,6 +15,7 @@
 
 import type { ExportRecord, StoredBlob } from './codec';
 import type { Annotation } from '../logbook/types';
+import { KEEP_EXPORTS } from '../features';
 
 // Never renamed. It is a storage identifier, not branding: changing it would
 // orphan every export anyone has kept.
@@ -33,8 +34,14 @@ function factory(): IDBFactory | null {
 	return scope.indexedDB ?? null;
 }
 
+/**
+ * Whether the app may keep exports here. KashkoolX keeps nothing, so this is
+ * always false: every caller then takes the private-window path, and exports
+ * and trip notes live in memory only, gone when the tab closes. The store
+ * itself still works, which keeps it testable and easy to switch back on.
+ */
 export function storageAvailable(): boolean {
-	return factory() !== null;
+	return KEEP_EXPORTS && factory() !== null;
 }
 
 /** A readable reason, since these all end up in front of the user. */

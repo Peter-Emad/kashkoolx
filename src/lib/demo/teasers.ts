@@ -44,7 +44,7 @@ export interface Teasers {
 }
 
 /** The zone the snapshot was cut in; its times read as wall clock there. */
-export const DEMO_ZONE = 'Europe/Berlin';
+export const DEMO_ZONE = 'Africa/Cairo';
 
 const POINTS = 160;
 

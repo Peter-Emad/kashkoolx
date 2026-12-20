@@ -4,7 +4,7 @@ export const wrapped = {
 	exploreAll: 'Explore all of it',
 	exploreHint: 'Trips, charging, battery, driving style and the raw signals',
 	keepGoing: 'Keep going',
-	toDashboard: 'LogbooX — to the dashboard',
+	toDashboard: 'KashkoolX — to the dashboard',
 	yourHighlights: 'Your highlights',
 	demonstration: 'Demonstration data',
 	skip: 'Skip to dashboard',

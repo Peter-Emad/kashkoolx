@@ -149,7 +149,7 @@
 	});
 </script>
 
-<figure class="flex flex-col items-center gap-2">
+<figure dir="ltr" class="flex flex-col items-center gap-2">
 	<div bind:this={box} class="flex w-full justify-center" style="min-height: {height}px">
 		<div
 			class="relative"

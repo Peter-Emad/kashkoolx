@@ -116,7 +116,8 @@ function localDays(endTime: number, days: number, timeZone: string) {
 function planMonth(rand: () => number, endTime: number, days: number, timeZone: string): Plan[] {
 	const plans: Plan[] = [];
 	for (const { start: dayStart, weekday } of localDays(endTime, days, timeZone)) {
-		const isWeekend = weekday === 0 || weekday === 6;
+		// The Egyptian weekend: Friday and Saturday.
+		const isWeekend = weekday === 5 || weekday === 6;
 
 		// A few days the car simply does not move.
 		if (rand() < 0.1) continue;
@@ -236,7 +237,7 @@ export function generateDemoDataset(options: DemoOptions = {}): Dataset {
 		days = 30,
 		// A fixed default so the demo is identical on every visit.
 		endTime = Math.floor(Date.UTC(2026, 7, 31, 16, 0, 0) / 1000),
-		timeZone = 'Europe/Berlin'
+		timeZone = 'Africa/Cairo'
 	} = options;
 
 	const rand = mulberry32(seed);

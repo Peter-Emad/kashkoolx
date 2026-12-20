@@ -67,11 +67,12 @@ export function hourOf(startTime: number, timeZone: string): number {
 	return hour * 60 + minute;
 }
 
+/** The Egyptian weekend: Friday and Saturday. */
 export function isWeekend(startTime: number, timeZone: string): boolean {
 	const day = zoneFormatter('weekday', timeZone, { weekday: 'short' }).format(
 		new Date(startTime * 1000)
 	);
-	return day === 'Sat' || day === 'Sun';
+	return day === 'Fri' || day === 'Sat';
 }
 
 /** Minutes apart on the clock, wrapping midnight. */

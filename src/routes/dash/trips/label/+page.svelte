@@ -156,7 +156,7 @@
 				style="width: {progress * 100}%; background: var(--viz-1)"
 			></div>
 		</div>
-		<span class="w-16 text-right text-sm text-muted-foreground tabular-nums">
+		<span class="w-16 text-end text-sm text-muted-foreground tabular-nums">
 			{#if queue}{Math.min(at + 1, queue.length)} / {queue.length}{/if}
 		</span>
 	</div>
@@ -291,7 +291,7 @@
 					<button
 						type="button"
 						onclick={() => save(option.value)}
-						class="flex min-h-14 items-center gap-3 rounded-2xl border-2 px-5 text-left text-lg font-semibold transition-colors"
+						class="flex min-h-14 items-center gap-3 rounded-2xl border-2 px-5 text-start text-lg font-semibold transition-colors"
 						style="color: {PURPOSE_TEXT[option.value]}; border-color: {suggested === option.value
 							? color
 							: 'var(--border)'}; background: {suggested === option.value
