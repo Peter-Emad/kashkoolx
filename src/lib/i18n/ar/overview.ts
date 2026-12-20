@@ -17,17 +17,12 @@ export const spend = {
 	dcShareDetail: (ac: string, dc: string) => `AC ${ac} · DC ${dc}`,
 	priciest: 'أغلى شحنة',
 	priciestDetail: (when: string, dc: boolean) => `${when}، على ${dc ? 'DC' : 'AC'}.`,
-	saved: (grade: string) => `وفّرت مقارنةً ببنزين ${grade}`,
-	costlier: (grade: string) => `أكتر من بنزين ${grade}`,
-	petrolDetail: (petrol: string) => `نفس المسافة بالبنزين: ${petrol}.`,
-	assumption: (litres: string, grade: string, price: string) =>
-		`* مقارنةً بعربية بنزين بتصرف ${litres} لتر/100 كم بنزين ${grade} بسعر ${price} للتر. تقدر تغيّرهم من الداتا والإعدادات.`,
 	fuelSpent: 'البنزين اللي موّنته',
 	fuelSpentHint:
 		'الملف مفيهوش داتا البنزين، فاكتب صرفت كام بنزين في الفترة دي عشان تشوف التكلفة كلها.',
 	fuelSpentLabel: 'البنزين اللي صرفته في الفترة دي',
 	total: 'الشحن والبنزين مع بعض',
-	totalDetail: (charging: string, fuel: string) => `شحن ${charging} + بنزين ${fuel}.`,
+	totalDetail: (charging: string, fuel: string) => `شحن ${charging} + بنزين ${fuel}`,
 	previous: 'الكارت اللي قبله',
 	next: 'الكارت اللي بعده',
 	seeIt: 'شوف الشحنة دي',
@@ -65,16 +60,9 @@ export const overview = {
 	chargingCost: 'تكلفة الشحن',
 	atPrice: (ac: string, dc: string) =>
 		`AC بـ ${ac} · DC بـ ${dc} للكيلووات ساعة، تقدر تغيّرهم من الداتا`,
-	petrolCost: 'نفس المسافة بالبنزين',
-	saved: (amount: string, grade: string) => `وفّرت ${amount} مقارنةً ببنزين ${grade}`,
-	costlier: (amount: string, grade: string) => `${amount} أكتر من بنزين ${grade}`,
 	monthlyCosts: 'كل شهر اتكلف كام',
-	monthlyCostsHint: (grade: string) =>
-		`الشحن بأسعار AC و DC بتاعتك، قصاد بنزين ${grade} لنفس المسافة.`,
 	monthlyCostsHintEv: 'الشحن بأسعار AC و DC بتاعتك.',
 	month: 'الشهر',
-	petrolShort: (grade: string) => `بنزين ${grade}`,
-	savedShort: 'وفّرت',
 	monthlyCostsNote:
 		'الشهر بيتحسب حسب ميعاد بداية كل مشوار أو شحنة، بتوقيتك. غيّر الأسعار من صفحة الداتا.',
 	consumption: 'الاستهلاك',

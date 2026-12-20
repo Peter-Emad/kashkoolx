@@ -11,11 +11,6 @@ export const spend = {
 	dcShareDetail: (ac: string, dc: string) => `AC ${ac} · DC ${dc}`,
 	priciest: 'Your priciest charge',
 	priciestDetail: (when: string, dc: boolean) => `${when}, on ${dc ? 'DC' : 'AC'}.`,
-	saved: (grade: string) => `Saved against octane ${grade}`,
-	costlier: (grade: string) => `More than octane ${grade}`,
-	petrolDetail: (petrol: string) => `The same distance on petrol: ${petrol}.`,
-	assumption: (litres: string, grade: string, price: string) =>
-		`* Against a petrol car using ${litres} L/100 km of octane ${grade} at ${price} a litre. Change these under Data & settings.`,
 	fuelSpent: 'Petrol you bought',
 	fuelSpentHint:
 		'The export has no fuel data, so enter what you spent on petrol in this period to see your full cost.',
@@ -58,16 +53,9 @@ export const overview = {
 	sessions: (count: number) => `${count} sessions`,
 	chargingCost: 'Charging cost',
 	atPrice: (ac: string, dc: string) => `AC ${ac} · DC ${dc} per kWh, set under Data`,
-	petrolCost: 'Same distance on petrol',
-	saved: (amount: string, grade: string) => `You saved ${amount} against octane ${grade}`,
-	costlier: (amount: string, grade: string) => `${amount} more than octane ${grade}`,
 	monthlyCosts: 'What each month cost',
-	monthlyCostsHint: (grade: string) =>
-		`Charging at your AC and DC prices, against octane ${grade} for the same distance.`,
 	monthlyCostsHintEv: 'Charging at your AC and DC prices.',
 	month: 'Month',
-	petrolShort: (grade: string) => `Octane ${grade}`,
-	savedShort: 'Saved',
 	monthlyCostsNote:
 		'A month is counted by when each trip or charge started, in your time zone. Change the prices under Data.',
 	consumption: 'Consumption',

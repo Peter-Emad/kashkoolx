@@ -28,6 +28,8 @@ export interface FactFormat {
 	list: (items: string[]) => string;
 	/** An amount in the reader's currency. */
 	money: (amount: number) => string;
+	/** The currency's own symbol, to sit beside a bare number. */
+	currency: () => string;
 	/** What this much AC and DC energy cost at the reader's prices. */
 	chargingCost: (acKwh: number, dcKwh: number) => number;
 }
@@ -79,7 +81,8 @@ export const facts: FactCatalog = {
 	}),
 	'charging-spend': (p, f) => ({
 		kicker: 'You spent on charging',
-		value: f.money(f.chargingCost(p.acKwh, p.dcKwh)),
+		value: f.num(f.chargingCost(p.acKwh, p.dcKwh)),
+		unit: f.currency(),
 		detail: `Over ${p.sessions} charges: AC ${f.money(f.chargingCost(p.acKwh, 0))}, DC ${f.money(f.chargingCost(0, p.dcKwh))}.`
 	}),
 	'departure-rhythm': (p, f) => ({
@@ -109,7 +112,7 @@ export const facts: FactCatalog = {
 		value: `${p.limit}`,
 		unit: '%',
 		detail:
-			'Repeatedly stopping at the same point means a charge limit is set in the car. Keeping a lithium pack below full is the single easiest thing you can do for its lifespan.'
+			'Stopping at the same point every time means a charge limit is set in the car. What is best depends on the battery: NMC packs last longer kept below full, while LFP packs are fine at 100% and like a full charge now and then to keep the percentage accurate. Your car’s manual says which yours is.'
 	}),
 	'ac-only': (p, f) => ({
 		kicker: 'You never fast-charged',

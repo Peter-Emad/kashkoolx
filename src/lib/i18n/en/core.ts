@@ -42,9 +42,6 @@ export const welcome = {
 		'Costs come from your charging prices. Picked wrong? Change it any time under Data & settings.',
 	reevHint:
 		'The export has no petrol data, so you can enter what you spent on petrol on the home page to see the full cost.',
-	petrol: 'Petrol you fill up with',
-	petrolHint: 'Savings are worked out against a petrol car using this grade.',
-	prices: 'Charging and petrol prices',
 	pricesEv: 'Charging prices',
 	pricesHint:
 		'These start from current Egyptian prices. Charge at home? Use the price on your electricity bill as the AC price. You can change all of this later under Data & settings.',

@@ -48,8 +48,9 @@ export const facts: FactCatalog = {
 	}),
 	'charging-spend': (p, f) => ({
 		kicker: 'صرفت على الشحن',
-		value: f.money(f.chargingCost(p.acKwh, p.dcKwh)),
-		detail: `في ${p.sessions} شحنة: AC ${f.money(f.chargingCost(p.acKwh, 0))}، و DC ${f.money(f.chargingCost(0, p.dcKwh))}.`
+		value: f.num(f.chargingCost(p.acKwh, p.dcKwh)),
+		unit: f.currency(),
+		detail: `في ${p.sessions} شحنة: AC ${f.money(f.chargingCost(p.acKwh, 0))}، و DC ${f.money(f.chargingCost(0, p.dcKwh))}`
 	}),
 	'departure-rhythm': (p, f) => ({
 		kicker: 'عادةً بتنزل الساعة',
@@ -78,7 +79,7 @@ export const facts: FactCatalog = {
 		value: `${p.limit}`,
 		unit: '%',
 		detail:
-			'إنك توقف كل مرة عند نفس النسبة معناه إن فيه حد شحن متظبط في العربية. إنك تسيب البطارية تحت الـ 100% هي أسهل حاجة تطوّل عمرها.'
+			'إنك توقف كل مرة عند نفس النسبة معناه إن فيه حد شحن متظبط في العربية. الأحسن بيعتمد على نوع البطارية: بطاريات NMC بتعيش أطول لو فضلت تحت الـ 100%، أما بطاريات LFP فعادي تتشحن 100%، وكويس تتشحن على الآخر كل فترة عشان النسبة تفضل مظبوطة. دليل عربيتك بيقولك بطاريتك نوعها إيه.'
 	}),
 	'ac-only': (p, f) => ({
 		kicker: 'عمرك ما شحنت سريع',

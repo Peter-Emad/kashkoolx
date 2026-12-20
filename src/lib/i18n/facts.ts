@@ -12,7 +12,7 @@ import {
 	units
 } from '../utils/format';
 import { columnLabel } from './columns';
-import { m } from './index.svelte';
+import { intlLocale, m } from './index.svelte';
 import { settings } from '../state/settings.svelte';
 
 const FORMAT: FactFormat = {
@@ -27,6 +27,11 @@ const FORMAT: FactFormat = {
 	column: (key) => columnLabel(key),
 	list: (items) => items.join(', '),
 	money: (amount) => settings.formatCurrency(amount),
+	currency: () =>
+		new Intl.NumberFormat(intlLocale(), { style: 'currency', currency: settings.currency })
+			.formatToParts(0)
+			.find((part) => part.type === 'currency')
+			?.value.trim() ?? settings.currency,
 	chargingCost: (acKwh, dcKwh) =>
 		acKwh * settings.sessionPrice(false) + dcKwh * settings.sessionPrice(true)
 };
