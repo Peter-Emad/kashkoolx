@@ -1,4 +1,5 @@
 <script lang="ts">
+	import HowToGetData from '#lib/components/app/HowToGetData.svelte';
 	import { withBase } from '#lib/paths.js';
 	import { m } from '#lib/i18n/index.svelte.js';
 	import DropZone from '#lib/components/app/DropZone.svelte';
@@ -137,7 +138,11 @@
 							<PlayIcon class="size-4" />
 							{m.landing.demo}
 						</Button>
-						<p class="text-sm text-muted-foreground">{m.landing.noExport}</p>
+						<a
+							href="#getting-your-export"
+							class="text-sm font-medium underline underline-offset-4"
+							style="color: var(--viz-1)">{m.landing.noExport}</a
+						>
 					</div>
 				</div>
 
@@ -179,40 +184,7 @@
 						</section>
 					{/if}
 
-					<section
-						id="getting-your-export"
-						aria-labelledby="steps"
-						class="scroll-mt-6 rounded-2xl border bg-card p-6"
-					>
-						<h2 id="steps" class="font-semibold">{m.landing.gettingExport}</h2>
-						<ol class="mt-4 space-y-3.5 text-sm">
-							<li class="flex gap-3">
-								<span
-									class="grid size-6 shrink-0 place-items-center rounded-full border text-xs font-semibold"
-									>1</span
-								>
-								<span class="leading-relaxed">
-									{m.landing.requestAt}
-									<a
-										href="https://www.xpeng.com/data-act"
-										target="_blank"
-										rel="noreferrer noopener"
-										class="underline underline-offset-4"
-										style="color: var(--viz-1)">xpeng.com/data-act</a
-									>.
-								</span>
-							</li>
-							{#each steps as step, index (index)}
-								<li class="flex gap-3">
-									<span
-										class="grid size-6 shrink-0 place-items-center rounded-full border text-xs font-semibold tabular-nums"
-										>{index + 2}</span
-									>
-									<span class="leading-relaxed">{step}</span>
-								</li>
-							{/each}
-						</ol>
-					</section>
+					<HowToGetData />
 
 					{#if history.count > 0}
 						<details class="group">

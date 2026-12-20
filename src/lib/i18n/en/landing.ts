@@ -1,3 +1,33 @@
+export const howto = {
+	title: 'Getting your file from XPeng',
+	lede: 'About five minutes, on your phone or a computer. XPeng’s site is in English; the buttons to look for are shown below each step.',
+	steps: [
+		{
+			title: 'Log in at xpeng.com/data-act',
+			body: 'Use the same XPeng account as the app your car is linked to: e-mail, phone number or Google.',
+			buttons: ['Get my data']
+		},
+		{
+			title: 'Pick all the data and the last 30 days',
+			body: 'Under your car, go to the download, tick every category with “Select all”, choose 30 days, and send the request.',
+			buttons: ['Go to download', 'Select all']
+		},
+		{
+			title: 'Download the ZIP when it is ready',
+			body: 'Usually a few minutes. It appears on the same page under recent activity, not by e-mail, and the link works for seven days.',
+			buttons: ['Recent activity', 'Download']
+		},
+		{
+			title: 'Drop it here',
+			body: 'Come back to this page and choose the ZIP, exactly as it downloaded.',
+			buttons: []
+		}
+	],
+	open: 'Open xpeng.com/data-act',
+	warning:
+		'Don’t unzip the file, rename it, or send it over WhatsApp first. And never share it: every line carries your car’s VIN.'
+};
+
 export const landing = {
 	howTo: 'How to get your data',
 	leaderboard: 'Leaderboard',
@@ -6,7 +36,7 @@ export const landing = {
 	headlineAccent: 'a very detailed diary.',
 	lede: 'Drop in the export XPeng sends under the EU Data Act. You get your trips, charging and what it cost in pounds, your battery, and how much you saved against petrol.',
 	demo: 'Try it with a demo month',
-	noExport: 'No export yet? It takes a few minutes to request.',
+	noExport: 'No file yet? Here’s how to get it in five minutes',
 	welcome: 'Welcome back',
 	daysRecorded: (count: number) => (count === 1 ? 'day recorded' : 'days recorded'),
 	demoCar: 'The demonstration car, ',

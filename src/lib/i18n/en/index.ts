@@ -13,7 +13,7 @@ import { range, dropZone, moved, offline, notices, loadErrors, report, errors } 
 import { boards, claims, leaderboard } from './boards';
 import { detail, exportMenu, shares, share, notes, sharedPage } from './detail';
 import { tokens, library } from './library';
-import { landing } from './landing';
+import { landing, howto } from './landing';
 import { site, featuresPage, faqPage } from './site';
 import { guidesPage, guides } from './guides';
 import { verify, unsubscribe, accountPage } from './auth';
@@ -57,6 +57,7 @@ export const en = {
 	tokens,
 	library,
 	landing,
+	howto,
 	site,
 	featuresPage,
 	faqPage,
