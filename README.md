@@ -12,7 +12,8 @@ KashkoolX reads the vehicle data export XPeng hands owners under the EU Data
 Act, including owners with cars registered in Egypt. It is built on
 [LogbooX](https://github.com/schliflo/logboox) by schliflo, and adapted for
 Egypt: Egyptian Arabic with a right-to-left layout, costs at Egyptian charging
-prices, and a comparison with petrol for range-extender cars.
+prices, and a simple, step-by-step start for people seeing their car data for
+the first time.
 
 **Nothing is uploaded and nothing is saved.** The export is read inside the
 page and lives in the tab's memory: close the tab and it is gone. There are no
@@ -24,23 +25,26 @@ Pages, built from this repository.
 All screenshots use the built-in demonstration month, so no real vehicle
 appears in them.
 
-![The welcome screen: language, car type, petrol grade and prices](docs/screenshots/welcome.jpg)
+![The welcome screen in Arabic: language, car type and charging prices](docs/screenshots/welcome.jpg)
 
-A first visit asks for the language, whether the car is battery-only (EV) or
-has a petrol range extender (EREV), and for EREV the petrol you fill up with.
-Prices can be adjusted right there, or later under Data & settings.
+A first visit asks for the language (Arabic browsers start in Arabic) and
+whether the car is battery-only (EV) or has a petrol range extender (EREV).
+Charging prices can be adjusted right there, or later under Data & settings.
 
-![The start page: drop the ZIP, or try the demo month](docs/screenshots/landing.jpg)
+![The start page, with the steps for getting the file from XPeng](docs/screenshots/landing.jpg)
 
-![What the month cost: charging at AC and DC prices against octane 95](docs/screenshots/costs.jpg)
+The start page walks through getting the file from xpeng.com/data-act, with
+XPeng's own button labels, and warns not to unzip or share it.
 
-Charging is costed session by session — AC at one price, DC at another — and,
-for range-extender cars, set against a petrol car on the same distance, month
-by month.
+![What you spent on charging: a carousel of cards for the period on screen](docs/screenshots/costs.jpg)
+
+The dashboard opens with what the period on screen cost: the total, the cost
+per 100 km and per day, the share on DC, and the priciest charge. EREV owners
+can add what they spent on petrol to see both together.
 
 ![The trip list with each trip's cost and cost per 100 km](docs/screenshots/trips.jpg)
 
-![The opening highlights: what you saved against petrol](docs/screenshots/savings.jpg)
+![A highlight: what you spent on charging this month](docs/screenshots/highlight-spent.jpg)
 
 ![The dashboard in Arabic, right to left](docs/screenshots/arabic.jpg)
 
@@ -67,18 +71,21 @@ together, several months join into one record.
   starting from Infinity EV's public prices (EGP 3.97 and EGP 7.67 per kWh from
   5 April 2026). Charging at home? Enter the price on your electricity bill as
   the AC price.
-- **Petrol comparison for range-extender cars:** octane 95 (EGP 26.50) or 92
-  (EGP 24.50) per litre, the prices from 10 December 2026, against a petrol car
-  using 8 L/100 km — every figure editable.
-- **Cost per trip and per 100 km** in the trip list, a **monthly cost table**,
-  and the savings in the opening highlights.
-- **Range-extender trips** where the battery gained energy overall are marked
-  `REx` instead of showing negative consumption. The export carries no fuel
-  signal, so petrol the range extender burned is not in the costs.
+- **Range-extender (EREV) cars:** the export carries no fuel data at all — no
+  fuel level, litres or engine signal — so petrol can't be read from it. Owners
+  can enter what they spent on petrol for the period, and trips where the
+  engine charged the battery are marked `REx` instead of showing negative
+  consumption.
+- **Spending first:** a carousel of what the period cost opens the dashboard;
+  cost per trip and per 100 km in the trip list; a monthly cost table; and
+  what you spent in the opening highlights, which can be skipped at any point.
+- **Plain language:** tap-to-read explanations of kWh, AC/DC and consumption,
+  a glossary in the FAQ, and clear Arabic or English advice when a file
+  won't open.
 - **A Friday–Saturday weekend**, and a demo month shaped on real Cairo driving:
   short trips in slow traffic, evenings out, a run to the coast with a DC stop.
 - **Nothing saved:** exports and trip notes stay in memory. The browser
-  remembers settings only — language, theme, car type, petrol grade and prices.
+  remembers settings only — language, theme, car type and charging prices.
 
 Left out from LogbooX: accounts, cloud copies, reminder e-mails, share links,
 the API and the leaderboards, all of which need a server.

@@ -279,10 +279,10 @@
 
 	<section
 		aria-label={m.overview.atAGlance}
-		class="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border bg-border lg:grid-cols-5"
+		class="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border bg-border sm:grid-cols-3 2xl:grid-cols-5"
 	>
 		{#each glance as stat (stat.accent)}
-			<div class="bg-card p-5 last:col-span-2 sm:p-6 lg:last:col-span-1">
+			<div class="bg-card p-5 last:col-span-2 sm:p-6 2xl:last:col-span-1">
 				<BigStat
 					kicker={stat.kicker}
 					value={stat.value}
