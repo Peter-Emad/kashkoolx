@@ -43,6 +43,16 @@ jobs:
       # No Jekyll: it would hide the _app folder the build writes.
       - run: touch build/.nojekyll
 
+      # GitHub Pages serves /ar from ar.html but /ar/ only from ar/index.html,
+      # and links get shared both ways: give every page with a folder of the
+      # same name an index inside it too.
+      - name: Answer folder addresses with a trailing slash
+        run: |
+          find build -name '*.html' | while read -r page; do
+            folder="${page%.html}"
+            if [ -d "$folder" ] && [ ! -f "$folder/index.html" ]; then cp "$page" "$folder/index.html"; fi
+          done
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build
