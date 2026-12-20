@@ -14,6 +14,10 @@
 	import { buttonVariants } from '#lib/components/ui/button/index.js';
 	import BigStat from '#lib/components/charts/BigStat.svelte';
 	import MonthlyCosts from '#lib/components/app/MonthlyCosts.svelte';
+	import SpendingCarousel from '#lib/components/app/SpendingCarousel.svelte';
+	import { rangeLabel } from '#lib/i18n/dates.js';
+
+	const tripLinkAll = '/dash/trips';
 	import DailyBars from '#lib/components/charts/DailyBars.svelte';
 	import { data } from '#lib/state/dataset.svelte.js';
 	import { logbook } from '#lib/state/logbook.svelte.js';
@@ -180,6 +184,23 @@
 </script>
 
 <div class="mx-auto max-w-6xl space-y-10">
+	<SpendingCarousel
+		sessions={stats.charging.sessions}
+		km={totalKm}
+		days={stats.recordedDays}
+		period={data.range ? rangeLabel(data.range, settings.timeZone) : m.range.everything}
+	/>
+	<div class="flex flex-wrap gap-2">
+		<a
+			href={withBase(tripLinkAll)}
+			class="{buttonVariants({ variant: 'outline', size: 'lg' })} h-11">{m.spend.seeTrips}</a
+		>
+		<a
+			href={withBase('/dash/charging')}
+			class="{buttonVariants({ variant: 'outline', size: 'lg' })} h-11">{m.spend.seeCharging}</a
+		>
+	</div>
+
 	{#if unlabelled > 0 || !shared}
 		<section aria-labelledby="attention" class="space-y-3">
 			<h2 id="attention" class="eyebrow">{m.overview.attention}</h2>

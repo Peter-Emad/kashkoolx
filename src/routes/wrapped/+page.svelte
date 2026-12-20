@@ -36,7 +36,9 @@
 
 	/** Savings read green; everything else takes the next colour in turn. */
 	function accentFor(fact: Fact, index: number): string {
-		return fact.id === 'petrol-savings' ? '--viz-3' : accents[index % accents.length];
+		if (fact.id === 'petrol-savings') return '--viz-3';
+		if (fact.id === 'charging-spend') return '--viz-5';
+		return accents[index % accents.length];
 	}
 
 	const accents = [
@@ -136,14 +138,26 @@
 							</p>
 						</div>
 					{:else}
-						<button
-							type="button"
-							class="mt-12 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
-							onclick={() => scrollTo(index + 1)}
-						>
-							<ArrowDownIcon class="size-4 animate-bounce" />
-							{m.wrapped.keepGoing}
-						</button>
+						<div class="mt-12 flex flex-col items-center gap-4">
+							<div class="flex flex-wrap items-center justify-center gap-3">
+								<Button size="lg" class="h-11" onclick={() => scrollTo(index + 1)}>
+									<ArrowDownIcon class="size-4 animate-bounce" />
+									{m.wrapped.keepGoing}
+								</Button>
+								<Button
+									size="lg"
+									variant="outline"
+									class="h-11"
+									onclick={() => goto(withBase('/dash/overview'))}
+								>
+									{m.wrapped.skip}
+									<ArrowRightIcon class="size-4 rtl:-scale-x-100" />
+								</Button>
+							</div>
+							<p class="text-xs text-muted-foreground tabular-nums">
+								{m.wrapped.counter(index + 1, cards.length)}
+							</p>
+						</div>
 					{/if}
 				</div>
 			</section>
@@ -164,8 +178,13 @@
 		{#if data.isDemo}
 			<Badge variant="secondary">{m.wrapped.demonstration}</Badge>
 		{/if}
-		<Button variant="ghost" size="sm" onclick={() => goto(withBase('/dash/overview'))}
-			>{m.wrapped.skip}</Button
+		<Button
+			variant="outline"
+			size="sm"
+			class="h-10"
+			onclick={() => goto(withBase('/dash/overview'))}
+			>{m.wrapped.skip}
+			<ArrowRightIcon class="size-4 rtl:-scale-x-100" /></Button
 		>
 	</div>
 

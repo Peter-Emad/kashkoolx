@@ -1,3 +1,26 @@
+export const spend = {
+	title: 'What you spent on charging',
+	spent: 'Spent on charging',
+	spentDetail: (sessions: number) =>
+		sessions === 1 ? 'Over one charge.' : `Over ${sessions} charges.`,
+	per100: (unit: string) => `Every 100 ${unit}`,
+	per100Detail: (perKm: string) => `${perKm} per kilometre, at your prices.`,
+	perDay: 'A day, on average',
+	perDayDetail: (days: number) => `Across ${days} recorded days.`,
+	dcShare: 'Of it on fast DC charging',
+	dcShareDetail: (ac: string, dc: string) => `AC ${ac} · DC ${dc}`,
+	priciest: 'Your priciest charge',
+	priciestDetail: (when: string, dc: boolean) => `${when}, on ${dc ? 'DC' : 'AC'}.`,
+	saved: (grade: string) => `Saved against octane ${grade}`,
+	costlier: (grade: string) => `More than octane ${grade}`,
+	petrolDetail: (petrol: string) => `The same distance on petrol: ${petrol}.`,
+	previous: 'Previous card',
+	next: 'Next card',
+	seeIt: 'See this charge',
+	seeTrips: 'See your trips',
+	seeCharging: 'See your charging'
+};
+
 export const overview = {
 	attention: 'Worth your attention',
 	logbookComplete: (share: string) => `Logbook ${share} complete`,

@@ -80,6 +80,11 @@ export const facts: FactCatalog = {
 		unit: 'kWh',
 		detail: `Over ${p.sessions} charging sessions.`
 	}),
+	'charging-spend': (p, f) => ({
+		kicker: 'You spent on charging',
+		value: f.money(f.chargingCost(p.acKwh, p.dcKwh)),
+		detail: `Over ${p.sessions} charges: AC ${f.money(f.chargingCost(p.acKwh, 0))}, DC ${f.money(f.chargingCost(0, p.dcKwh))}.`
+	}),
 	'petrol-savings': (p, f) => {
 		const ev = f.chargingCost(p.acKwh, p.dcKwh);
 		const petrol = f.petrolCost(p.km);

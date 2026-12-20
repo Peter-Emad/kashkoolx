@@ -8,5 +8,6 @@ export const wrapped = {
 	yourHighlights: 'Your highlights',
 	demonstration: 'Demonstration data',
 	skip: 'Skip to dashboard',
+	counter: (at: number, of: number) => `${at} of ${of}`,
 	goTo: (what: string) => `Go to ${what}`
 };

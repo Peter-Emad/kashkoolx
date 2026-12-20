@@ -1,3 +1,32 @@
+export const spend = {
+	title: 'صرفت كام على الشحن',
+	spent: 'صرفت على الشحن',
+	spentDetail: (sessions: number) =>
+		sessions === 1
+			? 'في شحنة واحدة.'
+			: sessions === 2
+				? 'في شحنتين.'
+				: sessions <= 10
+					? `في ${sessions} شحنات.`
+					: `في ${sessions} شحنة.`,
+	per100: (unit: string) => `كل 100 ${unit}`,
+	per100Detail: (perKm: string) => `${perKm} للكيلومتر، بالأسعار بتاعتك.`,
+	perDay: 'في اليوم، في المتوسط',
+	perDayDetail: (days: number) => `على ${days} يوم متسجل.`,
+	dcShare: 'منها على الشحن السريع DC',
+	dcShareDetail: (ac: string, dc: string) => `AC ${ac} · DC ${dc}`,
+	priciest: 'أغلى شحنة',
+	priciestDetail: (when: string, dc: boolean) => `${when}، على ${dc ? 'DC' : 'AC'}.`,
+	saved: (grade: string) => `وفّرت مقارنةً ببنزين ${grade}`,
+	costlier: (grade: string) => `أكتر من بنزين ${grade}`,
+	petrolDetail: (petrol: string) => `نفس المسافة بالبنزين: ${petrol}.`,
+	previous: 'الكارت اللي قبله',
+	next: 'الكارت اللي بعده',
+	seeIt: 'شوف الشحنة دي',
+	seeTrips: 'شوف مشاويرك',
+	seeCharging: 'شوف الشحن'
+};
+
 export const overview = {
 	attention: 'حاجات تستاهل تاخد بالك منها',
 	logbookComplete: (share: string) => `الكشكول متكمّل ${share}`,

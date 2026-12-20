@@ -32,6 +32,7 @@ export interface FactParams {
 	'hardest-brake': { g: number; speed: number; time: number };
 	'energy-charged': { kwh: number; sessions: number };
 	'petrol-savings': { km: number; acKwh: number; dcKwh: number };
+	'charging-spend': { acKwh: number; dcKwh: number; sessions: number };
 	'departure-rhythm': {
 		hour: number;
 		count: number;
@@ -218,6 +219,12 @@ export function headlineFacts(input: FactInputs): Fact[] {
 			if (session.isDc) dcKwh += session.kwhDelivered;
 			else acKwh += session.kwhDelivered;
 		}
+		facts.push({
+			id: 'charging-spend',
+			tone: 'headline',
+			params: { acKwh, dcKwh, sessions: charging.sessions.length },
+			href: '/dash/charging'
+		});
 		facts.push({
 			id: 'petrol-savings',
 			tone: 'headline',

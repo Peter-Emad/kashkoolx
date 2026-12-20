@@ -8,5 +8,6 @@ export const wrapped = {
 	yourHighlights: 'أهم لحظاتك',
 	demonstration: 'داتا تجريبية',
 	skip: 'على اللوحة على طول',
+	counter: (at: number, of: number) => `${at} من ${of}`,
 	goTo: (what: string) => `روح على ${what}`
 };
