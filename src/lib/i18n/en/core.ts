@@ -31,9 +31,41 @@ export const common = {
 	andOthers: 'and others'
 };
 
+export const welcome = {
+	title: (site: string) => `Welcome to ${site}`,
+	lede: 'Read the data your XPeng keeps, with costs in Egyptian pounds. A few quick choices first.',
+	language: 'Language',
+	vehicle: 'Your XPeng',
+	ev: 'Electric (EV)',
+	reev: 'Range extender (EREV)',
+	evHint: 'Costs come from your charging prices. Picked wrong? Change it any time under Data & settings.',
+	reevHint: 'The petrol engine charges the battery on long drives. Pick the petrol you fill up with.',
+	petrol: 'Petrol you fill up with',
+	petrolHint: 'Savings are worked out against a petrol car using this grade.',
+	prices: 'Charging and petrol prices',
+	pricesEv: 'Charging prices',
+	pricesHint:
+		'These start from current Egyptian prices. Charge at home? Use the price on your electricity bill as the AC price. You can change all of this later under Data & settings.',
+	privacy:
+		'Your export is never uploaded or saved. The browser only remembers these choices, your language and your theme.',
+	start: 'Let’s go'
+};
+
 export const format = {
 	weekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
-	daysHours: (days: number, hours: number) => `${days} d ${hours} h`
+	daysHours: (days: number, hours: number) => `${days} d ${hours} h`,
+	units: {
+		km: 'km',
+		kmh: 'km/h',
+		kwhPer100km: 'kWh/100 km',
+		mi: 'mi',
+		mph: 'mph',
+		miPerKwh: 'mi/kWh'
+	},
+	seconds: (s: number) => `${s} s`,
+	minutes: (min: number, short: boolean) => (short ? `${min}m` : `${min} min`),
+	hoursMinutes: (h: number, mm: string, short: boolean) =>
+		short ? `${h}h ${mm}m` : `${h} h ${mm} min`
 };
 
 export const nav = {

@@ -67,6 +67,9 @@ export const PRICES_AS_OF = { charging: '2026-04-05', petrol: '2026-12-10' } as 
 
 export type FuelGrade = '95' | '92';
 
+/** A battery-only car, or one with a petrol range extender. */
+export type VehicleType = 'ev' | 'reev';
+
 /** What a charging session's cost is worked out from. */
 interface Priced {
 	kwhDelivered: number;
@@ -100,6 +103,10 @@ class Settings {
 	priceAc = $state<number>(EGYPT_PRICES.ac);
 	/** Price per kWh on a DC fast charger. */
 	priceDc = $state<number>(EGYPT_PRICES.dc);
+	/** Whether the first-visit welcome has been through. */
+	onboarded = $state(false);
+	/** Battery-only, or with a petrol range extender. */
+	vehicleType = $state<VehicleType>('ev');
 	/** The petrol the comparison is made against. */
 	fuelGrade = $state<FuelGrade>('95');
 	fuelPrice95 = $state<number>(EGYPT_PRICES.petrol['95']);
@@ -171,3 +178,60 @@ class Settings {
 }
 
 export const settings = new Settings();
+
+/**
+ * Preferences the browser remembers: whether the welcome was seen, the petrol
+ * grade and the prices. Settings only — never anything about the car.
+ */
+const PREFS_KEY = 'kashkoolx:prefs';
+
+interface Prefs {
+	onboarded: boolean;
+	vehicleType: VehicleType;
+	fuelGrade: FuelGrade;
+	priceAc: number;
+	priceDc: number;
+	fuelPrice95: number;
+	fuelPrice92: number;
+	litresPer100km: number;
+}
+
+/** Applies what an earlier visit chose. Silent when there is nothing, or no storage. */
+export function restorePrefs(): void {
+	let saved: Partial<Prefs> | null = null;
+	try {
+		saved = JSON.parse(localStorage.getItem(PREFS_KEY) ?? 'null');
+	} catch {
+		return;
+	}
+	if (!saved || typeof saved !== 'object') return;
+	const price = (value: unknown, fallback: number) =>
+		typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : fallback;
+	settings.onboarded = saved.onboarded === true;
+	if (saved.vehicleType === 'ev' || saved.vehicleType === 'reev') settings.vehicleType = saved.vehicleType;
+	if (saved.fuelGrade === '92' || saved.fuelGrade === '95') settings.fuelGrade = saved.fuelGrade;
+	settings.priceAc = price(saved.priceAc, settings.priceAc);
+	settings.priceDc = price(saved.priceDc, settings.priceDc);
+	settings.fuelPrice95 = price(saved.fuelPrice95, settings.fuelPrice95);
+	settings.fuelPrice92 = price(saved.fuelPrice92, settings.fuelPrice92);
+	settings.litresPer100km = price(saved.litresPer100km, settings.litresPer100km);
+}
+
+/** Remembers the current preferences. */
+export function storePrefs(): void {
+	const prefs: Prefs = {
+		onboarded: settings.onboarded,
+		vehicleType: settings.vehicleType,
+		fuelGrade: settings.fuelGrade,
+		priceAc: settings.priceAc,
+		priceDc: settings.priceDc,
+		fuelPrice95: settings.fuelPrice95,
+		fuelPrice92: settings.fuelPrice92,
+		litresPer100km: settings.litresPer100km
+	};
+	try {
+		localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+	} catch {
+		// Storage refused: the choices last for this tab.
+	}
+}

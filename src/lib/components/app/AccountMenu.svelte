@@ -167,10 +167,14 @@
 
 					<p class="text-xs leading-relaxed text-muted-foreground">
 						{m.accountMenu.smallPrintBefore}
-						<a href={withBase('/legal/terms')} class="underline underline-offset-4 hover:text-foreground"
+						<a
+							href={withBase('/legal/terms')}
+							class="underline underline-offset-4 hover:text-foreground"
 							>{m.accountMenu.smallPrintTerms}</a
 						>{m.accountMenu.smallPrintMiddle}
-						<a href={withBase('/legal/privacy')} class="underline underline-offset-4 hover:text-foreground"
+						<a
+							href={withBase('/legal/privacy')}
+							class="underline underline-offset-4 hover:text-foreground"
 							>{m.accountMenu.smallPrintPrivacy}</a
 						>
 						{m.accountMenu.smallPrintAfter}

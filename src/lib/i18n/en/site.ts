@@ -201,7 +201,7 @@ export const faqPage = {
 				{
 					q: 'Is anything saved on my device?',
 					a: [
-						'No. The export lives in the tab’s memory only and is gone when you close it. The only things the browser remembers are your language and light or dark theme.'
+						'No. The export lives in the tab’s memory only and is gone when you close it. The browser only remembers settings: your language, light or dark theme, petrol grade and prices.'
 					]
 				},
 				{

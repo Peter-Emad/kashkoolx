@@ -141,5 +141,8 @@ export const tripsPage = {
 	charge: 'Charge',
 	cost: 'Cost',
 	per100: (unit: string) => `Per 100 ${unit}`,
-	costliest: 'Costliest first'
+	costliest: 'Costliest first',
+	rexShort: 'REx',
+	rangeExtender:
+		'The battery ended this trip with more energy than it started: on a range-extender car, the petrol engine was charging it. The export has no fuel signal, so that petrol is not in the cost.'
 };

@@ -32,7 +32,9 @@
 		>{m.landing.notAffiliated}
 	</p>
 	{#each links as link (link.href)}
-		<a href={withBase(link.href)} class="underline underline-offset-4 hover:text-foreground">{link.label}</a>
+		<a href={withBase(link.href)} class="underline underline-offset-4 hover:text-foreground"
+			>{link.label}</a
+		>
 	{/each}
 	<LocaleSwitch />
 </footer>

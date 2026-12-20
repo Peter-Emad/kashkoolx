@@ -5,7 +5,7 @@
 
 import type { Messages } from '../en/index';
 
-import { common, format, nav, shell, progress, purpose, findings } from './core';
+import { common, welcome, format, nav, shell, progress, purpose, findings } from './core';
 import { facts } from './facts';
 import { columns } from './columns';
 import { accountMenu } from './account';
@@ -30,6 +30,7 @@ import { logbookPage, labelPage, tripsPage } from './logbook';
 
 export const ar: Messages = {
 	common,
+	welcome,
 	format,
 	nav,
 	shell,

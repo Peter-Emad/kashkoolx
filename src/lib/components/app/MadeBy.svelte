@@ -15,7 +15,9 @@
 	let { class: className = '' }: Props = $props();
 </script>
 
-<span class="inline-flex flex-wrap items-center gap-x-1.5 text-xs text-muted-foreground {className}">
+<span
+	class="inline-flex flex-wrap items-center gap-x-1.5 text-xs text-muted-foreground {className}"
+>
 	<a
 		href={REPO_URL}
 		target="_blank"

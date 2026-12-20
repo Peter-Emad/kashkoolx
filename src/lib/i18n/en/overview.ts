@@ -33,6 +33,7 @@ export const overview = {
 	monthlyCosts: 'What each month cost',
 	monthlyCostsHint: (grade: string) =>
 		`Charging at your AC and DC prices, against octane ${grade} for the same distance.`,
+	monthlyCostsHintEv: 'Charging at your AC and DC prices.',
 	month: 'Month',
 	petrolShort: (grade: string) => `Octane ${grade}`,
 	savedShort: 'Saved',

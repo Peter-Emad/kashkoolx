@@ -5,6 +5,8 @@
 	import { ModeWatcher } from 'mode-watcher';
 	import { Toaster } from '#lib/components/ui/sonner/index.js';
 	import OfflineSupport from '#lib/components/app/OfflineSupport.svelte';
+	import Welcome from '#lib/components/app/Welcome.svelte';
+	import { restorePrefs, settings, storePrefs } from '#lib/state/settings.svelte.js';
 	import MovedPage from '#lib/components/app/MovedPage.svelte';
 	import { page } from '$app/state';
 	import { untrack } from 'svelte';
@@ -52,6 +54,28 @@
 		// Arriving on /ar keeps the dashboard in Arabic too.
 		if (fromAddress) untrack(() => storeLocale(fromAddress));
 		else untrack(restoreLocale);
+	});
+
+	// Preferences from an earlier visit, then kept in step with every change.
+	let prefsReady = $state(false);
+	$effect(() => {
+		untrack(restorePrefs);
+		prefsReady = true;
+	});
+	$effect(() => {
+		if (!prefsReady) return;
+		// Read every field, so a change to any of them stores them all.
+		void [
+			settings.onboarded,
+			settings.vehicleType,
+			settings.fuelGrade,
+			settings.priceAc,
+			settings.priceDc,
+			settings.fuelPrice95,
+			settings.fuelPrice92,
+			settings.litresPer100km
+		];
+		untrack(storePrefs);
 	});
 
 	// Describes the app to search engines as what it is: a free, install-free
@@ -115,6 +139,10 @@
 	<meta name="application-name" content={SITE_NAME} />
 	{@html `<script type="application/ld+json">${structuredData}<\/script>`}
 </svelte:head>
+
+{#if prefsReady && !settings.onboarded}
+	<Welcome />
+{/if}
 
 <!-- Dark by default: the charts were stepped for a dark surface first. -->
 <ModeWatcher defaultMode="dark" />

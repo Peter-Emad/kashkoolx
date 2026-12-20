@@ -32,6 +32,7 @@ export const dataPage = {
 	consumptionHint: 'عربية بنزين شبه عربيتك. 8 لتر لكل 100 كم ده استهلاك SUV عائلية عادية في المدينة.',
 	litresPer100: 'لتر/100 كم',
 	resetPrices: 'رجّع الأسعار الأصلية',
+	vehicleEvHint: 'بطارية بس. اختار الموتور البنزين لو عربيتك XPeng فيها موتور بنزين بيشحنها.',
 	currency: 'العملة',
 	currencyHint: 'بتتستخدم في كل الأسعار والتكاليف.',
 	distanceUnit: 'وحدة المسافة',

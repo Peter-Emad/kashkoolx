@@ -38,9 +38,7 @@
 	let { title, badge, actions, children }: Props = $props();
 
 	const area = $derived(areaFor(unbase(page.url.pathname)));
-	const active = $derived(
-		area?.id ?? null
-	);
+	const active = $derived(area?.id ?? null);
 	const shared = $derived(data.source.kind === 'shared');
 	const unlabelled = $derived(!shared && logbook.loaded ? logbook.record.unlabelled : 0);
 
@@ -112,7 +110,6 @@
 					</Sidebar.Menu>
 				</Sidebar.GroupContent>
 			</Sidebar.Group>
-
 		</Sidebar.Content>
 
 		<Sidebar.Footer class="gap-3 px-2 pb-4">

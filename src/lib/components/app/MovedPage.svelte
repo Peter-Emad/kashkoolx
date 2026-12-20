@@ -80,7 +80,7 @@
 			</p>
 			<Button href={withBase(MOVED_TO)} size="lg" class="mt-8 h-14 px-8 text-lg">
 				{m.moved.open(host)}
-				<ArrowRightIcon class="rtl:-scale-x-100 size-5" />
+				<ArrowRightIcon class="size-5 rtl:-scale-x-100" />
 			</Button>
 		</header>
 

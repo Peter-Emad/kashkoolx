@@ -749,9 +749,17 @@
 										>{num(toDistance(row.maxSpeed))}</Table.Cell
 									>
 									<Table.Cell class="text-end tabular-nums">
-										{Number.isFinite(row.consumption)
-											? num(toConsumption(row.consumption), 1)
-											: '—'}
+										{#if Number.isFinite(row.consumption) && row.consumption < 0}
+											<abbr
+												title={m.tripsPage.rangeExtender}
+												class="cursor-help text-xs font-semibold text-amber-600 no-underline dark:text-amber-400"
+												>{m.tripsPage.rexShort}</abbr
+											>
+										{:else}
+											{Number.isFinite(row.consumption)
+												? num(toConsumption(row.consumption), 1)
+												: '—'}
+										{/if}
 									</Table.Cell>
 									<Table.Cell class="text-end tabular-nums">{money(tripCost(row.energyKwh))}</Table.Cell>
 									<Table.Cell class="text-end text-muted-foreground tabular-nums"

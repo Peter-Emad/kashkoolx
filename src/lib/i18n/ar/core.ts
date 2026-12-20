@@ -31,9 +31,40 @@ export const common = {
 	andOthers: 'وغيرهم'
 };
 
+export const welcome = {
+	title: (site: string) => `أهلًا بيك في ${site}`,
+	lede: 'اقرا الداتا اللي عربيتك XPeng بتسجلها، والتكاليف بالجنيه المصري. كام اختيار بسرعة الأول.',
+	language: 'اللغة',
+	vehicle: 'عربيتك XPeng',
+	ev: 'كهربا بس (EV)',
+	reev: 'فيها موتور بنزين بيشحن (EREV)',
+	evHint: 'التكاليف بتتحسب من أسعار الشحن بتاعتك. اخترت غلط؟ غيّرها في أي وقت من الداتا والإعدادات.',
+	reevHint: 'موتور البنزين بيشحن البطارية في المشاوير الطويلة. اختار البنزين اللي بتموّن بيه.',
+	petrol: 'البنزين اللي بتموّن بيه',
+	petrolHint: 'التوفير بيتحسب قصاد عربية بنزين بتستخدم النوع ده.',
+	prices: 'أسعار الشحن والبنزين',
+	pricesEv: 'أسعار الشحن',
+	pricesHint:
+		'بادئين بأسعار مصر الحالية. بتشحن في البيت؟ حط سعر الكيلووات اللي على فاتورة الكهربا كسعر AC. تقدر تغيّر كل ده بعدين من الداتا والإعدادات.',
+	privacy:
+		'ملفك عمره ما بيترفع ولا بيتحفظ. المتصفح بيفتكر بس الاختيارات دي، واللغة، والوضع الفاتح أو الغامق.',
+	start: 'يلا بينا'
+};
+
 export const format = {
 	weekdays: ['الحد', 'الاتنين', 'التلات', 'الأربع', 'الخميس', 'الجمعة', 'السبت'],
-	daysHours: (days: number, hours: number) => `${days} يوم ${hours} ساعة`
+	daysHours: (days: number, hours: number) => `${days} يوم ${hours} ساعة`,
+	units: {
+		km: 'كم',
+		kmh: 'كم/س',
+		kwhPer100km: 'kWh/100 كم',
+		mi: 'ميل',
+		mph: 'ميل/س',
+		miPerKwh: 'ميل/kWh'
+	},
+	seconds: (s: number) => `${s} ث`,
+	minutes: (min: number, _short: boolean) => `${min} د`,
+	hoursMinutes: (h: number, mm: string, _short: boolean) => `${h} س ${mm} د`
 };
 
 export const nav = {

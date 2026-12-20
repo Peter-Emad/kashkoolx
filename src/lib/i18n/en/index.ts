@@ -3,7 +3,7 @@
  * One module per area of the app; `Messages` is its shape.
  */
 
-import { common, format, nav, shell, progress, purpose, findings } from './core';
+import { common, welcome, format, nav, shell, progress, purpose, findings } from './core';
 import { facts } from './facts';
 import { columns } from './columns';
 import { accountMenu } from './account';
@@ -28,6 +28,7 @@ import { logbookPage, labelPage, tripsPage } from './logbook';
 
 export const en = {
 	common,
+	welcome,
 	format,
 	nav,
 	shell,

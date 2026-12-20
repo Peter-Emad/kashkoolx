@@ -246,7 +246,7 @@
 			<div class="flex flex-wrap gap-2">
 				{#each badges as badge (`${badge.period}/${badge.board}`)}
 					<span
-						class="inline-flex items-center gap-2.5 rounded-xl border bg-muted/40 py-1.5 pe-1.5 ps-3"
+						class="inline-flex items-center gap-2.5 rounded-xl border bg-muted/40 py-1.5 ps-3 pe-1.5"
 					>
 						<MedalIcon
 							class="size-5 shrink-0"

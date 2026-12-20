@@ -27,9 +27,10 @@ export function measure(value: number, unit: string, digits = 0): string {
 
 /** Display units for the chosen distance unit. The data itself is always metric. */
 export function units() {
+	const u = m.format.units;
 	return settings.distanceUnit === 'mi'
-		? { distance: 'mi', speed: 'mph', consumption: 'mi/kWh' }
-		: { distance: 'km', speed: 'km/h', consumption: 'kWh/100 km' };
+		? { distance: u.mi, speed: u.mph, consumption: u.miPerKwh }
+		: { distance: u.km, speed: u.kmh, consumption: u.kwhPer100km };
 }
 
 /** Kilometres, or km/h, in the chosen unit. */
@@ -53,12 +54,12 @@ export function duration(seconds: number, style: 'long' | 'short' = 'long'): str
 	const total = Math.round(seconds);
 	const hours = Math.floor(total / 3600);
 	const minutes = Math.floor((total % 3600) / 60);
+	const short = style === 'short';
 	if (hours === 0) {
-		if (minutes === 0) return `${total} s`;
-		return style === 'short' ? `${minutes}m` : `${minutes} min`;
+		if (minutes === 0) return m.format.seconds(total);
+		return m.format.minutes(minutes, short);
 	}
-	if (style === 'short') return `${hours}h ${minutes.toString().padStart(2, '0')}m`;
-	return `${hours} h ${minutes.toString().padStart(2, '0')} min`;
+	return m.format.hoursMinutes(hours, minutes.toString().padStart(2, '0'), short);
 }
 
 /** Days, for spans long enough that hours stop being useful. */

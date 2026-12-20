@@ -24,7 +24,8 @@
 		EGYPT_PRICES,
 		PRICES_AS_OF,
 		settings,
-		type FuelGrade
+		type FuelGrade,
+		type VehicleType
 	} from '#lib/state/settings.svelte.js';
 	import { ACCOUNTS_ENABLED } from '#lib/features.js';
 	import { monthLabel } from '#lib/i18n/dates.js';
@@ -74,6 +75,7 @@
 	}
 
 	const FUEL_GRADES: FuelGrade[] = ['95', '92'];
+	const VEHICLES: VehicleType[] = ['ev', 'reev'];
 
 	/** The editable prices, in the order they are listed. */
 	const priceRows = $derived([
@@ -95,27 +97,31 @@
 			get: () => settings.priceDc,
 			set: (value: number) => (settings.priceDc = value)
 		},
-		{
-			id: 'fuel-price',
-			label: m.dataPage.fuelPrice(settings.fuelGrade),
-			hint: m.dataPage.fuelPriceHint,
-			unit: m.dataPage.perLitre,
-			step: '0.25',
-			get: () => settings.fuelPrice,
-			set: (value: number) =>
-				settings.fuelGrade === '95'
-					? (settings.fuelPrice95 = value)
-					: (settings.fuelPrice92 = value)
-		},
-		{
-			id: 'consumption',
-			label: m.dataPage.consumption,
-			hint: m.dataPage.consumptionHint,
-			unit: m.dataPage.litresPer100,
-			step: '0.1',
-			get: () => settings.litresPer100km,
-			set: (value: number) => (settings.litresPer100km = value)
-		}
+		...(settings.vehicleType === 'reev'
+			? [
+					{
+						id: 'fuel-price',
+						label: m.dataPage.fuelPrice(settings.fuelGrade),
+						hint: m.dataPage.fuelPriceHint,
+						unit: m.dataPage.perLitre,
+						step: '0.25',
+						get: () => settings.fuelPrice,
+						set: (value: number) =>
+							settings.fuelGrade === '95'
+								? (settings.fuelPrice95 = value)
+								: (settings.fuelPrice92 = value)
+					},
+					{
+						id: 'consumption',
+						label: m.dataPage.consumption,
+						hint: m.dataPage.consumptionHint,
+						unit: m.dataPage.litresPer100,
+						step: '0.1',
+						get: () => settings.litresPer100km,
+						set: (value: number) => (settings.litresPer100km = value)
+					}
+				]
+			: [])
 	]);
 
 	function resetPrices() {
@@ -246,7 +252,9 @@
 							<summary
 								class="flex cursor-pointer list-none items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
 							>
-								<ChevronRightIcon class="rtl:-scale-x-100 size-4 transition-transform group-open:rotate-90" />
+								<ChevronRightIcon
+									class="size-4 transition-transform group-open:rotate-90 rtl:-scale-x-100"
+								/>
 								{m.dataPage.imported(history.count)}
 							</summary>
 							<ExportLibrary />
@@ -266,6 +274,31 @@
 					<p class="text-sm text-muted-foreground">
 						{m.dataPage.pricesHint(longDate(PRICES_AS_OF.charging), longDate(PRICES_AS_OF.petrol))}
 					</p>
+				</div>
+				<div class="flex flex-wrap items-center gap-4 py-5">
+					<div class="min-w-60 flex-1">
+						<p id="vehicle-type" class="text-[15px] font-medium">{m.welcome.vehicle}</p>
+						<p class="text-sm text-muted-foreground">
+							{settings.vehicleType === 'reev' ? m.welcome.reevHint : m.dataPage.vehicleEvHint}
+						</p>
+					</div>
+					<div
+						role="radiogroup"
+						aria-labelledby="vehicle-type"
+						class="inline-flex rounded-lg border p-1"
+					>
+						{#each VEHICLES as type (type)}
+							<button
+								type="button"
+								role="radio"
+								aria-checked={settings.vehicleType === type}
+								class="h-9 min-w-24 rounded-md px-3 text-sm font-medium transition-colors hover:bg-accent aria-checked:bg-primary aria-checked:text-primary-foreground aria-checked:hover:bg-primary"
+								onclick={() => (settings.vehicleType = type)}
+							>
+								{type === 'ev' ? m.welcome.ev : m.welcome.reev}
+							</button>
+						{/each}
+					</div>
 				</div>
 				{#each priceRows as row (row.id)}
 					<div class="flex flex-wrap items-center gap-4 py-5">
@@ -290,7 +323,7 @@
 							<span class="w-20 text-sm text-muted-foreground">{row.unit}</span>
 						</div>
 					</div>
-					{#if row.id === 'price-dc'}
+					{#if row.id === 'price-dc' && settings.vehicleType === 'reev'}
 						<div class="flex flex-wrap items-center gap-4 py-5">
 							<div class="min-w-60 flex-1">
 								<p id="fuel-grade" class="text-[15px] font-medium">{m.dataPage.fuelGrade}</p>
@@ -306,7 +339,7 @@
 										type="button"
 										role="radio"
 										aria-checked={settings.fuelGrade === grade}
-										class="h-9 min-w-24 rounded-md px-3 text-sm font-medium transition-colors aria-checked:bg-primary aria-checked:text-primary-foreground hover:bg-accent aria-checked:hover:bg-primary"
+										class="h-9 min-w-24 rounded-md px-3 text-sm font-medium transition-colors hover:bg-accent aria-checked:bg-primary aria-checked:text-primary-foreground aria-checked:hover:bg-primary"
 										onclick={() => (settings.fuelGrade = grade)}
 									>
 										{m.dataPage.octane(grade)}
@@ -317,7 +350,8 @@
 					{/if}
 				{/each}
 				<div class="py-4">
-					<Button variant="outline" size="sm" onclick={resetPrices}>{m.dataPage.resetPrices}</Button>
+					<Button variant="outline" size="sm" onclick={resetPrices}>{m.dataPage.resetPrices}</Button
+					>
 				</div>
 				<div class="flex flex-wrap items-center gap-4 py-5">
 					<div class="min-w-60 flex-1">
@@ -420,7 +454,7 @@
 									<span class="block text-[15px] font-medium">{link.title}</span>
 									<span class="text-sm text-muted-foreground">{link.body}</span>
 								</span>
-								<ChevronRightIcon class="rtl:-scale-x-100 size-4 text-muted-foreground" />
+								<ChevronRightIcon class="size-4 text-muted-foreground rtl:-scale-x-100" />
 							</a>
 						{/each}
 					{:else}

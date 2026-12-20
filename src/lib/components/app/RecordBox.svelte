@@ -24,7 +24,7 @@
 
 {#if loaded}
 	<div
-		class="flex items-center gap-2 rounded-xl border border-sidebar-border bg-card py-1.5 pe-1.5 ps-3"
+		class="flex items-center gap-2 rounded-xl border border-sidebar-border bg-card py-1.5 ps-3 pe-1.5"
 	>
 		<div class="flex min-w-0 flex-1 flex-col">
 			<span class="truncate text-xs text-muted-foreground">

@@ -40,7 +40,8 @@
 	{#each links as link (link.href)}
 		<a
 			href={withBase(link.href)}
-			aria-current={unbase(page.url.pathname) === link.href || unbase(page.url.pathname).startsWith(`${link.href}/`)
+			aria-current={unbase(page.url.pathname) === link.href ||
+			unbase(page.url.pathname).startsWith(`${link.href}/`)
 				? 'page'
 				: undefined}
 			class="{buttonVariants({

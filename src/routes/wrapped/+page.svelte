@@ -6,6 +6,7 @@
   something you would never have thought to ask.
 -->
 <script lang="ts">
+	import { settings } from '#lib/state/settings.svelte.js';
 	import { withBase } from '#lib/paths.js';
 	import { localHref, m } from '#lib/i18n/index.svelte.js';
 	import { onMount } from 'svelte';
@@ -26,7 +27,11 @@
 	/** Headlines first, then habits, then the export's own oddities. */
 	const cards = $derived.by<Fact[]>(() => {
 		if (!stats) return [];
-		return [...stats.facts.headline, ...stats.facts.habit, ...stats.facts.quirk.slice(0, 3)];
+		// The petrol comparison is for cars with a range extender.
+		const headline = stats.facts.headline.filter(
+			(fact) => fact.id !== 'petrol-savings' || settings.vehicleType === 'reev'
+		);
+		return [...headline, ...stats.facts.habit, ...stats.facts.quirk.slice(0, 3)];
 	});
 
 	const accents = [
@@ -118,7 +123,7 @@
 						<div class="mt-12 flex flex-col items-center gap-3">
 							<Button size="lg" onclick={() => goto(withBase('/dash/overview'))}>
 								{m.wrapped.exploreAll}
-								<ArrowRightIcon class="rtl:-scale-x-100 size-4" />
+								<ArrowRightIcon class="size-4 rtl:-scale-x-100" />
 							</Button>
 							<p class="text-xs text-muted-foreground">
 								{m.wrapped.exploreHint}
@@ -141,7 +146,7 @@
 
 	<a
 		href={withBase('/dash/overview')}
-		class="fixed top-6 start-6 z-10 flex items-center gap-2.5 font-semibold tracking-tight"
+		class="fixed start-6 top-6 z-10 flex items-center gap-2.5 font-semibold tracking-tight"
 		aria-label={m.wrapped.toDashboard}
 	>
 		<LogoMark size={28} />
@@ -149,7 +154,7 @@
 	</a>
 
 	<!-- Progress rail, and an escape hatch for anyone who wants the data now. -->
-	<div class="fixed top-6 end-6 z-10 flex items-center gap-3">
+	<div class="fixed end-6 top-6 z-10 flex items-center gap-3">
 		{#if data.isDemo}
 			<Badge variant="secondary">{m.wrapped.demonstration}</Badge>
 		{/if}
@@ -159,7 +164,7 @@
 	</div>
 
 	<div
-		class="fixed top-1/2 end-6 z-10 hidden w-6 -translate-y-1/2 flex-col items-end gap-2 sm:flex"
+		class="fixed end-6 top-1/2 z-10 hidden w-6 -translate-y-1/2 flex-col items-end gap-2 sm:flex"
 	>
 		{#each cards as fact, index (fact.id)}
 			<button

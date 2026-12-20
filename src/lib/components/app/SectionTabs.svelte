@@ -17,7 +17,8 @@
 		{#each tabs as tab (tab.href)}
 			<a
 				href={withBase(tab.href)}
-				aria-current={unbase(page.url.pathname) === tab.href || unbase(page.url.pathname).startsWith(`${tab.href}/`)
+				aria-current={unbase(page.url.pathname) === tab.href ||
+				unbase(page.url.pathname).startsWith(`${tab.href}/`)
 					? 'page'
 					: undefined}
 				class="shrink-0 border-b-2 border-transparent px-3 pt-1 pb-2.5 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-none aria-[current=page]:border-[var(--viz-1)] aria-[current=page]:text-foreground"

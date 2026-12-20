@@ -89,7 +89,6 @@
 	const chargeSoc = line(charge.soc, 0, 100, 100);
 
 	const PURPOSES: Purpose[] = ['commute', 'business', 'private'];
-
 </script>
 
 {#snippet words(title: string, body: string)}
@@ -142,7 +141,7 @@
 					<p class="mt-3 text-sm text-foreground/80">{wrapped.detail}</p>
 				</div>
 				<span
-					class="absolute top-1/2 end-5 flex -translate-y-1/2 flex-col items-end gap-1.5"
+					class="absolute end-5 top-1/2 flex -translate-y-1/2 flex-col items-end gap-1.5"
 					aria-hidden="true"
 				>
 					{#each Array(7) as _, index (index)}
@@ -300,7 +299,6 @@
 			</div>
 			{@render words(t.routine.title, t.routine.body)}
 		</article>
-
 	</div>
 </section>
 
