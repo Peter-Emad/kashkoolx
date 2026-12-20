@@ -11,6 +11,7 @@
 	import { Label } from '#lib/components/ui/label/index.js';
 	import LogoMark from './LogoMark.svelte';
 	import { goto } from '$app/navigation';
+	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { i18n, m, setLocale, storeLocale, type Locale } from '#lib/i18n/index.svelte.js';
 	import { isLocalizedRoute, localizedPath } from '#lib/i18n/paths.js';
@@ -39,6 +40,16 @@
 			reset: false
 		});
 	}
+
+	// The welcome shows on a first visit only, so the browser's own language
+	// is the best guess: one set to Arabic starts in Arabic, and the reader can
+	// still pick English here.
+	onMount(() => {
+		const prefersArabic = (navigator.languages ?? [navigator.language]).some((tag) =>
+			tag?.toLowerCase().startsWith('ar')
+		);
+		if (prefersArabic && i18n.locale !== 'ar') chooseLanguage('ar');
+	});
 
 	function finish() {
 		settings.onboarded = true;

@@ -25,6 +25,12 @@ export const GUIDES_UPDATED = '2026-10-15';
 
 export const OG_IMAGE = '/og.png';
 
+/** The card WhatsApp and others show for the Arabic pages. */
+export const OG_IMAGE_AR = '/og-ar.jpg';
+
+export const OG_IMAGE_ALT_AR =
+	'KashkoolX: اعرف عربيتك XPeng بتسجّل إيه — المشاوير، تكلفة الشحن بالجنيه، والبطارية، كله جوه متصفحك.';
+
 export const OG_IMAGE_ALT =
 	'LogbooX: read the month your car quietly recorded, with a speed trace across the foot of the card.';
 

@@ -25,6 +25,8 @@
 		absolute,
 		OG_IMAGE,
 		OG_IMAGE_ALT,
+		OG_IMAGE_AR,
+		OG_IMAGE_ALT_AR,
 		SITE_DESCRIPTION,
 		SITE_NAME,
 		pageTitle
@@ -88,8 +90,13 @@
 			{ hreflang: 'x-default', href: en }
 		];
 	});
-	const image = $derived(ownImage ?? absolute(OG_IMAGE) ?? OG_IMAGE);
-	const imageDescription = $derived(ownImage ? (ownImageAlt ?? cardTitle ?? '') : OG_IMAGE_ALT);
+	// Arabic pages get the Arabic card: it is what a WhatsApp group sees first.
+	const arabic = $derived(i18n.locale === 'ar');
+	const card = $derived(arabic ? OG_IMAGE_AR : OG_IMAGE);
+	const image = $derived(ownImage ?? absolute(card) ?? card);
+	const imageDescription = $derived(
+		ownImage ? (ownImageAlt ?? cardTitle ?? '') : arabic ? OG_IMAGE_ALT_AR : OG_IMAGE_ALT
+	);
 	const cardHeading = $derived(cardTitle ?? fullTitle);
 	const cardBody = $derived(cardDescription ?? description);
 </script>
@@ -127,7 +134,7 @@
 		<meta property="og:url" content={canonical} />
 	{/if}
 	<meta property="og:image" content={image} />
-	<meta property="og:image:type" content="image/png" />
+	<meta property="og:image:type" content={!ownImage && arabic ? 'image/jpeg' : 'image/png'} />
 	<meta property="og:image:width" content="1200" />
 	<meta property="og:image:height" content="630" />
 	<meta property="og:image:alt" content={imageDescription} />
