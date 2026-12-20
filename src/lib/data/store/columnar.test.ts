@@ -252,6 +252,17 @@ describe('analysing a slice of the demonstration month', () => {
 			'2026-08-15'
 		);
 		expect(derived.sources).toBe(2);
-		expect(newlyNonFinite(slice)).toEqual([]);
+		// Days inside the hole hold no readings at all, so their per-day figures
+		// are blank by design; every covered day still has them.
+		const holeOnly = new Set([
+			'.days[].socMin',
+			'.days[].socMax',
+			'.tyres.days[].pressures[]',
+			'.tyres.days[].ambientProxy'
+		]);
+		expect(newlyNonFinite(slice).filter((path) => !holeOnly.has(path))).toEqual([]);
+		for (const day of derived.days.filter((d) => d.covered)) {
+			expect(Number.isFinite(day.socMin)).toBe(true);
+		}
 	});
 });

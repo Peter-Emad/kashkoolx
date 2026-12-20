@@ -2,8 +2,8 @@
  * Synthetic export generator.
  *
  * Anyone can open this app without owning an XPeng, so the demo has to stand in
- * for a real month of driving: commutes with traffic, a weekend trip with a
- * fast-charge stop, overnight scheduled charging to a limit, and the slow drain
+ * for a real month of driving in Cairo: short trips in heavy traffic, evenings
+ * out, a Friday or Saturday run to the coast with a DC fast-charge stop, overnight scheduled charging to a limit, and the slow drain
  * of a car sitting still. It is generated rather than shipped because a real
  * month is 340 MB of CSV.
  *
@@ -119,63 +119,67 @@ function planMonth(rand: () => number, endTime: number, days: number, timeZone: 
 		// The Egyptian weekend: Friday and Saturday.
 		const isWeekend = weekday === 5 || weekday === 6;
 
-		// A few days the car simply does not move.
-		if (rand() < 0.1) continue;
+		// Some days the car simply does not move.
+		if (rand() < 0.15) continue;
 
+		// Shaped on a real Cairo month: short trips in slow traffic (a median of
+		// about 9 km at some 30 km/h), the day starting late, evenings out, and
+		// the occasional run to the coast at the weekend.
 		if (isWeekend) {
-			if (rand() < 0.45) {
-				// The long weekend run, far enough to need a charge on the way.
-				const distance = 180 + rand() * 160;
+			if (rand() < 0.3) {
+				// To the coast and back the same way: far enough to need a DC stop.
+				const distance = 120 + rand() * 140;
 				plans.push({
 					kind: 'roadtrip',
-					start: dayStart + 8 * 3600 + Math.floor(rand() * 5400),
+					start: dayStart + 9 * 3600 + Math.floor(rand() * 5400),
 					durationSeconds: Math.round((distance / 95) * 3600),
 					distanceKm: distance,
-					peakSpeed: 125 + rand() * 25,
+					peakSpeed: 120 + rand() * 20,
 					passengers: true
 				});
 			} else {
-				const trips = 1 + Math.floor(rand() * 2);
+				const trips = 1 + Math.floor(rand() * 3);
 				for (let i = 0; i < trips; i++) {
-					const distance = 6 + rand() * 22;
+					const distance = 3 + rand() * 22;
 					plans.push({
 						kind: 'errand',
-						start: dayStart + (10 + i * 4) * 3600 + Math.floor(rand() * 5400),
-						durationSeconds: Math.round((distance / 34) * 3600),
+						start: dayStart + (11 + i * 3.5) * 3600 + Math.floor(rand() * 5400),
+						durationSeconds: Math.round((distance / 28) * 3600),
 						distanceKm: distance,
 						peakSpeed: 55 + rand() * 35,
-						passengers: rand() < 0.5
+						passengers: rand() < 0.6
 					});
 				}
 			}
 		} else {
-			// Out in the morning, back in the evening, with the odd detour.
-			const outbound = 22 + rand() * 12;
+			// Out mid-morning, back late afternoon, through city traffic.
+			const outbound = 10 + rand() * 14;
 			plans.push({
 				kind: 'commute',
-				start: dayStart + 6 * 3600 + Math.floor(rand() * 3600),
-				durationSeconds: Math.round((outbound / 46) * 3600),
+				start: dayStart + 8 * 3600 + Math.floor(rand() * 7200),
+				durationSeconds: Math.round((outbound / 30) * 3600),
 				distanceKm: outbound,
-				peakSpeed: 110 + rand() * 25,
+				peakSpeed: 75 + rand() * 35,
 				passengers: rand() < 0.15
 			});
 			plans.push({
 				kind: 'commute',
-				start: dayStart + 16 * 3600 + Math.floor(rand() * 7200),
-				durationSeconds: Math.round((outbound / 40) * 3600),
-				distanceKm: outbound + (rand() < 0.3 ? 4 + rand() * 8 : 0),
-				peakSpeed: 105 + rand() * 25,
+				start: dayStart + 16 * 3600 + Math.floor(rand() * 10800),
+				durationSeconds: Math.round((outbound / 26) * 3600),
+				distanceKm: outbound + (rand() < 0.3 ? 3 + rand() * 6 : 0),
+				peakSpeed: 70 + rand() * 35,
 				passengers: rand() < 0.2
 			});
-			if (rand() < 0.25) {
-				const distance = 4 + rand() * 10;
+			if (rand() < 0.35) {
+				// An evening out: Cairo keeps late hours.
+				const distance = 3 + rand() * 12;
 				plans.push({
 					kind: 'errand',
-					start: dayStart + 19 * 3600 + Math.floor(rand() * 5400),
+					start: dayStart + (20 + rand() * 2.5) * 3600,
 					durationSeconds: Math.round((distance / 30) * 3600),
 					distanceKm: distance,
-					peakSpeed: 50 + rand() * 20,
-					passengers: rand() < 0.4
+					peakSpeed: 50 + rand() * 30,
+					passengers: rand() < 0.5
 				});
 			}
 		}
@@ -270,7 +274,8 @@ export function generateDemoDataset(options: DemoOptions = {}): Dataset {
 	// Charging is scheduled overnight and stops at a limit, as most people set up.
 	const CHARGE_LIMIT = 90;
 	const SCHEDULED_HOUR = 2;
-	const AC_KW = 10.6;
+	// A 7 kW home wallbox, the common install in Egypt.
+	const AC_KW = 7.2;
 
 	const samples: Sample[] = [];
 	let odo = 12480;
@@ -470,7 +475,8 @@ export function generateDemoDataset(options: DemoOptions = {}): Dataset {
 				const stopSeconds = 1500 + Math.floor(rand() * 600);
 				for (let c = 0; c < stopSeconds; c++) {
 					const fraction = soc / 100;
-					const kw = Math.max(35, 175 * (1 - Math.pow(fraction, 2.4)));
+					// Egyptian public DC chargers top out around 60 kW.
+					const kw = Math.max(22.5, 60 * (1 - Math.pow(fraction, 2.4)));
 					soc = Math.min(96, soc + (kw / PACK_KWH) * (100 / 3600));
 					packTemp += 0.004;
 					emit({

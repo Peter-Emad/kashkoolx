@@ -61,3 +61,29 @@ describe('catalogs', () => {
 		}
 	});
 });
+
+describe('the Arabic edition', () => {
+	it('writes right to left, and only Arabic does', async () => {
+		const { dirOf } = await import('./index.svelte');
+		expect(dirOf('ar')).toBe('rtl');
+		expect(dirOf('en')).toBe('ltr');
+	});
+
+	it('is in Arabic wherever a reader looks first', async () => {
+		const { ar } = await import('./ar/index');
+		const arabic = /[\u0600-\u06FF]/;
+		for (const text of [
+			ar.nav.home,
+			ar.landing.headline,
+			ar.landing.demo,
+			ar.dataPage.priceAc,
+			ar.dataPage.fuelGrade,
+			ar.overview.monthlyCosts,
+			ar.tripsPage.cost,
+			ar.site.description,
+			ar.guides[0].title
+		]) {
+			expect(text).toMatch(arabic);
+		}
+	});
+});

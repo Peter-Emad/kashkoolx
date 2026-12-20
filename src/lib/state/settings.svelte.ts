@@ -9,6 +9,7 @@
 
 import { intlLocale } from '../i18n/index.svelte';
 import type { DistanceUnit } from '../export/columns';
+import { petrolCost } from '../costs/monthly';
 
 /** Where the currency isn't the Egyptian pound, by region; anywhere else is EGP. */
 const REGION_CURRENCY: Record<string, string> = {
@@ -105,7 +106,9 @@ class Settings {
 	fuelPrice92 = $state<number>(EGYPT_PRICES.petrol['92']);
 	/** What a comparable petrol car uses, in litres per 100 km. */
 	litresPer100km = $state<number>(EGYPT_PRICES.litresPer100km);
-	currency = $state((region && REGION_CURRENCY[region]) || 'EGP');
+	// Every price above is in pounds, so pounds it is, whatever the browser's
+	// region: many Egyptian browsers say en-US.
+	currency = $state('EGP');
 
 	/** Price per litre of the chosen grade. */
 	get fuelPrice(): number {
@@ -144,12 +147,12 @@ class Settings {
 
 	/** What a petrol car would have spent on fuel for this distance. */
 	petrolCost(km: number): number {
-		if (!Number.isFinite(km) || km <= 0) return 0;
-		return (km / 100) * this.litresPer100km * this.fuelPrice;
+		return petrolCost(km, { fuel: this.fuelPrice, litresPer100km: this.litresPer100km });
 	}
 
 	/** Miles also means mph and mi/kWh. The data itself stays metric. */
-	distanceUnit = $state<DistanceUnit>(region === 'GB' || region === 'US' ? 'mi' : 'km');
+	// Kilometres in Egypt, even where the browser says en-US.
+	distanceUnit = $state<DistanceUnit>('km');
 
 	/** The VIN is a direct identifier, so it stays hidden until asked for. */
 	revealVin = $state(false);

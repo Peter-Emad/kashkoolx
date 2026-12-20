@@ -11,6 +11,7 @@
 	import { distance } from '#lib/utils/format.js';
 	import type { Trip } from '#lib/data/analytics/trips.js';
 	import type { ChargeSession } from '#lib/data/analytics/charging.js';
+	import { monthlyCosts } from '#lib/costs/monthly.js';
 
 	interface Props {
 		trips: readonly Trip[];
@@ -19,48 +20,14 @@
 
 	let { trips, sessions }: Props = $props();
 
-	interface Month {
-		key: string;
-		km: number;
-		acKwh: number;
-		dcKwh: number;
-	}
-
-	/** `YYYY-MM` of a moment, in the reader's own time zone. */
-	const monthOf = $derived.by(() => {
-		const format = new Intl.DateTimeFormat('en-CA', {
-			timeZone: settings.timeZone,
-			year: 'numeric',
-			month: '2-digit'
-		});
-		return (epochSeconds: number) => format.format(new Date(epochSeconds * 1000)).slice(0, 7);
-	});
-
-	const months = $derived.by(() => {
-		const byKey = new Map<string, Month>();
-		const get = (key: string) => {
-			let month = byKey.get(key);
-			if (!month) byKey.set(key, (month = { key, km: 0, acKwh: 0, dcKwh: 0 }));
-			return month;
-		};
-		for (const trip of trips) {
-			if (Number.isFinite(trip.distanceKm)) get(monthOf(trip.startTime)).km += trip.distanceKm;
-		}
-		for (const session of sessions) {
-			if (!Number.isFinite(session.kwhDelivered)) continue;
-			const month = get(monthOf(session.startTime));
-			if (session.isDc) month.dcKwh += session.kwhDelivered;
-			else month.acKwh += session.kwhDelivered;
-		}
-		return [...byKey.values()]
-			.sort((a, b) => b.key.localeCompare(a.key))
-			.map((month) => {
-				const ac = month.acKwh * settings.sessionPrice(false);
-				const dc = month.dcKwh * settings.sessionPrice(true);
-				const petrol = settings.petrolCost(month.km);
-				return { ...month, ac, dc, total: ac + dc, petrol, saved: petrol - ac - dc };
-			});
-	});
+	const months = $derived(
+		monthlyCosts(trips, sessions, settings.timeZone, {
+			ac: settings.priceAc,
+			dc: settings.priceDc,
+			fuel: settings.fuelPrice,
+			litresPer100km: settings.litresPer100km
+		})
+	);
 
 	const money = (amount: number) => settings.formatCurrency(amount);
 </script>
