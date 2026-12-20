@@ -11,6 +11,7 @@
   and the next is the gap that invalidates it.
 -->
 <script lang="ts">
+	import { withBase } from '#lib/paths.js';
 	import { m } from '#lib/i18n/index.svelte.js';
 	import * as Card from '#lib/components/ui/card/index.js';
 	import * as Select from '#lib/components/ui/select/index.js';
@@ -119,7 +120,7 @@
 				</Card.Description>
 			</Card.Header>
 			<Card.Content>
-				<Button href={nextUnlabelled !== null ? tripLink(nextUnlabelled) : '/dash/trips'}>
+				<Button href={withBase(nextUnlabelled !== null ? tripLink(nextUnlabelled) : '/dash/trips')}>
 					{m.logbookPage.labelTrip}
 					<ArrowRightIcon class="size-4" />
 				</Button>
@@ -398,7 +399,7 @@
 												</span>
 												{#each route.tripIndices.slice(0, 12) as index (index)}
 													<a
-														href={tripLink(startOf(index))}
+														href={withBase(tripLink(startOf(index)))}
 														class="rounded border px-1.5 py-0.5 hover:bg-background"
 													>
 														{m.logbookPage.trip(index + 1)}
@@ -430,7 +431,7 @@
 								{m.logbookPage.unwritten(num(unwritten), unwritten)}
 							</p>
 							<Button
-								href={nextUnlabelled !== null ? tripLink(nextUnlabelled) : '/dash/trips'}
+								href={withBase(nextUnlabelled !== null ? tripLink(nextUnlabelled) : '/dash/trips')}
 								size="sm"
 								variant="outline"
 							>

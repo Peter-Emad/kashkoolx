@@ -6,6 +6,7 @@
   it up is the data page's business.
 -->
 <script lang="ts">
+	import { withBase } from '#lib/paths.js';
 	import { m } from '#lib/i18n/index.svelte.js';
 	import { data } from '#lib/state/dataset.svelte.js';
 	import { dateOnly } from '#lib/utils/format.js';
@@ -33,7 +34,7 @@
 		</div>
 		{#if !shared}
 			<a
-				href="/dash/data"
+				href={withBase('/dash/data')}
 				class="grid size-9 shrink-0 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
 				aria-label={m.shell.addNewer}
 				title={m.shell.addNewer}

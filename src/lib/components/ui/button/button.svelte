@@ -49,6 +49,7 @@
 </script>
 
 <script lang="ts">
+	import { withBase } from '#lib/paths.js';
 	let {
 		class: className,
 		variant = 'default',
@@ -67,7 +68,7 @@
 		bind:this={ref}
 		data-slot="button"
 		class={cn(buttonVariants({ variant, size }), className)}
-		href={disabled ? undefined : href}
+		href={withBase(disabled ? undefined : href)}
 		aria-disabled={disabled}
 		role={disabled ? 'link' : undefined}
 		tabindex={disabled ? -1 : undefined}

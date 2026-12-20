@@ -1,5 +1,6 @@
 <!-- The guides, listed: each one a question readers arrive with before they have a file. -->
 <script lang="ts">
+	import { withBase } from '#lib/paths.js';
 	import { localHref, m } from '#lib/i18n/index.svelte.js';
 	import Seo from '#lib/components/app/Seo.svelte';
 	import { absolute } from '#lib/seo.js';
@@ -45,7 +46,7 @@
 	{#each m.guides as guide (guide.slug)}
 		<li>
 			<a
-				href={localHref(`/guides/${guide.slug}`)}
+				href={withBase(localHref(`/guides/${guide.slug}`))}
 				class="group flex h-full flex-col rounded-2xl border bg-card/50 p-6 hover:bg-card"
 			>
 				<h2 class="text-lg font-semibold tracking-tight text-balance">{guide.headline}</h2>

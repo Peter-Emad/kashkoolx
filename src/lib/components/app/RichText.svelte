@@ -7,6 +7,7 @@
   the site open in a new tab.
 -->
 <script lang="ts">
+	import { withBase } from '#lib/paths.js';
 	import { parseRichText } from '#lib/utils/rich-text.js';
 	import { localHref } from '#lib/i18n/index.svelte.js';
 
@@ -20,11 +21,11 @@
 </script>
 
 {#each parts as part, i (i)}{#if part.kind === 'link'}{#if part.href.startsWith('/')}<a
-				href={localHref(part.href)}
+				href={withBase(localHref(part.href))}
 				class="underline underline-offset-4"
 				style="color: var(--viz-1)">{part.text}</a
 			>{:else}<a
-				href={part.href}
+				href={withBase(part.href)}
 				target="_blank"
 				rel="noreferrer noopener"
 				class="underline underline-offset-4"

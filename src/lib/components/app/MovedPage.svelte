@@ -7,6 +7,7 @@
   Nothing else is reachable, so nobody keeps using the old copy by accident.
 -->
 <script lang="ts">
+	import { withBase } from '#lib/paths.js';
 	import { m } from '#lib/i18n/index.svelte.js';
 	import { onMount } from 'svelte';
 	import { toast } from 'svelte-sonner';
@@ -77,7 +78,7 @@
 			<p class="mx-auto mt-5 max-w-xl text-lg text-pretty text-muted-foreground">
 				{m.moved.lede}
 			</p>
-			<Button href={MOVED_TO} size="lg" class="mt-8 h-14 px-8 text-lg">
+			<Button href={withBase(MOVED_TO)} size="lg" class="mt-8 h-14 px-8 text-lg">
 				{m.moved.open(host)}
 				<ArrowRightIcon class="size-5" />
 			</Button>

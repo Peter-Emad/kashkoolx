@@ -7,6 +7,7 @@
   links through to its full page.
 -->
 <script lang="ts">
+	import { withBase } from '#lib/paths.js';
 	import { m } from '#lib/i18n/index.svelte.js';
 	import * as Card from '#lib/components/ui/card/index.js';
 	import { buttonVariants } from '#lib/components/ui/button/index.js';
@@ -101,7 +102,7 @@
 				{/each}
 			</ul>
 			<a
-				href="/dash/privacy"
+				href={withBase('/dash/privacy')}
 				class="{buttonVariants()} bg-[var(--viz-5)] text-[#0a0a0c] hover:bg-[color-mix(in_oklab,var(--viz-5)_85%,white)]"
 			>
 				{m.insights.readAccount}
@@ -154,7 +155,7 @@
 						</dd>
 					</div>
 				</dl>
-				<a href="/dash/driving" class={buttonVariants({ variant: 'outline' })}>
+				<a href={withBase('/dash/driving')} class={buttonVariants({ variant: 'outline' })}>
 					{m.insights.drivingInFull}
 					<ArrowRightIcon class="size-4" />
 				</a>
@@ -186,7 +187,7 @@
 			</Card.Content>
 		</Card.Root>
 
-		<a href="/dash/doors-tyres" class="group block">
+		<a href={withBase('/dash/doors-tyres')} class="group block">
 			<Card.Root class="h-full transition-colors group-hover:border-foreground/20">
 				<Card.Header>
 					<p class="eyebrow">{m.insights.doorsTyres}</p>
@@ -227,7 +228,7 @@
 				{@const text = factText(fact)}
 				<li>
 					<a
-						href={fact.href}
+						href={withBase(fact.href)}
 						class="flex h-full flex-col gap-1 rounded-xl border bg-card p-4 transition-colors hover:border-foreground/20"
 					>
 						<span class="eyebrow">{text.kicker}</span>
@@ -242,7 +243,7 @@
 			{/each}
 			<li>
 				<a
-					href="/dash/explorer"
+					href={withBase('/dash/explorer')}
 					class="group flex h-full flex-col gap-1 rounded-xl border bg-card p-4 transition-colors hover:border-foreground/20"
 					style="background: radial-gradient(120% 120% at 100% 0%, color-mix(in oklab, var(--viz-7) 14%, transparent), transparent 60%), var(--card)"
 				>

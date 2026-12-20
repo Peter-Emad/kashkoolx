@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { withBase, unbase } from '#lib/paths.js';
 	import { localHref, m } from '#lib/i18n/index.svelte.js';
 	import { onMount, untrack } from 'svelte';
 	import { goto } from '$app/navigation';
@@ -18,8 +19,8 @@
 	const stats = $derived(data.derived);
 	/** The export as loaded; the range control says how much of it is on screen. */
 	const loaded = $derived(data.full?.derived ?? stats);
-	const area = $derived(areaFor(page.url.pathname));
-	const tab = $derived(tabFor(page.url.pathname));
+	const area = $derived(areaFor(unbase(page.url.pathname)));
+	const tab = $derived(tabFor(unbase(page.url.pathname)));
 
 	/** Someone else's export carries no identifier worth revealing, and no logbook. */
 	const shared = $derived(data.source.kind === 'shared');
@@ -29,8 +30,8 @@
 		// was on screen last time and stays on the page it names. Only when
 		// nothing kept here can be reopened does it go back to the start.
 		if (data.isReady || data.status === 'loading') return;
-		const here = page.url.pathname + page.url.search;
-		if (!(await data.restore(here))) goto(localHref('/'));
+		const here = unbase(page.url.pathname) + page.url.search;
+		if (!(await data.restore(here))) goto(withBase(localHref('/')));
 	});
 
 	// Notes belong to the car rather than to the export they were written
@@ -54,7 +55,7 @@
 	title={tab && area && area.tabs.length > 1
 		? `${tab.label} · ${area.label}`
 		: (area?.label ?? m.common.dashboard)}
-	path={page.url.pathname}
+	path={unbase(page.url.pathname)}
 	description={m.shell.dashDescription}
 	noindex
 />

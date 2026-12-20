@@ -7,6 +7,7 @@
   no car open sees the community side and a way to open their own export.
 -->
 <script lang="ts">
+	import { withBase, unbase } from '#lib/paths.js';
 	import { localHref, m } from '#lib/i18n/index.svelte.js';
 	import type { Snippet } from 'svelte';
 	import { page } from '$app/state';
@@ -17,7 +18,7 @@
 	import LogoMark from './LogoMark.svelte';
 	import SectionTabs from './SectionTabs.svelte';
 	import MobileTabBar from './MobileTabBar.svelte';
-	import { CAR_AREAS, DATA, LEADERBOARD, areaFor } from '#lib/navigation.js';
+	import { CAR_AREAS, DATA, areaFor } from '#lib/navigation.js';
 	import { SITE_NAME } from '#lib/seo.js';
 	import { data, hasRecord } from '#lib/state/dataset.svelte.js';
 	import { logbook } from '#lib/state/logbook.svelte.js';
@@ -35,9 +36,9 @@
 
 	let { title, badge, actions, children }: Props = $props();
 
-	const area = $derived(areaFor(page.url.pathname));
+	const area = $derived(areaFor(unbase(page.url.pathname)));
 	const active = $derived(
-		area?.id ?? (page.url.pathname.startsWith(LEADERBOARD.href) ? LEADERBOARD.id : null)
+		area?.id ?? null
 	);
 	const shared = $derived(data.source.kind === 'shared');
 	const unlabelled = $derived(!shared && logbook.loaded ? logbook.record.unlabelled : 0);
@@ -75,7 +76,7 @@
 	<Sidebar.Root collapsible="icon">
 		<Sidebar.Header class="gap-4 px-3 pt-5">
 			<a
-				href={localHref('/')}
+				href={withBase(localHref('/'))}
 				class="flex items-center gap-2.5 rounded-lg px-1 text-[17px] font-semibold tracking-tight focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
 				aria-label={m.shell.backToStart(SITE_NAME)}
 			>
@@ -111,19 +112,6 @@
 				</Sidebar.GroupContent>
 			</Sidebar.Group>
 
-			<Sidebar.Group>
-				<Sidebar.GroupLabel class="eyebrow">{m.shell.community}</Sidebar.GroupLabel>
-				<Sidebar.GroupContent>
-					<Sidebar.Menu>
-						{@render navLink(
-							LEADERBOARD.href,
-							LEADERBOARD.label,
-							LEADERBOARD.icon,
-							active === LEADERBOARD.id
-						)}
-					</Sidebar.Menu>
-				</Sidebar.GroupContent>
-			</Sidebar.Group>
 		</Sidebar.Content>
 
 		<Sidebar.Footer class="gap-3 px-2 pb-4">
@@ -136,9 +124,9 @@
 			<div class="space-y-1 px-2 group-data-[collapsible=icon]:hidden">
 				<MadeBy />
 				<p class="text-xs text-muted-foreground">
-					<a href="/legal/imprint" class="hover:text-foreground">{m.common.imprint}</a>
+					<a href={withBase('/legal/imprint')} class="hover:text-foreground">{m.common.imprint}</a>
 					·
-					<a href="/legal/privacy" class="hover:text-foreground">{m.common.privacy}</a>
+					<a href={withBase('/legal/privacy')} class="hover:text-foreground">{m.common.privacy}</a>
 				</p>
 				<LocaleSwitch />
 			</div>

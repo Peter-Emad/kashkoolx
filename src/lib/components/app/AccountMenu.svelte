@@ -7,6 +7,7 @@
   uploaded deserves an explanation before an address is typed into it.
 -->
 <script lang="ts">
+	import { withBase } from '#lib/paths.js';
 	import { m } from '#lib/i18n/index.svelte.js';
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
@@ -83,11 +84,11 @@
 					{account.user.email}
 				</DropdownMenu.Label>
 				<DropdownMenu.Separator />
-				<DropdownMenu.Item onSelect={() => goto('/account')}>
+				<DropdownMenu.Item onSelect={() => goto(withBase('/account'))}>
 					<SettingsIcon class="size-4" />
 					{m.accountMenu.account}
 				</DropdownMenu.Item>
-				<DropdownMenu.Item onSelect={() => goto('/leaderboard')}>
+				<DropdownMenu.Item onSelect={() => goto(withBase('/leaderboard'))}>
 					<TrophyIcon class="size-4" />
 					{m.accountMenu.leaderboard}
 					{#if waiting > 0}
@@ -166,10 +167,10 @@
 
 					<p class="text-xs leading-relaxed text-muted-foreground">
 						{m.accountMenu.smallPrintBefore}
-						<a href="/legal/terms" class="underline underline-offset-4 hover:text-foreground"
+						<a href={withBase('/legal/terms')} class="underline underline-offset-4 hover:text-foreground"
 							>{m.accountMenu.smallPrintTerms}</a
 						>{m.accountMenu.smallPrintMiddle}
-						<a href="/legal/privacy" class="underline underline-offset-4 hover:text-foreground"
+						<a href={withBase('/legal/privacy')} class="underline underline-offset-4 hover:text-foreground"
 							>{m.accountMenu.smallPrintPrivacy}</a
 						>
 						{m.accountMenu.smallPrintAfter}

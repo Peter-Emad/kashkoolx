@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { withBase } from '#lib/paths.js';
 	import { m } from '#lib/i18n/index.svelte.js';
 	import DropZone from '#lib/components/app/DropZone.svelte';
 	import ExportLibrary from '#lib/components/app/ExportLibrary.svelte';
@@ -115,7 +116,7 @@
 								{#if data.error.report}
 									<p>
 										<a
-											href={reportUrl(data.error.report)}
+											href={withBase(reportUrl(data.error.report))}
 											target="_blank"
 											rel="noreferrer noopener"
 											class="underline underline-offset-4">{m.report.link}</a

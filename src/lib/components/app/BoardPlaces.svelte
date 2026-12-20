@@ -6,6 +6,7 @@
   answers, and the second one — no — is as easy as the first.
 -->
 <script lang="ts">
+	import { withBase } from '#lib/paths.js';
 	import { m } from '#lib/i18n/index.svelte.js';
 	import { onMount } from 'svelte';
 	import { toast } from 'svelte-sonner';
@@ -268,7 +269,7 @@
 	{/if}
 
 	<div>
-		<Button href="/leaderboard" variant="outline" size="sm">
+		<Button href={withBase('/leaderboard')} variant="outline" size="sm">
 			{m.claims.seeMonth}
 			<ExternalIcon class="size-4" />
 		</Button>

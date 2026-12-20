@@ -1,3 +1,4 @@
+import { withBase } from '#lib/paths.js';
 /**
  * The library: every export this reader can open, wherever it is kept.
  *
@@ -123,7 +124,7 @@ function announceCandidates(candidates: TransferResult['candidates']): void {
 		description: m.notices.candidateDetail,
 		duration: Number.POSITIVE_INFINITY,
 		closeButton: true,
-		action: { label: m.notices.see, onClick: () => goto('/account#leaderboard') }
+		action: { label: m.notices.see, onClick: () => goto(withBase('/account#leaderboard')) }
 	});
 }
 

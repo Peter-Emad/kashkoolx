@@ -7,6 +7,7 @@
   choice is remembered for the pages that follow it.
 -->
 <script lang="ts">
+	import { withBase } from '#lib/paths.js';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import {
@@ -31,7 +32,7 @@
 		if (!isLocalizedRoute(page.route.id)) return setLocale(next);
 		storeLocale(next);
 		const { pathname, search, hash } = page.url;
-		void goto(localizedPath(`${pathname}${search}${hash}`, next), { reset: false });
+		void goto(withBase(localizedPath(`${pathname}${search}${hash}`, next)), { reset: false });
 	}
 </script>
 

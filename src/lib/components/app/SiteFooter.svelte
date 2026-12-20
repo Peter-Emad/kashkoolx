@@ -3,6 +3,7 @@
   language being read where they have one, and the language itself.
 -->
 <script lang="ts">
+	import { withBase } from '#lib/paths.js';
 	import { localHref, m } from '#lib/i18n/index.svelte.js';
 	import MadeBy from './MadeBy.svelte';
 	import LocaleSwitch from './LocaleSwitch.svelte';
@@ -11,10 +12,7 @@
 		[
 			{ href: '/features', label: m.site.features },
 			{ href: '/guides', label: m.site.guides },
-			{ href: '/faq', label: m.site.faq },
-			{ href: '/legal/imprint', label: m.common.imprint },
-			{ href: '/legal/privacy', label: m.common.privacy },
-			{ href: '/legal/terms', label: m.common.terms }
+			{ href: '/faq', label: m.site.faq }
 		].map((link) => ({ ...link, href: localHref(link.href) }))
 	);
 </script>
@@ -33,7 +31,7 @@
 		>{m.landing.notAffiliated}
 	</p>
 	{#each links as link (link.href)}
-		<a href={link.href} class="underline underline-offset-4 hover:text-foreground">{link.label}</a>
+		<a href={withBase(link.href)} class="underline underline-offset-4 hover:text-foreground">{link.label}</a>
 	{/each}
 	<LocaleSwitch />
 </footer>

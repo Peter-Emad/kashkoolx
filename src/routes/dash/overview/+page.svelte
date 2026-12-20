@@ -8,6 +8,7 @@
   everything, each a way into its own page.
 -->
 <script lang="ts">
+	import { withBase } from '#lib/paths.js';
 	import { m } from '#lib/i18n/index.svelte.js';
 	import * as Card from '#lib/components/ui/card/index.js';
 	import { buttonVariants } from '#lib/components/ui/button/index.js';
@@ -168,7 +169,7 @@
 								{m.overview.suggestionsFrom}
 							</p>
 							<a
-								href="/dash/trips/label"
+								href={withBase('/dash/trips/label')}
 								class="{buttonVariants({ size: 'lg' })} mt-auto self-start"
 							>
 								{m.overview.labelTrips}
@@ -198,29 +199,10 @@
 									{m.overview.requestAtXpeng}
 									<ArrowUpRightIcon class="size-4" />
 								</a>
-								<a href="/dash/data" class={buttonVariants({ variant: 'ghost', size: 'lg' })}
+								<a href={withBase('/dash/data')} class={buttonVariants({ variant: 'ghost', size: 'lg' })}
 									>{m.overview.addData}</a
 								>
 							</div>
-						</Card.Content>
-					</Card.Root>
-				{/if}
-				{#if !shared && longest}
-					<Card.Root>
-						<Card.Content class="flex h-full flex-col gap-2.5">
-							<p class="chip" style="--chip: var(--viz-4)">{m.overview.monthly}</p>
-							<p class="text-lg font-semibold">
-								{m.overview.longestDrive(distance(longest.distanceKm))}
-							</p>
-							<p class="text-sm text-muted-foreground max-sm:hidden">
-								{m.overview.seeStands}
-							</p>
-							<a
-								href="/leaderboard"
-								class="{buttonVariants({ variant: 'outline', size: 'lg' })} mt-auto self-start"
-							>
-								{m.overview.seeBoards}
-							</a>
 						</Card.Content>
 					</Card.Root>
 				{/if}
@@ -230,7 +212,7 @@
 
 	{#if highlight && highlightText}
 		<a
-			href="/wrapped"
+			href={withBase('/wrapped')}
 			class="group flex flex-wrap items-center gap-6 rounded-2xl border p-6 transition-colors hover:border-foreground/20 sm:p-8"
 			style="background: radial-gradient(90% 160% at 85% 50%, color-mix(in oklab, var(--viz-4) 18%, transparent), transparent 60%), var(--card)"
 		>
@@ -340,7 +322,7 @@
 		<Card.Root class="gap-0 py-0">
 			<div class="flex items-center justify-between px-6 py-5">
 				<h2 class="text-lg font-semibold">{m.overview.latestTrips}</h2>
-				<a href="/dash/trips" class="text-sm text-primary-link">
+				<a href={withBase('/dash/trips')} class="text-sm text-primary-link">
 					{m.overview.allTrips(num(stats.trips.length))}
 				</a>
 			</div>
@@ -349,7 +331,7 @@
 					{@const purpose = purposeOf(trip.startTime)}
 					<li class="border-t">
 						<a
-							href={tripLink(trip.startTime)}
+							href={withBase(tripLink(trip.startTime))}
 							class="flex min-h-16 items-center gap-4 px-6 py-3 transition-colors hover:bg-accent/40"
 						>
 							<span class="flex w-24 shrink-0 flex-col tabular-nums">
@@ -378,7 +360,7 @@
 		<Card.Root class="gap-0 py-0">
 			<div class="flex items-center justify-between px-6 py-5">
 				<h2 class="text-lg font-semibold">{m.overview.latestCharging}</h2>
-				<a href="/dash/charging" class="text-sm text-primary-link">
+				<a href={withBase('/dash/charging')} class="text-sm text-primary-link">
 					{m.overview.allSessions(num(stats.charging.sessions.length))}
 				</a>
 			</div>
@@ -386,7 +368,7 @@
 				{#each latestCharges as session (session.startTime)}
 					<li class="border-t">
 						<a
-							href={sessionLink(session.startTime)}
+							href={withBase(sessionLink(session.startTime))}
 							class="flex min-h-15 items-center gap-4 px-6 py-3 transition-colors hover:bg-accent/40"
 						>
 							<span class="flex min-w-0 flex-1 flex-col">

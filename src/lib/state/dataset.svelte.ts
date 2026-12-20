@@ -1,3 +1,4 @@
+import { withBase } from '#lib/paths.js';
 /**
  * The loaded export, held in memory for the life of the tab.
  *
@@ -373,7 +374,7 @@ class DatasetStore {
 				demo: false
 			});
 			await this.applyDefaultRange();
-			await goto('/wrapped');
+			await goto(withBase('/wrapped'));
 			await this.afterKeep(result.kept);
 		} catch (error) {
 			this.fail(error);
@@ -390,7 +391,7 @@ class DatasetStore {
 	 * could not be kept — what was dropped is shown on its own.
 	 */
 	async extend(files: File[]) {
-		await goto(localHref('/'));
+		await goto(withBase(localHref('/')));
 		this.begin();
 		try {
 			const result = await loadFiles(files, settings.timeZone, (progress) => {
@@ -419,7 +420,7 @@ class DatasetStore {
 				demo: false
 			});
 			await this.applyDefaultRange();
-			await goto('/dash/overview');
+			await goto(withBase('/dash/overview'));
 		} catch (error) {
 			this.fail(error);
 		}
@@ -445,7 +446,7 @@ class DatasetStore {
 				demo: true
 			});
 			await this.applyDefaultRange();
-			await goto('/wrapped');
+			await goto(withBase('/wrapped'));
 			await this.afterKeep(result.kept);
 		} catch (error) {
 			this.fail(error);
@@ -487,7 +488,7 @@ class DatasetStore {
 			await this.applyDefaultRange();
 			// Straight to the dashboard: the opening sequence is for the moment
 			// an export is first read, not for every time it is picked up again.
-			await goto(to);
+			await goto(withBase(to));
 		} catch (error) {
 			this.fail(error);
 		}
@@ -506,7 +507,7 @@ class DatasetStore {
 			});
 			this.settle(result.dataset, result.derived, { kind: 'shared', ids: [shareId], demo: false });
 			await this.applyDefaultRange();
-			await goto('/dash/overview');
+			await goto(withBase('/dash/overview'));
 		} catch (error) {
 			this.fail(error);
 		}

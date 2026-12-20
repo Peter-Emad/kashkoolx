@@ -20,6 +20,7 @@
   default. Pages with a single address get neither.
 -->
 <script lang="ts">
+	import { withBase } from '#lib/paths.js';
 	import {
 		absolute,
 		OG_IMAGE,
@@ -101,10 +102,10 @@
 		content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}
 	/>
 	{#if canonical}
-		<link rel="canonical" href={canonical} />
+		<link rel="canonical" href={withBase(canonical)} />
 	{/if}
 	{#each alternates as alternate (alternate.hreflang)}
-		<link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />
+		<link rel="alternate" hreflang={alternate.hreflang} href={withBase(alternate.href)} />
 	{/each}
 
 	<meta property="og:type" content={ogType} />

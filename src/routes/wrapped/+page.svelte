@@ -6,6 +6,7 @@
   something you would never have thought to ask.
 -->
 <script lang="ts">
+	import { withBase } from '#lib/paths.js';
 	import { localHref, m } from '#lib/i18n/index.svelte.js';
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
@@ -46,7 +47,7 @@
 		if (data.isReady || data.status === 'loading') return;
 		// Opened cold: reopen the last record, or start over when there is none.
 		void data.restore('/wrapped').then((ok) => {
-			if (!ok) goto(localHref('/'));
+			if (!ok) goto(withBase(localHref('/')));
 		});
 	});
 
@@ -115,7 +116,7 @@
 
 					{#if index === cards.length - 1}
 						<div class="mt-12 flex flex-col items-center gap-3">
-							<Button size="lg" onclick={() => goto('/dash/overview')}>
+							<Button size="lg" onclick={() => goto(withBase('/dash/overview'))}>
 								{m.wrapped.exploreAll}
 								<ArrowRightIcon class="size-4" />
 							</Button>
@@ -139,7 +140,7 @@
 	</div>
 
 	<a
-		href="/dash/overview"
+		href={withBase('/dash/overview')}
 		class="fixed top-6 left-6 z-10 flex items-center gap-2.5 font-semibold tracking-tight"
 		aria-label={m.wrapped.toDashboard}
 	>
@@ -152,7 +153,7 @@
 		{#if data.isDemo}
 			<Badge variant="secondary">{m.wrapped.demonstration}</Badge>
 		{/if}
-		<Button variant="ghost" size="sm" onclick={() => goto('/dash/overview')}
+		<Button variant="ghost" size="sm" onclick={() => goto(withBase('/dash/overview'))}
 			>{m.wrapped.skip}</Button
 		>
 	</div>

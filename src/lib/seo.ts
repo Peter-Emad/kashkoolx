@@ -15,9 +15,8 @@
  * values.
  */
 
-import { PUBLIC_MOVED_TO, PUBLIC_SITE_URL } from '$app/env/public';
 
-export const SITE_NAME = 'LogbooX';
+export const SITE_NAME = 'KashkoolX';
 
 export const SITE_DESCRIPTION =
 	'LogbooX turns your XPeng EU Data Act export into trips, charging sessions, battery health and driving style. Read in your browser — nothing is uploaded.';
@@ -30,18 +29,23 @@ export const OG_IMAGE = '/og.png';
 export const OG_IMAGE_ALT =
 	'LogbooX: read the month your car quietly recorded, with a speed trace across the foot of the card.';
 
-export const AUTHOR = 'schliflo';
-export const AUTHOR_URL = 'https://github.com/schliflo';
+export const AUTHOR = 'Peter-Emad';
+export const AUTHOR_URL = 'https://github.com/Peter-Emad';
+
+/** The project this one is built on, credited wherever the author is. */
+export const UPSTREAM_NAME = 'LogbooX';
+export const UPSTREAM_URL = 'https://github.com/schliflo/logboox';
+export const REPO_URL = 'https://github.com/Peter-Emad/kashkoolx';
 
 /** Configured public origin, without a trailing slash, or an empty string. */
-export const SITE_URL = PUBLIC_SITE_URL.replace(/\/+$/, '');
+export const SITE_URL = 'https://peter-emad.github.io/kashkoolx';
 
 /**
  * Where the app now lives, when this deployment is a superseded one. Set only
  * on the legacy Worker, where it turns on the notice that points readers — and
  * the exports they keep here — at the new address. Empty everywhere else.
  */
-export const MOVED_TO = PUBLIC_MOVED_TO.replace(/\/+$/, '');
+export const MOVED_TO: string = '';
 
 /** Absolute URL for a path, or null when the origin was never configured. */
 export function absolute(path: string): string | null {

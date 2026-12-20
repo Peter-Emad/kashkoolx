@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { withBase } from '#lib/paths.js';
 	import { m } from '#lib/i18n/index.svelte.js';
 	import PageFindings from '#lib/components/app/PageFindings.svelte';
 	import { goto } from '$app/navigation';
@@ -172,7 +173,7 @@
 								{@const trip = tripAt(event.time)}
 								<Table.Row
 									class={trip !== null ? 'cursor-pointer hover:bg-muted/50' : ''}
-									onclick={() => trip !== null && goto(tripLink(trip))}
+									onclick={() => trip !== null && goto(withBase(tripLink(trip)))}
 								>
 									<Table.Cell class="py-2">
 										<span class="font-medium tabular-nums" style="color: var({group.accent})">

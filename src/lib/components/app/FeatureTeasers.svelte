@@ -8,19 +8,15 @@
 <script lang="ts">
 	import { m, intlLocale } from '#lib/i18n/index.svelte.js';
 	import { factText } from '#lib/i18n/facts.js';
-	import { boardText } from '#lib/i18n/boards.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import GgDiagram from '#lib/components/charts/GgDiagram.svelte';
 	import Punchcard from '#lib/components/charts/Punchcard.svelte';
-	import MedalDisc from './MedalDisc.svelte';
 	import PurposeChip from './PurposeChip.svelte';
 	import { data } from '#lib/state/dataset.svelte.js';
 	import { DEMO_ZONE, type Teasers } from '#lib/demo/teasers.js';
 	import snapshot from '#lib/demo/teasers.json';
 	import { distance, duration, measure, num, toDistance, units } from '#lib/utils/format.js';
 	import type { Purpose } from '#lib/logbook/types.js';
-	import type { Medal } from '#lib/leaderboard/medals.js';
-	import type { BoardId } from '#lib/leaderboard/boards.js';
 	import PlayIcon from '@lucide/svelte/icons/play';
 	import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
 	import DownloadIcon from '@lucide/svelte/icons/download';
@@ -94,11 +90,6 @@
 
 	const PURPOSES: Purpose[] = ['commute', 'business', 'private'];
 
-	const MEDALS: Array<{ medal: Medal; board: BoardId }> = [
-		{ medal: 'gold', board: 'peak-charge' },
-		{ medal: 'silver', board: 'longest-drive' },
-		{ medal: 'bronze', board: 'hardest-launch' }
-	];
 </script>
 
 {#snippet words(title: string, body: string)}
@@ -310,28 +301,6 @@
 			{@render words(t.routine.title, t.routine.body)}
 		</article>
 
-		<article class="tile sm:col-span-2 lg:col-span-1">
-			<div class="viz flex items-center justify-center gap-5 px-5">
-				{#each MEDALS as { medal, board } (board)}
-					<div class="flex w-20 flex-col items-center gap-2 self-start pt-16 text-center">
-						<MedalDisc {medal} {board} size={60} glow={medal === 'gold'} />
-						<span class="text-xs leading-snug text-muted-foreground">{boardText(board).label}</span>
-					</div>
-				{/each}
-			</div>
-			<div class="space-y-2 p-6">
-				<h3 class="font-semibold">{t.boards.title}</h3>
-				<p class="text-sm leading-relaxed text-muted-foreground">{t.boards.body}</p>
-				<a
-					href="/leaderboard"
-					class="inline-flex items-center gap-1.5 pt-1 text-sm font-medium underline-offset-4 hover:underline"
-					style="color: var(--viz-1)"
-				>
-					{t.boards.cta}
-					<ArrowRightIcon class="size-4" />
-				</a>
-			</div>
-		</article>
 	</div>
 </section>
 

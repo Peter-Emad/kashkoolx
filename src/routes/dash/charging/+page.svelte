@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { withBase } from '#lib/paths.js';
 	import { m } from '#lib/i18n/index.svelte.js';
 	import PageFindings from '#lib/components/app/PageFindings.svelte';
 	import { goto } from '$app/navigation';
@@ -10,6 +11,7 @@
 	import BigStat from '#lib/components/charts/BigStat.svelte';
 	import SessionDetail from '#lib/components/app/SessionDetail.svelte';
 	import ShareButton from '#lib/components/app/ShareButton.svelte';
+	import { ACCOUNTS_ENABLED } from '#lib/features.js';
 	import BoardBanner from '#lib/components/app/BoardBanner.svelte';
 	import Histogram from '#lib/components/charts/Histogram.svelte';
 	import ExportMenu from '#lib/components/app/ExportMenu.svelte';
@@ -49,7 +51,7 @@
 		if (wanted === null || selected) {
 			followed = wanted;
 		} else if (followed === wanted) {
-			void goto('/dash/charging', { replaceState: true });
+			void goto(withBase('/dash/charging'), { replaceState: true });
 		} else {
 			followed = wanted;
 			data.reveal('charging', wanted);
@@ -139,25 +141,27 @@
 {#if selected}
 	<div class="mx-auto max-w-5xl space-y-6">
 		<div class="flex items-center gap-3">
-			<Button variant="ghost" size="sm" onclick={() => goto('/dash/charging')}>
+			<Button variant="ghost" size="sm" onclick={() => goto(withBase('/dash/charging'))}>
 				<ArrowLeftIcon class="size-4" />
 				{m.charging.allSessions}
 			</Button>
 			<span class="text-sm text-muted-foreground">{fullDateTime(selected.startTime)}</span>
 			<div class="ml-auto">
-				<ShareButton
-					kind="charging"
-					startTime={selected.startTime}
-					endTime={selected.endTime}
-					meta={{
-						duration: selected.duration,
-						kwhDelivered: selected.kwhDelivered,
-						maxKw: selected.maxKw,
-						isDc: selected.isDc,
-						socStart: selected.socStart,
-						socEnd: selected.socEnd
-					}}
-				/>
+				{#if ACCOUNTS_ENABLED}
+					<ShareButton
+						kind="charging"
+						startTime={selected.startTime}
+						endTime={selected.endTime}
+						meta={{
+							duration: selected.duration,
+							kwhDelivered: selected.kwhDelivered,
+							maxKw: selected.maxKw,
+							isDc: selected.isDc,
+							socStart: selected.socStart,
+							socEnd: selected.socEnd
+						}}
+					/>
+				{/if}
 			</div>
 		</div>
 
@@ -310,7 +314,7 @@
 								{#each charging.sessions as session (session.index)}
 									<Table.Row
 										class="cursor-pointer hover:bg-muted/50"
-										onclick={() => goto(sessionLink(session.startTime))}
+										onclick={() => goto(withBase(sessionLink(session.startTime)))}
 									>
 										<Table.Cell class="font-medium">{dateTime(session.startTime)}</Table.Cell>
 										<Table.Cell class="text-right tabular-nums">

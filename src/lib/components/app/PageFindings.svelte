@@ -6,6 +6,7 @@
   below are there to check it against.
 -->
 <script lang="ts">
+	import { unbase } from '#lib/paths.js';
 	import { m } from '#lib/i18n/index.svelte.js';
 	import { page } from '$app/state';
 	import { data } from '#lib/state/dataset.svelte.js';
@@ -21,7 +22,7 @@
 		// Headlines are totals the page already shows as numbers; habits and
 		// oddities are what a chart alone would not say.
 		const all = [...derived.facts.habit, ...derived.facts.quirk, ...derived.facts.privacy];
-		return all.filter((fact) => fact.href === page.url.pathname).slice(0, 3);
+		return all.filter((fact) => fact.href === unbase(page.url.pathname)).slice(0, 3);
 	});
 </script>
 

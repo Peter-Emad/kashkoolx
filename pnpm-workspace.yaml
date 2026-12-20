@@ -5,14 +5,8 @@
 packages:
   - '.'
 
-# Approving the two dependencies with install scripts. Both ship their real
-# binary in a platform-specific package, so the scripts themselves are a
-# formality — but pnpm 11 fails the whole install when a script is left
-# unapproved, and the setting was renamed on the way there. Keeping both names
-# means any pnpm from 9 to 11 installs this repository without complaint.
+# esbuild ships its binary in a platform package; its install script is a formality.
 onlyBuiltDependencies: # pnpm 10
-  - workerd
   - esbuild
 allowBuilds: # pnpm 11
-  workerd: true
   esbuild: true

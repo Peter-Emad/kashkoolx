@@ -4,6 +4,7 @@
   questions, so a search engine or an assistant can quote the page directly.
 -->
 <script lang="ts">
+	import { withBase } from '#lib/paths.js';
 	import { m, intlLocale, i18n, localHref } from '#lib/i18n/index.svelte.js';
 	import Seo from '#lib/components/app/Seo.svelte';
 	import RichText from '#lib/components/app/RichText.svelte';
@@ -89,10 +90,10 @@
 
 <nav aria-label="Breadcrumb" class="text-sm text-muted-foreground">
 	<ol class="flex flex-wrap items-center gap-1.5">
-		<li><a href={localHref('/')} class="hover:text-foreground">{m.guidesPage.home}</a></li>
+		<li><a href={withBase(localHref('/'))} class="hover:text-foreground">{m.guidesPage.home}</a></li>
 		<li aria-hidden="true"><ChevronRightIcon class="size-3.5" /></li>
 		<li>
-			<a href={localHref('/guides')} class="hover:text-foreground">{m.guidesPage.title}</a>
+			<a href={withBase(localHref('/guides'))} class="hover:text-foreground">{m.guidesPage.title}</a>
 		</li>
 		<li aria-hidden="true"><ChevronRightIcon class="size-3.5" /></li>
 		<li aria-current="page" class="text-foreground">{guide.title}</li>
@@ -194,7 +195,7 @@
 		{#each others as other (other.slug)}
 			<li>
 				<a
-					href={localHref(`/guides/${other.slug}`)}
+					href={withBase(localHref(`/guides/${other.slug}`))}
 					class="group flex h-full flex-col rounded-2xl border bg-card/50 p-5 hover:bg-card"
 				>
 					<span class="font-semibold">{other.title}</span>
@@ -214,7 +215,7 @@
 	<h2 class="text-2xl font-bold tracking-tight">{m.guidesPage.ctaTitle}</h2>
 	<p class="mt-2 max-w-xl text-muted-foreground">{m.guidesPage.ctaBody}</p>
 	<div class="mt-6">
-		<Button href={localHref('/')} size="lg" class="h-11 px-5">
+		<Button href={withBase(localHref('/'))} size="lg" class="h-11 px-5">
 			{m.site.readExport}
 			<ArrowRightIcon class="size-4" />
 		</Button>

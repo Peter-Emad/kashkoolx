@@ -1,8 +1,7 @@
 import { defineConfig } from 'vitest/config';
 import tailwindcss from '@tailwindcss/vite';
-import adapter from '@sveltejs/adapter-cloudflare';
+import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
-import { wasmModules } from './tooling/wasm-modules.ts';
 import { onDemand } from './tooling/on-demand.ts';
 import { execSync } from 'node:child_process';
 
@@ -19,7 +18,6 @@ function commit(): string {
 export default defineConfig({
 	define: { __COMMIT__: JSON.stringify(commit()) },
 	plugins: [
-		wasmModules(),
 		// The PDF writer and the typeface it embeds, left for whoever asks for one.
 		onDemand({ entry: 'src/lib/export/pdf.ts' }),
 		tailwindcss(),
@@ -29,7 +27,10 @@ export default defineConfig({
 				runes: ({ filename }) =>
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
-			adapter: adapter(),
+			// GitHub Pages: every page is prerendered, and the site lives under
+			// /kashkoolx unless BASE_PATH says otherwise (empty for local dev).
+			adapter: adapter({ fallback: '404.html' }),
+			paths: { base: (process.env.BASE_PATH ?? '') as '' | `/${string}`, relative: false },
 			// Route stylesheets of a few hundred bytes, not the main one.
 			inlineStyleThreshold: 2048
 		})

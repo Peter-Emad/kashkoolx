@@ -11,6 +11,7 @@
   around underneath the reader as trips leave the unlabelled list.
 -->
 <script lang="ts">
+	import { withBase } from '#lib/paths.js';
 	import { m } from '#lib/i18n/index.svelte.js';
 	import { untrack } from 'svelte';
 	import { Button, buttonVariants } from '#lib/components/ui/button/index.js';
@@ -136,7 +137,7 @@
 <div class="mx-auto flex max-w-xl flex-col gap-6">
 	<div class="flex items-center gap-3">
 		<a
-			href="/dash/trips"
+			href={withBase('/dash/trips')}
 			class={buttonVariants({ variant: 'ghost', size: 'icon' })}
 			aria-label={m.labelPage.stop}
 		>
@@ -167,7 +168,7 @@
 	{:else if queue.length === 0}
 		<div class="space-y-3 rounded-2xl border bg-card p-8 text-center">
 			<p class="text-xl font-semibold">{m.labelPage.allLabelled}</p>
-			<a href="/dash/trips" class={buttonVariants()}>{m.labelPage.backToTrips}</a>
+			<a href={withBase('/dash/trips')} class={buttonVariants()}>{m.labelPage.backToTrips}</a>
 		</div>
 	{:else if done}
 		<div class="flex flex-col items-center gap-4 rounded-2xl border bg-card p-8 text-center">
@@ -187,7 +188,7 @@
 				{m.labelPage.download}
 			</p>
 			<div class="flex flex-wrap justify-center gap-2">
-				<a href="/dash/trips" class={buttonVariants({ size: 'lg' })}>{m.labelPage.toLogbook}</a>
+				<a href={withBase('/dash/trips')} class={buttonVariants({ size: 'lg' })}>{m.labelPage.toLogbook}</a>
 				{#if skipped > 0}
 					<Button
 						variant="ghost"
@@ -215,7 +216,7 @@
 					{distance(trip.distanceKm, 1)} · {duration(trip.duration, 'short')}
 					{#if Number.isFinite(trip.consumption)}· {consumption(trip.consumption)}{/if}
 					·
-					<a href={tripLink(trip.startTime)} class="underline underline-offset-4"
+					<a href={withBase(tripLink(trip.startTime))} class="underline underline-offset-4"
 						>{m.labelPage.details}</a
 					>
 				</p>

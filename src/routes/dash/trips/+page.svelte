@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { withBase } from '#lib/paths.js';
 	import { m } from '#lib/i18n/index.svelte.js';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
@@ -10,6 +11,7 @@
 	import TripDetail from '#lib/components/app/TripDetail.svelte';
 	import TripNotes from '#lib/components/app/TripNotes.svelte';
 	import ShareButton from '#lib/components/app/ShareButton.svelte';
+	import { ACCOUNTS_ENABLED } from '#lib/features.js';
 	import BoardBanner from '#lib/components/app/BoardBanner.svelte';
 	import { data } from '#lib/state/dataset.svelte.js';
 	import { startFromParam, tripLink } from '#lib/data/range.js';
@@ -62,7 +64,7 @@
 		if (wanted === null || trip) {
 			followed = wanted;
 		} else if (followed === wanted) {
-			void goto('/dash/trips', { replaceState: true });
+			void goto(withBase('/dash/trips'), { replaceState: true });
 		} else {
 			followed = wanted;
 			data.reveal('trip', wanted);
@@ -84,7 +86,7 @@
 		const url = new URL(page.url.href);
 		if (next === 'all') url.searchParams.delete('show');
 		else url.searchParams.set('show', next);
-		void goto(url, { replace: true, reset: false });
+		void goto(withBase(url), { replace: true, reset: false });
 	}
 
 	const notes = $derived(logbook.bound.byTrip);
@@ -240,7 +242,7 @@
 		const to = event.key === 'j' ? neighbours.next : event.key === 'k' ? neighbours.previous : null;
 		if (to) {
 			event.preventDefault();
-			void goto(linkTo(to.startTime));
+			void goto(withBase(linkTo(to.startTime)));
 		}
 	}
 
@@ -311,11 +313,11 @@
 		>
 			<div class="space-y-3 border-b p-4">
 				<div class="flex items-center justify-between gap-2">
-					<a href={listLink} class="font-semibold hover:underline">
+					<a href={withBase(listLink)} class="font-semibold hover:underline">
 						{m.tripsPage.count(sorted.length)}
 					</a>
 					{#if unlabelled > 0 && !shared}
-						<a href="/dash/trips/label" class="text-xs text-muted-foreground hover:text-foreground">
+						<a href={withBase('/dash/trips/label')} class="text-xs text-muted-foreground hover:text-foreground">
 							{m.tripsPage.labelOneByOne}
 						</a>
 					{/if}
@@ -332,7 +334,7 @@
 					{/if}
 					<li data-trip={row.startTime} class="border-b last:border-b-0">
 						<a
-							href={linkTo(row.startTime)}
+							href={withBase(linkTo(row.startTime))}
 							aria-current={current ? 'page' : undefined}
 							class="flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-accent/50 aria-[current=page]:bg-[color-mix(in_oklab,var(--viz-1)_14%,transparent)] aria-[current=page]:shadow-[inset_3px_0_0_var(--viz-1)]"
 						>
@@ -360,7 +362,7 @@
 
 		<div class="min-w-0 space-y-6">
 			<div class="flex items-center gap-3">
-				<Button variant="ghost" size="sm" href={listLink} class="xl:hidden">
+				<Button variant="ghost" size="sm" href={withBase(listLink)} class="xl:hidden">
 					<ArrowLeftIcon class="size-4" />
 					{m.tripsPage.allTrips}
 				</Button>
@@ -381,7 +383,7 @@
 						size="icon"
 						aria-label={m.tripsPage.previousTrip}
 						disabled={!neighbours.previous}
-						onclick={() => neighbours.previous && goto(linkTo(neighbours.previous.startTime))}
+						onclick={() => neighbours.previous && goto(withBase(linkTo(neighbours.previous.startTime)))}
 					>
 						<ChevronLeftIcon class="size-4" />
 					</Button>
@@ -390,26 +392,28 @@
 						size="icon"
 						aria-label={m.tripsPage.nextTrip}
 						disabled={!neighbours.next}
-						onclick={() => neighbours.next && goto(linkTo(neighbours.next.startTime))}
+						onclick={() => neighbours.next && goto(withBase(linkTo(neighbours.next.startTime)))}
 					>
 						<ChevronRightIcon class="size-4" />
 					</Button>
-					<ShareButton
-						kind="trip"
-						startTime={trip.startTime}
-						endTime={trip.endTime}
-						meta={{
-							distanceKm: trip.distanceKm,
-							duration: trip.duration,
-							movingSeconds: trip.movingSeconds,
-							maxSpeed: trip.maxSpeed,
-							avgSpeed: trip.avgSpeed,
-							energyKwh: trip.energyKwh - trip.regenKwh,
-							regenShare: trip.regenShare,
-							socStart: trip.socStart,
-							socEnd: trip.socEnd
-						}}
-					/>
+					{#if ACCOUNTS_ENABLED}
+						<ShareButton
+							kind="trip"
+							startTime={trip.startTime}
+							endTime={trip.endTime}
+							meta={{
+								distanceKm: trip.distanceKm,
+								duration: trip.duration,
+								movingSeconds: trip.movingSeconds,
+								maxSpeed: trip.maxSpeed,
+								avgSpeed: trip.avgSpeed,
+								energyKwh: trip.energyKwh - trip.regenKwh,
+								regenShare: trip.regenShare,
+								socStart: trip.socStart,
+								socEnd: trip.socEnd
+							}}
+						/>
+					{/if}
 				</div>
 			</div>
 
@@ -422,7 +426,7 @@
 					<Button
 						variant="outline"
 						size="sm"
-						onclick={() => goto(linkTo(nextUnlabelled.startTime))}
+						onclick={() => goto(withBase(linkTo(nextUnlabelled.startTime)))}
 					>
 						{m.tripsPage.nextUnlabelled}
 						<ArrowRightIcon class="size-4" />
@@ -603,7 +607,7 @@
 					<div class="flex flex-wrap items-center gap-2 pt-2">
 						{@render chips()}
 						{#if unlabelled > 0}
-							<Button href="/dash/trips/label" variant="ghost" size="sm" class="ml-auto">
+							<Button href={withBase('/dash/trips/label')} variant="ghost" size="sm" class="ml-auto">
 								<ListChecksIcon class="size-4" />
 								{m.tripsPage.labelOneByOne}
 							</Button>
@@ -665,7 +669,7 @@
 						{@const purpose = notes.get(row.startTime)?.purpose}
 						<li>
 							<a
-								href={linkTo(row.startTime)}
+								href={withBase(linkTo(row.startTime))}
 								class="flex items-center gap-3 px-5 py-3 active:bg-accent/40"
 							>
 								<span class="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -711,7 +715,7 @@
 							{#each sorted as row (row.index)}
 								<Table.Row
 									class="cursor-pointer hover:bg-muted/50"
-									onclick={() => goto(linkTo(row.startTime))}
+									onclick={() => goto(withBase(linkTo(row.startTime)))}
 								>
 									<Table.Cell class="font-medium">{dateTime(row.startTime)}</Table.Cell>
 									<Table.Cell class="text-right tabular-nums"

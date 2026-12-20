@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { withBase, unbase } from '#lib/paths.js';
 	import './layout.css';
 	import 'uplot/dist/uPlot.min.css';
 	import { ModeWatcher } from 'mode-watcher';
@@ -24,7 +25,7 @@
 
 	// A superseded deployment is export-only: every page but the legal ones
 	// becomes the pointer at the new address.
-	const superseded = $derived(MOVED_TO && !page.url.pathname.startsWith('/legal'));
+	const superseded = $derived(MOVED_TO && !unbase(page.url.pathname).startsWith('/legal'));
 
 	// The public pages are in the language of their address. It is set before
 	// anything renders, so each prerendered page — they all share this module —
@@ -97,11 +98,11 @@
 
 <svelte:head>
 	<!-- Otherwise found only once the stylesheet has arrived. -->
-	<link rel="preload" href={geistLatin} as="font" type="font/woff2" crossorigin="anonymous" />
-	<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-	<link rel="icon" href="/favicon.ico" sizes="32x32" />
-	<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-	<link rel="manifest" href="/site.webmanifest" />
+	<link rel="preload" href={withBase(geistLatin)} as="font" type="font/woff2" crossorigin="anonymous" />
+	<link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+	<link rel="icon" href={withBase('/favicon.ico')} sizes="32x32" />
+	<link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
+	<link rel="manifest" href={withBase('/site.webmanifest')} />
 	<meta name="color-scheme" content="dark light" />
 	<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
 	<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121215" />

@@ -8,6 +8,7 @@
   every figure on the dashboard live here too, rather than behind a gear.
 -->
 <script lang="ts">
+	import { withBase } from '#lib/paths.js';
 	import * as Card from '#lib/components/ui/card/index.js';
 	import { Button, buttonVariants } from '#lib/components/ui/button/index.js';
 	import { Input } from '#lib/components/ui/input/index.js';
@@ -303,7 +304,7 @@
 						</div>
 						{#each accountLinks as link (link.href)}
 							<a
-								href={link.href}
+								href={withBase(link.href)}
 								class="-mx-6 flex items-center gap-4 px-6 py-5 transition-colors hover:bg-accent/50"
 							>
 								<span class="flex-1">
